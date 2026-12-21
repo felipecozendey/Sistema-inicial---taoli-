@@ -80,8 +80,9 @@ export const DEFAULT_USER_NAV_ITEMS: NavItemCustomization[] = [
   { key: 'tasks', label: 'Performance', icon: 'CheckSquare', order: 1, visible: true },
   { key: 'social', label: 'Social', icon: 'Share2', order: 2, visible: true },
   { key: 'health', label: 'Saúde', icon: 'HeartPulse', order: 3, visible: true },
-  { key: 'finance', label: 'Finanças', icon: 'Wallet', order: 4, visible: true },
-  { key: 'professional', label: 'Painel Pro', icon: 'StethoscopeIcon', order: 5, visible: true },
+  { key: 'studies', label: 'Estudos', icon: 'GraduationCap', order: 4, visible: true },
+  { key: 'finance', label: 'Finanças', icon: 'Wallet', order: 5, visible: true },
+  { key: 'professional', label: 'Painel Pro', icon: 'StethoscopeIcon', order: 6, visible: true },
 ]
 
 export const DEFAULT_PRO_NAV_ITEMS: NavItemCustomization[] = [

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { useSearchParams, useNavigate } from 'react-router-dom'
 import { useAppStore } from '@/stores/useAppStore'
 import { useTaskSettingsStore } from '@/stores/useTaskSettingsStore'
 import { useFeatureFlagsStore } from '@/stores/useFeatureFlagsStore'
@@ -15,7 +15,6 @@ import {
 import { TasksView } from '@/components/tasks/tasks-view'
 import { HabitsView } from '@/components/tasks/habits-view'
 import { GardenView } from '@/components/garden/GardenView'
-import { StudiesPanel } from '@/components/studies/studies-panel'
 import { PerformanceEvolution } from '@/components/analytics/performance-evolution'
 import { TagManager } from '@/components/tags/tag-manager'
 import { cn } from '@/lib/utils'
@@ -25,26 +24,27 @@ import {
   TrendingUp,
   Clock,
   Flower2,
-  GraduationCap,
   Settings as SettingsIcon,
 } from 'lucide-react'
 
-type TabKey = 'estudos' | 'jardim' | 'tarefas' | 'habitos' | 'evolucao'
+type TabKey = 'jardim' | 'tarefas' | 'habitos' | 'evolucao'
 
 export default function TasksAndHabits() {
   const [searchParams, setSearchParams] = useSearchParams()
   const { tags, fetchTasks, fetchHabits } = useAppStore()
   const { settings, fetchSettings } = useTaskSettingsStore()
+  const navigate = useNavigate()
   const isFeatureEnabled = useFeatureFlagsStore((s) => s.isEnabled)
-
   const studiesEnabled = isFeatureEnabled('studies')
+
   const showGarden = settings.show_garden ?? true
 
   // Resolver aba inicial a partir do deep link ?tab=
   const [activeTab, setActiveTab] = useState<TabKey>(() => {
     const tabParam = searchParams.get('tab')?.toLowerCase()
     if (tabParam === 'estudos') {
-      return studiesEnabled ? 'estudos' : 'tarefas'
+      // Estudos agora é página própria: deep link antigo redireciona
+      return 'tarefas'
     }
     if (tabParam === 'jardim') {
       return showGarden ? 'jardim' : 'tarefas'
@@ -68,12 +68,12 @@ export default function TasksAndHabits() {
     fetchHabits()
   }, [fetchSettings, fetchTasks, fetchHabits])
 
-  // Tratar alteração na flag de estudos: se desligada enquanto ativa, redireciona para tarefas
+  // Deep link antigo ?tab=estudos: redireciona para a página /studies
   useEffect(() => {
-    if (!studiesEnabled && activeTab === 'estudos') {
-      setActiveTab('tarefas')
+    if (searchParams.get('tab')?.toLowerCase() === 'estudos') {
+      navigate('/studies', { replace: true })
     }
-  }, [studiesEnabled, activeTab])
+  }, [searchParams, navigate, studiesEnabled])
 
   // Tratar alteração no show_garden: se desligado enquanto ativo, redireciona para tarefas
   useEffect(() => {
@@ -148,21 +148,6 @@ export default function TasksAndHabits() {
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full space-y-6">
         <div className="flex justify-center w-full overflow-x-auto pb-1 scrollbar-hide">
           <TabsList className="inline-flex w-full max-w-xl min-w-max h-13 p-1.5 rounded-3xl bg-muted/60 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] gap-1">
-            {studiesEnabled && (
-              <TabsTrigger
-                value="estudos"
-                className={cn(
-                  'rounded-2xl font-black text-xs sm:text-sm px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 select-none',
-                  'data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#1899D6] data-[state=active]:shadow-sm',
-                )}
-              >
-                <GraduationCap
-                  className="w-4 h-4 shrink-0 text-[#1CB0F6] data-[state=active]:text-white group-data-[state=active]:text-white"
-                  strokeWidth={2.5}
-                />
-                <span>Estudos</span>
-              </TabsTrigger>
-            )}
             {showGarden && (
               <TabsTrigger
                 value="jardim"
@@ -274,17 +259,6 @@ export default function TasksAndHabits() {
               )
             })}
           </div>
-        )}
-
-        {/* Conteúdo da Aba Estudos com forceMount para preservar rascunho de nota e estado */}
-        {studiesEnabled && (
-          <TabsContent
-            value="estudos"
-            forceMount
-            className={cn('focus-visible:outline-none m-0', activeTab !== 'estudos' && 'hidden')}
-          >
-            <StudiesPanel editingNoteId={editingNoteId} onEditingNoteIdChange={setEditingNoteId} />
-          </TabsContent>
         )}
 
         {/* Conteúdo da Aba Jardim */}

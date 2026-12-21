@@ -588,8 +588,22 @@ export const useStudiesStore = create<StudiesState>()(
               .limit(500),
           ])
 
-          if (nbErr || notesErr || decksErr || cardsErr) {
-            const firstErr = nbErr || notesErr || decksErr || cardsErr
+          // Convenção (v0.0.188, loadMasterData): tabelas ausentes no banco novo
+          // viram lista vazia — nunca toast de erro em cascata.
+          if (nbErr) {
+            console.warn(
+              '[useStudiesStore] notebooks indisponível (tabela ausente?):',
+              nbErr.message,
+            )
+          }
+          if (notesErr) {
+            console.warn(
+              '[useStudiesStore] notes indisponível (tabela ausente?):',
+              notesErr.message,
+            )
+          }
+          if (decksErr || cardsErr) {
+            const firstErr = decksErr || cardsErr
             toast({
               title: 'Erro ao carregar dados de estudos',
               description: firstErr?.message || 'Falha ao sincronizar com o servidor.',

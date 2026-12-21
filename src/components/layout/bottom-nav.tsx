@@ -51,6 +51,7 @@ const USER_NAV_META: Record<
   tasks: { path: '/tasks', featureKey: 'tasks', shortLabel: 'Perf.' },
   social: { path: '/social', shortLabel: 'Social' },
   health: { path: '/health', featureKey: 'health', shortLabel: 'Saúde' },
+  studies: { path: '/studies', featureKey: 'studies', shortLabel: 'Estudos' },
   finance: { path: '/finance', featureKey: 'finance', shortLabel: 'Finanças' },
   professional: { path: '/professional', isProOnly: true, shortLabel: 'Pro' },
 }

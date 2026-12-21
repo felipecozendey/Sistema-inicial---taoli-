@@ -27,6 +27,7 @@ import { ResetPassword } from './pages/ResetPassword'
 import NotFound from './pages/NotFound'
 import Dashboard from './pages/Dashboard'
 import Tasks from './pages/TasksAndHabits'
+import Studies from './pages/Studies'
 import Settings from './pages/Settings'
 import Profile from './pages/Profile'
 import Social from './pages/Social'
@@ -230,7 +231,14 @@ function AppInner() {
                     </FeatureGate>
                   }
                 />
-                <Route path="/studies" element={<Navigate to="/tasks?tab=estudos" replace />} />
+                <Route
+                  path="/studies"
+                  element={
+                    <FeatureGate featureKey="studies">
+                      <Studies />
+                    </FeatureGate>
+                  }
+                />
                 <Route
                   path="/finance"
                   element={
