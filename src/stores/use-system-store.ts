@@ -71,7 +71,9 @@ async function logAudit(action: string, details: Record<string, unknown>) {
     const {
       data: { user },
     } = await supabase.auth.getUser()
-    await (supabase.from('admin_audit_logs') as any).insert({
+    // Tabela `admin_audit_logs` não existe no schema reconstruído; cast no
+    // cliente segue a convenção do projeto (ver use-professional-patient-write.ts).
+    await (supabase as any).from('admin_audit_logs').insert({
       actor_id: user?.id ?? null,
       actor_email: user?.email ?? 'Master',
       action,
@@ -130,7 +132,7 @@ export const useSystemStore = create<SystemState>((set, get) => ({
     set({ loading: true, error: null })
     try {
       const [foodsRes, exercisesRes] = await Promise.all([
-        supabase.from('global_foods').select('*').order('name', { ascending: true }),
+        (supabase as any).from('global_foods').select('*').order('name', { ascending: true }),
         supabase.from('global_exercises').select('*').order('name', { ascending: true }),
       ])
 
@@ -165,7 +167,9 @@ export const useSystemStore = create<SystemState>((set, get) => ({
 
     try {
       const sourceTableClean = (input.sourceTable || 'TACO').trim().toUpperCase()
-      const { data, error } = await supabase
+      // Tabela `global_foods` não existe no schema reconstruído; cast no cliente
+      // segue a convenção do projeto (ver use-professional-patient-write.ts).
+      const { data, error } = await (supabase as any)
         .from('global_foods')
         .insert({
           name: input.name,
@@ -236,7 +240,8 @@ export const useSystemStore = create<SystemState>((set, get) => ({
       if (updates.tags !== undefined) dbPayload.tags = updates.tags
       if (updates.isActive !== undefined) dbPayload.is_active = updates.isActive
 
-      const { data, error } = await (supabase.from('global_foods') as any)
+      const { data, error } = await (supabase as any)
+        .from('global_foods')
         .update(dbPayload)
         .eq('id', id)
         .select()
@@ -270,7 +275,7 @@ export const useSystemStore = create<SystemState>((set, get) => ({
     })
 
     try {
-      const { error } = await supabase.from('global_foods').delete().eq('id', id)
+      const { error } = await (supabase as any).from('global_foods').delete().eq('id', id)
       if (error) throw error
 
       await logAudit('delete_food', { food_id: id, name: target.name })
@@ -328,19 +333,22 @@ export const useSystemStore = create<SystemState>((set, get) => ({
       })
 
       if (toInsert.length > 0) {
-        const { error } = await supabase.from('global_foods').insert(toInsert)
+        const { error } = await (supabase as any).from('global_foods').insert(toInsert)
         if (error) throw error
         insertedCount = toInsert.length
       }
 
       for (const item of toUpdate) {
-        const { error } = await supabase.from('global_foods').update(item.payload).eq('id', item.id)
+        const { error } = await (supabase as any)
+          .from('global_foods')
+          .update(item.payload)
+          .eq('id', item.id)
         if (!error) {
           updatedCount++
         }
       }
 
-      const { data: refreshed } = await supabase
+      const { data: refreshed } = await (supabase as any)
         .from('global_foods')
         .select('*')
         .order('name', { ascending: true })

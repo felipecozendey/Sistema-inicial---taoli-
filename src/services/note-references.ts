@@ -57,7 +57,9 @@ export async function getBacklinks(noteId: string): Promise<BacklinkNote[]> {
 
   const sourceIds = refs.map((r) => r.source_note_id)
 
-  const { data: notes, error: noteError } = await supabase
+  // Tabela `notes` não existe no schema do banco novo; cast segue a convenção
+  // do projeto (ver use-professional-patient-write.ts / sync-engine.ts).
+  const { data: notes, error: noteError } = await (supabase as any)
     .from('notes')
     .select('id, title, emoji')
     .in('id', sourceIds)

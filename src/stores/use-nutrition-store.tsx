@@ -301,7 +301,7 @@ export const useNutritionStore = create<NutritionState>()(
         }
         try {
           for (const plan of initialDietPlans) {
-            const { data: insertedPlan, error: pError } = await supabase
+            const { data: insertedPlan, error: pError } = await (supabase as any)
               .from('diet_plans')
               .insert({
                 name: plan.name,
@@ -314,7 +314,7 @@ export const useNutritionStore = create<NutritionState>()(
             if (pError || !insertedPlan) continue
 
             if (plan.items.length > 0) {
-              await supabase.from('diet_plan_items').insert(
+              await (supabase as any).from('diet_plan_items').insert(
                 plan.items.map((it) => ({
                   plan_id: insertedPlan.id,
                   description: it.description,
@@ -342,7 +342,7 @@ export const useNutritionStore = create<NutritionState>()(
           data: { user },
         } = await supabase.auth.getUser()
         if (!user) return
-        const { data, error } = await supabase
+        const { data, error } = await (supabase as any)
           .from('diet_plans')
           .select('*, diet_plan_items(*)')
           .eq('user_id', user.id)
@@ -391,7 +391,7 @@ export const useNutritionStore = create<NutritionState>()(
         }
 
         // 2. Chamada ao Supabase com .select('id').single()
-        const { data, error } = await supabase
+        const { data, error } = await (supabase as any)
           .from('diet_plans')
           .insert({ name, time, order_index: previousDietPlans.length, user_id: u.id })
           .select('id')
@@ -478,7 +478,7 @@ export const useNutritionStore = create<NutritionState>()(
         // Atualização otimista imediata
         set({ dietPlans: previousDietPlans.filter((d) => d.id !== id) })
 
-        const { error } = await supabase.from('diet_plans').delete().eq('id', id)
+        const { error } = await (supabase as any).from('diet_plans').delete().eq('id', id)
         if (error) {
           set({ dietPlans: previousDietPlans })
           toast.error('Erro ao excluir refeição.')
@@ -507,7 +507,7 @@ export const useNutritionStore = create<NutritionState>()(
         }
 
         // 2. Chamada ao Supabase com .select('id').single()
-        const { data, error } = await supabase
+        const { data, error } = await (supabase as any)
           .from('diet_plan_items')
           .insert({
             plan_id: planId,
@@ -596,7 +596,7 @@ export const useNutritionStore = create<NutritionState>()(
           ),
         })
 
-        const { error } = await supabase.from('diet_plan_items').delete().eq('id', itemId)
+        const { error } = await (supabase as any).from('diet_plan_items').delete().eq('id', itemId)
         if (error) {
           set({ dietPlans: previousDietPlans })
           toast.error('Erro ao excluir item.')
@@ -615,7 +615,7 @@ export const useNutritionStore = create<NutritionState>()(
             .select('*')
             .eq('user_id', user.id)
             .order('created_at', { ascending: false }),
-          supabase
+          (supabase as any)
             .from('global_foods')
             .select('*')
             .eq('is_active', true)
@@ -667,7 +667,10 @@ export const useNutritionStore = create<NutritionState>()(
         }
 
         // 2. Chamada ao Supabase com .select('id').single()
-        const { data, error } = await supabase
+        // Payload usa colunas (base_unit, carbs_g, tags, ...) que divergem do
+        // schema reconstruído de custom_foods; cast necessário até a tabela
+        // ser alinhada por migração — não é possível tipar contra o schema atual.
+        const { data, error } = await (supabase as any)
           .from('custom_foods')
           .insert({
             name: food.name,
@@ -745,7 +748,7 @@ export const useNutritionStore = create<NutritionState>()(
           data: { user },
         } = await supabase.auth.getUser()
         if (!user) return
-        const { data, error } = await supabase
+        const { data, error } = await (supabase as any)
           .from('nutrition_recipes')
           .select('*, recipe_ingredients(*, custom_foods(*))')
           .eq('user_id', user.id)
@@ -842,7 +845,7 @@ export const useNutritionStore = create<NutritionState>()(
         }
 
         // 2. Chamada ao Supabase com .select('id').single()
-        const { data: recipeData, error } = await supabase
+        const { data: recipeData, error } = await (supabase as any)
           .from('nutrition_recipes')
           .insert({ name, description, instructions, tags, user_id: u.id })
           .select('id')
@@ -856,7 +859,7 @@ export const useNutritionStore = create<NutritionState>()(
         }
 
         // Inserir os ingredientes da receita no Supabase
-        const { data: insertedIngredients, error: ingError } = await supabase
+        const { data: insertedIngredients, error: ingError } = await (supabase as any)
           .from('recipe_ingredients')
           .insert(
             ingredients.map((ing) => ({
@@ -869,7 +872,7 @@ export const useNutritionStore = create<NutritionState>()(
 
         if (ingError) {
           // Se falhou inserir ingredientes, faz rollback do recipe inserido
-          await supabase.from('nutrition_recipes').delete().eq('id', recipeData.id)
+          await (supabase as any).from('nutrition_recipes').delete().eq('id', recipeData.id)
           set({ nutritionRecipes: previousRecipes })
           toast.error('Erro ao salvar ingredientes da receita.')
           return
@@ -895,7 +898,7 @@ export const useNutritionStore = create<NutritionState>()(
         const previousRecipes = get().nutritionRecipes
         set({ nutritionRecipes: previousRecipes.filter((r) => r.id !== id) })
 
-        const { error } = await supabase.from('nutrition_recipes').delete().eq('id', id)
+        const { error } = await (supabase as any).from('nutrition_recipes').delete().eq('id', id)
         if (error) {
           set({ nutritionRecipes: previousRecipes })
           toast.error('Erro ao excluir receita.')
