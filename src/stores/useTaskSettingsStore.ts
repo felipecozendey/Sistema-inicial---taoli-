@@ -103,7 +103,7 @@ export const useTaskSettingsStore = create<TaskSettingsState>((set, get) => ({
 
       // Log in admin_audit_logs
       try {
-        await supabase.from('admin_audit_logs').insert({
+        await (supabase as any).from('admin_audit_logs').insert({
           actor_id: user?.id,
           actor_email: userEmail || user?.email || 'admin',
           action: 'update_task_system_settings',
