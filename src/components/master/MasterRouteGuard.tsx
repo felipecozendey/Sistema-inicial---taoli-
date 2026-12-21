@@ -34,6 +34,7 @@ export const MasterRouteGuard: React.FC<MasterRouteGuardProps> = ({ children }) 
     const checkMasterRole = async () => {
       try {
         if (!user) {
+          // Sem sessão: nem consulta o banco — o redirect abaixo é imediato e limpo
           if (isMounted) {
             setIsMaster(false)
             setLoading(false)
