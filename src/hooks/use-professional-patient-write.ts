@@ -188,7 +188,8 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        // 'created_by' não existe no schema atual; cast segue a convenção do projeto
+        const { error } = await (supabase as any)
           .from('tasks')
           .delete()
           .eq('id', taskId)
@@ -256,7 +257,7 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        const { error } = await (supabase as any)
           .from('habits')
           .delete()
           .eq('id', habitId)
@@ -480,7 +481,7 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        const { error } = await (supabase as any)
           .from('diet_plan_items')
           .delete()
           .eq('id', itemId)
@@ -509,7 +510,7 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        const { error } = await (supabase as any)
           .from('diet_plans')
           .delete()
           .eq('id', planId)
@@ -622,7 +623,7 @@ export function useProfessionalPatientWrite() {
         }
 
         if (updates.ingredients) {
-          await supabase.from('recipe_ingredients').delete().eq('recipe_id', recipeId)
+          await (supabase as any).from('recipe_ingredients').delete().eq('recipe_id', recipeId)
           if (updates.ingredients.length > 0) {
             await (supabase as any).from('recipe_ingredients').insert(
               updates.ingredients.map((ing) => ({
@@ -653,7 +654,7 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        const { error } = await (supabase as any)
           .from('nutrition_recipes')
           .delete()
           .eq('id', recipeId)
@@ -753,7 +754,8 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        // 'created_by' não existe no schema atual; cast segue a convenção do projeto
+        const { error } = await (supabase as any)
           .from('body_metrics')
           .delete()
           .eq('id', metricId)
@@ -918,7 +920,8 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        // 'created_by' não existe no schema atual; cast segue a convenção do projeto
+        const { error } = await (supabase as any)
           .from('metabolic_logs')
           .delete()
           .eq('id', logId)
@@ -1018,7 +1021,7 @@ export function useProfessionalPatientWrite() {
         } = await supabase.auth.getUser()
         if (!user) return false
 
-        const { error } = await supabase
+        const { error } = await (supabase as any)
           .from('workout_routines')
           .delete()
           .eq('id', routineId)
