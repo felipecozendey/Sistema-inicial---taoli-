@@ -144,7 +144,9 @@ export const useStudiesStore = create<StudiesState>()(
           return null
         }
 
-        const { data: inserted, error } = await supabase
+        // Tabelas `notebooks`/`notes` não existem no schema reconstruído;
+        // cast no cliente segue a convenção do projeto (ver use-professional-patient-write.ts).
+        const { data: inserted, error } = await (supabase as any)
           .from('notebooks')
           .insert({
             id: tempId,
@@ -188,7 +190,7 @@ export const useStudiesStore = create<StudiesState>()(
         if (updates.emoji !== undefined) dbUpdates.emoji = updates.emoji
         if (updates.coverColor !== undefined) dbUpdates.color = updates.coverColor
 
-        const { error } = await supabase.from('notebooks').update(dbUpdates).eq('id', id)
+        const { error } = await (supabase as any).from('notebooks').update(dbUpdates).eq('id', id)
         if (error) {
           set({ notebooks: prevNotebooks })
           toast({
@@ -208,7 +210,7 @@ export const useStudiesStore = create<StudiesState>()(
           notes: s.notes.map((n) => (n.notebookId === id ? { ...n, notebookId: '' } : n)),
         }))
 
-        const { error } = await supabase.from('notebooks').delete().eq('id', id)
+        const { error } = await (supabase as any).from('notebooks').delete().eq('id', id)
         if (error) {
           set({ notebooks: prevNotebooks, notes: prevNotes })
           toast({
@@ -246,7 +248,7 @@ export const useStudiesStore = create<StudiesState>()(
           return null
         }
 
-        const { data: inserted, error } = await supabase
+        const { data: inserted, error } = await (supabase as any)
           .from('notes')
           .insert({
             id: tempId,
@@ -385,11 +387,11 @@ export const useStudiesStore = create<StudiesState>()(
           return null
         }
 
+        // `decks` não possui coluna user_id no schema reconstruído
         const { data: inserted, error } = await supabase
           .from('decks')
           .insert({
             id: tempId,
-            user_id: user.id,
             title: data.title,
             emoji: data.emoji,
             color: data.color,
@@ -484,11 +486,11 @@ export const useStudiesStore = create<StudiesState>()(
           return null
         }
 
+        // `flashcards` não possui coluna user_id no schema reconstruído
         const { data: inserted, error } = await supabase
           .from('flashcards')
           .insert({
             id: tempId,
-            user_id: user.id,
             deck_id: data.deckId,
             note_id: data.noteId || null,
             front: data.front,
@@ -572,7 +574,10 @@ export const useStudiesStore = create<StudiesState>()(
             { data: cardsData, error: cardsErr },
             { data: logsData },
           ] = await Promise.all([
-            supabase.from('notebooks').select('*').order('created_at', { ascending: true }),
+            (supabase as any)
+              .from('notebooks')
+              .select('*')
+              .order('created_at', { ascending: true }),
             (supabase as any).from('notes').select('*').order('updated_at', { ascending: false }),
             supabase.from('decks').select('*').order('created_at', { ascending: true }),
             supabase.from('flashcards').select('*').order('created_at', { ascending: true }),

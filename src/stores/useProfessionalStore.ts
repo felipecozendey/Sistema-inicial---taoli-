@@ -525,7 +525,9 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       }
 
       // Collect professional user ids
-      const profUserIds = Array.from(new Set(links.map((l: any) => l.professional_id)))
+      const profUserIds = Array.from(
+        new Set<string>(links.map((l: any) => l.professional_id as string)),
+      )
       const [profProfilesRes, clinicProfilesRes] = await Promise.all([
         supabase.from('profiles').select('id, name, email').in('id', profUserIds),
         (supabase as any).from('professional_profiles').select('*').in('user_id', profUserIds),
@@ -1477,7 +1479,9 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
 
       if (error) throw error
       const rawList = data || []
-      const profIds = Array.from(new Set(rawList.map((n: any) => n.professional_id)))
+      const profIds = Array.from(
+        new Set<string>(rawList.map((n: any) => n.professional_id as string)),
+      )
       const namesMap = await get().getProfessionalNames(profIds)
 
       return rawList.map((n: any) => ({
@@ -2090,7 +2094,9 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       const allowMultidisciplinary = links.some((l: any) => Boolean(l.allow_multidisciplinary))
 
       // Collect all professional IDs
-      const profIds = Array.from(new Set(links.map((l: any) => l.professional_id)))
+      const profIds = Array.from(
+        new Set<string>(links.map((l: any) => l.professional_id as string)),
+      )
       const namesCache = await get().getProfessionalNames(profIds)
 
       // Normalize helper

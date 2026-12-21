@@ -39,7 +39,9 @@ export const useTaskSettingsStore = create<TaskSettingsState>((set, get) => ({
   fetchSettings: async () => {
     set({ isLoading: true })
     try {
-      const { data, error } = await supabase
+      // Tabela `task_system_settings` não existe no schema reconstruído (live usa
+      // `task_settings` com JSONB); cast no cliente segue a convenção do projeto.
+      const { data, error } = await (supabase as any)
         .from('task_system_settings')
         .select('*')
         .eq('id', 'default')
@@ -84,7 +86,7 @@ export const useTaskSettingsStore = create<TaskSettingsState>((set, get) => ({
         data: { user },
       } = await supabase.auth.getUser()
 
-      const { error } = await supabase.from('task_system_settings').upsert({
+      const { error } = await (supabase as any).from('task_system_settings').upsert({
         id: 'default',
         ...merged,
         updated_by: user?.id ?? null,
