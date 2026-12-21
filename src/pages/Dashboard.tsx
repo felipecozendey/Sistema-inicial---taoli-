@@ -3,7 +3,6 @@ import { useNavigate, Link } from 'react-router-dom'
 import { useAppStore } from '@/stores/useAppStore'
 import { useAuth } from '@/hooks/use-auth'
 import { useFocusRadar } from '@/components/focus-radar/focus-radar-provider'
-import { CircularProgress } from '@/components/ui/circular-progress'
 import { TaskCard } from '@/components/tasks/task-card'
 import { UnifiedCreateButton } from '@/components/unified-create-button'
 import { HabitCard } from '@/components/habits/habit-card'
@@ -53,13 +52,7 @@ export default function Dashboard() {
 
   const today = new Date().toISOString().split('T')[0]
   const todayTasks = tasks.filter((t: any) => t.dueDate === today)
-  const completedTasks = todayTasks.filter((t: any) => t.completed)
-  const taskPercent =
-    todayTasks.length === 0 ? 0 : Math.round((completedTasks.length / todayTasks.length) * 100)
   const todayHabits = getTodayHabits(habits)
-  const completedHabits = todayHabits.filter((h: any) => h.completions.includes(today))
-  const habitPercent =
-    todayHabits.length === 0 ? 0 : Math.round((completedHabits.length / todayHabits.length) * 100)
   const maxStreak = Math.max(0, ...habits.map((h: any) => calculateStreak(h.completions)))
 
   // Condição para tira compacta "Resumo do dia": se houver dados de foco hoje
@@ -175,41 +168,8 @@ export default function Dashboard() {
             onGoToFocus={() => setMainTab('foco')}
           />
 
-          {/* Anéis de progresso */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="bg-card border-2 border-b-4 rounded-3xl p-6 flex flex-col items-center justify-center shadow-sm">
-              <h3 className="text-lg font-extrabold mb-4 text-[#1CB0F6]">Performance</h3>
-              <div className="[--ring:199_92%_54%] [--primary:199_92%_54%]">
-                <CircularProgress value={taskPercent} size={140} strokeWidth={12}>
-                  <span className="text-3xl font-extrabold tracking-tighter">{taskPercent}%</span>
-                  <span className="text-xs text-muted-foreground font-bold uppercase tracking-wider mt-1">
-                    {completedTasks.length}/{todayTasks.length}
-                  </span>
-                </CircularProgress>
-              </div>
-            </div>
-
-            <div className="bg-card border-2 border-b-4 rounded-3xl p-6 flex flex-col items-center justify-center shadow-sm">
-              <h3 className="text-lg font-extrabold mb-4 text-[#FFC800]">Hábitos</h3>
-              <div className="[--ring:47_100%_50%] [--primary:47_100%_50%]">
-                <CircularProgress value={habitPercent} size={140} strokeWidth={12}>
-                  <span className="text-3xl font-extrabold tracking-tighter">{habitPercent}%</span>
-                  <span className="text-xs text-muted-foreground font-bold uppercase tracking-wider mt-1">
-                    {completedHabits.length}/{todayHabits.length}
-                  </span>
-                </CircularProgress>
-              </div>
-            </div>
-          </div>
-
-          {/* Chip de Sequência */}
-          <div className="flex items-center justify-center gap-2">
-            <div className="flex items-center gap-1.5 text-[#374151] bg-[#FFC800] px-4 py-2 rounded-full text-sm font-extrabold shadow-sm border-b-2 border-[#D9A700]">
-              <Flame className="w-4 h-4 fill-[#374151]" /> Sequência: {maxStreak} dias
-            </div>
-          </div>
-
-          {/* Novos Gráficos Inteligentes Compactos (Ritmo 7d + Foco + Comparativo Hoje vs Média) */}
+          {/* Cards unificados por setor: Tarefas · Hábitos · Foco
+              (anel de progresso + hoje vs média 7d + gráfico de 7 dias) */}
           <SmartCharts
             tasks={tasks}
             habits={habits}
@@ -217,6 +177,13 @@ export default function Dashboard() {
             todayStats={todayStats}
             todayStr={today}
           />
+
+          {/* Chip de Sequência */}
+          <div className="flex items-center justify-center gap-2">
+            <div className="flex items-center gap-1.5 text-[#374151] bg-[#FFC800] px-4 py-2 rounded-full text-sm font-extrabold shadow-sm border-b-2 border-[#D9A700]">
+              <Flame className="w-4 h-4 fill-[#374151]" /> Sequência: {maxStreak} dias
+            </div>
+          </div>
 
           {/* HealthSummary */}
           <HealthSummary />
