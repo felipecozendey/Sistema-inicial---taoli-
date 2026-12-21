@@ -23,6 +23,7 @@ import { toast } from 'sonner'
 import Layout from './components/Layout'
 import Landing from './pages/Landing'
 import Login from './pages/Login'
+import { ResetPassword } from './pages/ResetPassword'
 import NotFound from './pages/NotFound'
 import Dashboard from './pages/Dashboard'
 import Tasks from './pages/TasksAndHabits'
@@ -200,6 +201,7 @@ function AppInner() {
               {/* Rotas Públicas */}
               <Route path="/" element={<Landing />} />
               <Route path="/login" element={<Login />} />
+              <Route path="/reset-password" element={<ResetPassword />} />
 
               {/* Rotas Protegidas dentro do Layout e SuspendedGuard */}
               <Route

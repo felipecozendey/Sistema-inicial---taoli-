@@ -6,6 +6,8 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Sparkles, ArrowLeft, CheckCircle2 } from 'lucide-react'
 import { useSiteSettingsStore, useBrandName } from '@/stores/useSiteSettingsStore'
+import { ForgotPasswordModal } from '@/components/auth/forgot-password-modal'
+import { GoogleButton } from '@/components/auth/google-button'
 
 export function AuthScreen() {
   const { signIn, signUp, user } = useAuth()
@@ -22,6 +24,7 @@ export function AuthScreen() {
   const [error, setError] = useState<string | null>(null)
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
+  const [forgotOpen, setForgotOpen] = useState(false)
 
   useEffect(() => {
     loadSiteData()
@@ -159,7 +162,29 @@ export function AuthScreen() {
                 ? 'Criar Conta'
                 : settings.login_button_label || 'Entrar'}
           </GameButton>
+
+          {!isSignUp && (
+            <button
+              type="button"
+              onClick={() => setForgotOpen(true)}
+              className="mx-auto block text-xs font-bold text-[#1CB0F6] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+            >
+              Esqueci minha senha?
+            </button>
+          )}
+
+          <div className="flex items-center gap-3">
+            <span className="h-px flex-1 bg-border" />
+            <span className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+              ou
+            </span>
+            <span className="h-px flex-1 bg-border" />
+          </div>
+
+          <GoogleButton />
         </form>
+
+        <ForgotPasswordModal open={forgotOpen} onOpenChange={setForgotOpen} defaultEmail={email} />
 
         {allowSignup && (
           <p className="text-center text-xs text-muted-foreground font-semibold">
