@@ -1,5 +1,6 @@
 import { create } from './create-store'
 import { supabase } from '@/lib/supabase/client'
+import { extractEdgeFunctionError } from '@/lib/supabase/functions'
 import { toast } from 'sonner'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useAuth } from '@/hooks/use-auth'
@@ -320,7 +321,10 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !resData?.ok) {
-        const errorMsg = resData?.error || error?.message || 'Falha ao criar usuário'
+        const errorMsg = await extractEdgeFunctionError(
+          error ?? new Error(resData?.error || 'Falha ao criar usuário'),
+          'Falha ao criar usuário',
+        )
         toast.error(errorMsg)
         return null
       }
@@ -357,7 +361,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
         hasEmailProvider: Boolean(resData.data.has_email_provider),
       }
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Erro inesperado ao criar usuário'
+      const message = await extractEdgeFunctionError(err, 'Erro inesperado ao criar usuário')
       toast.error(message)
       return null
     }
@@ -410,7 +414,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !data?.ok) {
-        throw new Error(data?.error || error?.message || 'Erro ao alterar papel')
+        throw error ?? new Error(data?.error || 'Erro ao alterar papel')
       }
 
       toast.success(`Papel do usuário alterado para ${newRole === 'master' ? 'Master' : 'Comum'}`)
@@ -418,7 +422,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
     } catch (err) {
       // Rollback
       set({ profiles: prevProfiles })
-      const message = err instanceof Error ? err.message : 'Falha ao alterar papel do usuário'
+      const message = await extractEdgeFunctionError(err, 'Falha ao alterar papel do usuário')
       toast.error(message)
       return false
     }
@@ -436,14 +440,14 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !data?.ok) {
-        throw new Error(data?.error || error?.message || 'Erro ao suspender usuário')
+        throw error ?? new Error(data?.error || 'Erro ao suspender usuário')
       }
 
       toast.success('Usuário suspenso com sucesso!')
       return true
     } catch (err) {
       set({ profiles: prevProfiles })
-      const message = err instanceof Error ? err.message : 'Falha ao suspender usuário'
+      const message = await extractEdgeFunctionError(err, 'Falha ao suspender usuário')
       toast.error(message)
       return false
     }
@@ -461,14 +465,14 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !data?.ok) {
-        throw new Error(data?.error || error?.message || 'Erro ao reativar usuário')
+        throw error ?? new Error(data?.error || 'Erro ao reativar usuário')
       }
 
       toast.success('Usuário reativado com sucesso!')
       return true
     } catch (err) {
       set({ profiles: prevProfiles })
-      const message = err instanceof Error ? err.message : 'Falha ao reativar usuário'
+      const message = await extractEdgeFunctionError(err, 'Falha ao reativar usuário')
       toast.error(message)
       return false
     }
@@ -491,15 +495,15 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !data?.ok) {
-        throw new Error(data?.error || error?.message || 'Erro ao excluir usuário')
+        throw error ?? new Error(data?.error || 'Erro ao excluir usuário')
       }
 
       toast.success(`Usuário ${target.email} excluído permanentemente`)
       get().loadMasterData()
       return true
-    } catch (err: any) {
+    } catch (err) {
       set({ profiles: prevProfiles })
-      const message = err?.message || 'Falha ao excluir usuário'
+      const message = await extractEdgeFunctionError(err, 'Falha ao excluir usuário')
       toast.error(message)
       return false
     }
@@ -531,7 +535,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !resData?.ok) {
-        throw new Error(resData?.error || error?.message || 'Falha ao atualizar usuário')
+        throw error ?? new Error(resData?.error || 'Falha ao atualizar usuário')
       }
 
       toast.success('Perfil atualizado com sucesso!')
@@ -539,8 +543,9 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       return { ok: true }
     } catch (err: any) {
       set({ profiles: prevProfiles })
-      toast.error(err.message || 'Erro ao atualizar usuário')
-      return { ok: false, error: err.message }
+      const message = await extractEdgeFunctionError(err, 'Erro ao atualizar usuário')
+      toast.error(message)
+      return { ok: false, error: message }
     }
   },
 
@@ -555,7 +560,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !resData?.ok) {
-        throw new Error(resData?.error || error?.message || 'Falha ao redefinir senha')
+        throw error ?? new Error(resData?.error || 'Falha ao redefinir senha')
       }
 
       toast.success('Senha redefinida com sucesso!')
@@ -564,9 +569,10 @@ export const useMasterStore = create<MasterState>((set, get) => ({
         password: resData?.data?.password,
         has_email_provider: resData?.data?.has_email_provider,
       }
-    } catch (err: any) {
-      toast.error(err.message || 'Erro ao redefinir senha')
-      return { ok: false, error: err.message }
+    } catch (err) {
+      const message = await extractEdgeFunctionError(err, 'Erro ao redefinir senha')
+      toast.error(message)
+      return { ok: false, error: message }
     }
   },
 
@@ -589,14 +595,15 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       }
 
       if (error || !resData?.ok) {
-        throw new Error(resData?.error || error?.message || 'Falha ao enviar e-mail')
+        throw error ?? new Error(resData?.error || 'Falha ao enviar e-mail')
       }
 
       toast.success('Senha enviada por e-mail!')
       return { ok: true, has_email_provider: true }
-    } catch (err: any) {
-      toast.error(err.message || 'Erro ao enviar e-mail')
-      return { ok: false, error: err.message }
+    } catch (err) {
+      const message = await extractEdgeFunctionError(err, 'Erro ao enviar e-mail')
+      toast.error(message)
+      return { ok: false, error: message }
     }
   },
 
@@ -610,7 +617,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !resData?.ok) {
-        throw new Error(resData?.error || error?.message || 'Falha ao processar confirmação')
+        throw error ?? new Error(resData?.error || 'Falha ao processar confirmação')
       }
 
       const hasEmail = resData?.data?.has_email_provider
@@ -627,9 +634,10 @@ export const useMasterStore = create<MasterState>((set, get) => ({
         action_link: actionLink,
         has_email_provider: hasEmail,
       }
-    } catch (err: any) {
-      toast.error(err.message || 'Erro ao reenviar confirmação')
-      return { ok: false, error: err.message }
+    } catch (err) {
+      const message = await extractEdgeFunctionError(err, 'Erro ao reenviar confirmação')
+      toast.error(message)
+      return { ok: false, error: message }
     }
   },
 
@@ -643,7 +651,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !resData?.ok) {
-        throw new Error(resData?.error || error?.message || 'Falha ao carregar detalhes')
+        throw error ?? new Error(resData?.error || 'Falha ao carregar detalhes')
       }
 
       const overridesList: Array<{ feature_key: string; enabled: boolean }> =
@@ -662,9 +670,10 @@ export const useMasterStore = create<MasterState>((set, get) => ({
         audit_logs: mappedLogs,
         has_email_provider: resData?.data?.has_email_provider,
       }
-    } catch (err: any) {
-      toast.error(err.message || 'Erro ao buscar detalhes')
-      return { ok: false, error: err.message }
+    } catch (err) {
+      const message = await extractEdgeFunctionError(err, 'Erro ao buscar detalhes')
+      toast.error(message)
+      return { ok: false, error: message }
     }
   },
 
@@ -680,14 +689,15 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       })
 
       if (error || !resData?.ok) {
-        throw new Error(resData?.error || error?.message || 'Falha ao salvar permissão')
+        throw error ?? new Error(resData?.error || 'Falha ao salvar permissão')
       }
 
       toast.success('Permissão do usuário atualizada!')
       return { ok: true }
-    } catch (err: any) {
-      toast.error(err.message || 'Erro ao atualizar permissão')
-      return { ok: false, error: err.message }
+    } catch (err) {
+      const message = await extractEdgeFunctionError(err, 'Erro ao atualizar permissão')
+      toast.error(message)
+      return { ok: false, error: message }
     }
   },
 

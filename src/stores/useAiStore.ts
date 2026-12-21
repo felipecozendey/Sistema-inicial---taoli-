@@ -1,5 +1,6 @@
 import { create } from './create-store'
 import { supabase } from '@/lib/supabase/client'
+import { extractEdgeFunctionError } from '@/lib/supabase/functions'
 import { toast } from 'sonner'
 import type { Tables, TablesUpdate } from '@/lib/supabase/types'
 
@@ -357,18 +358,21 @@ export const useAiStore = create<AiState>((set, get) => ({
       set({ testingProvider: null })
 
       if (error || !data?.ok) {
-        const errorMsg = data?.error || error?.message || 'Falha ao validar chave de API.'
-        toast.error(errorMsg)
-        return { ok: false, message: errorMsg }
+        // HTTP 4xx/5xx: o invoke lança FunctionsHttpError e cai no catch abaixo;
+        // aqui só sobra `error` (FunctionsRelayError) ou corpo ok:false.
+        throw error ?? new Error(data?.error || 'Falha ao validar chave de API.')
       }
 
       const successMsg =
         data?.message || 'Chave validada com sucesso! O provedor respondeu à chamada de teste.'
       toast.success(successMsg)
       return { ok: true, message: successMsg }
-    } catch (err: any) {
+    } catch (err) {
       set({ testingProvider: null })
-      const msg = err?.message || 'Erro inesperado ao testar conexão.'
+      // FunctionsHttpError: extrai a mensagem amigável do corpo JSON da função
+      // (ex.: "Chave recusada... aguarde ~1 min"), nunca a string técnica
+      // "Edge Function returned a non-2xx status code".
+      const msg = await extractEdgeFunctionError(err, 'Falha ao validar chave de API.')
       toast.error(msg)
       return { ok: false, message: msg }
     }
