@@ -37,7 +37,9 @@ export const useFeatureFlagsStore = create<FeatureFlagsState>((set, get) => ({
     set({ loading: true })
     try {
       // 1. Fetch global feature flags
-      const { data, error } = await supabase.from('feature_flags').select('key, enabled')
+      // Tabela `feature_flags` não existe no schema reconstruído; cast no
+      // cliente segue a convenção do projeto (ver use-professional-patient-write.ts).
+      const { data, error } = await (supabase as any).from('feature_flags').select('key, enabled')
 
       if (error) {
         console.warn('[useFeatureFlagsStore] Erro ao carregar feature_flags:', error.message)

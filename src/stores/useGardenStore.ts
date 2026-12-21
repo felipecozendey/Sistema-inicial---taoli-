@@ -44,7 +44,9 @@ export const useGardenStore = create<GardenStore>((set, get) => ({
       }
 
       // Fetch garden state
-      let { data: stateData, error: stateError } = await supabase
+      // Tabela `garden_state` não existe no schema reconstruído; cast no cliente
+      // segue a convenção do projeto (ver use-professional-patient-write.ts).
+      let { data: stateData, error: stateError } = await (supabase as any)
         .from('garden_state')
         .select('*')
         .eq('user_id', user.id)
@@ -52,7 +54,7 @@ export const useGardenStore = create<GardenStore>((set, get) => ({
 
       if (!stateData && !stateError) {
         // Create initial garden state with 50 starting points so user can test right away
-        const { data: newState, error: insertError } = await supabase
+        const { data: newState, error: insertError } = await (supabase as any)
           .from('garden_state')
           .insert({
             user_id: user.id,
@@ -127,7 +129,7 @@ export const useGardenStore = create<GardenStore>((set, get) => ({
       } = await supabase.auth.getUser()
       if (!user) return
 
-      await supabase.from('garden_state').upsert(
+      await (supabase as any).from('garden_state').upsert(
         {
           user_id: user.id,
           points: newPoints,
@@ -170,7 +172,7 @@ export const useGardenStore = create<GardenStore>((set, get) => ({
       } = await supabase.auth.getUser()
       if (!user) return true
 
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('garden_state')
         .update({
           points: newPoints,

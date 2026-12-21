@@ -344,8 +344,8 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
     if (missing.length > 0) {
       try {
         const [profilesRes, clinicRes] = await Promise.all([
-          supabase.from('profiles').select('id, display_name, email').in('id', missing),
-          supabase
+          supabase.from('profiles').select('id, name, email').in('id', missing),
+          (supabase as any)
             .from('professional_profiles')
             .select('user_id, profession')
             .in('user_id', missing),
@@ -360,7 +360,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
 
         if (profilesRes.data) {
           profilesRes.data.forEach((p: any) => {
-            const rawName = (p.display_name || p.email?.split('@')[0] || '').trim()
+            const rawName = (p.name || p.email?.split('@')[0] || '').trim()
             if (!rawName) {
               cache.set(p.id, 'Profissional')
               return
@@ -405,7 +405,11 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
 
       // Fetch professional profile, patient links, appointments, notes, user's profile (for professional_locations)
       const [profRes, linksRes, apptsRes, notesRes, userProfileRes] = await Promise.all([
-        supabase.from('professional_profiles').select('*').eq('user_id', user.id).maybeSingle(),
+        (supabase as any)
+          .from('professional_profiles')
+          .select('*')
+          .eq('user_id', user.id)
+          .maybeSingle(),
         supabase
           .from('professional_patients')
           .select('*')
@@ -421,7 +425,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
           .select('*')
           .eq('professional_id', user.id)
           .order('created_at', { ascending: false }),
-        supabase
+        (supabase as any)
           .from('profiles')
           .select('id, professional_locations')
           .eq('id', user.id)
@@ -429,9 +433,9 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       ])
 
       const loadedLocations: CareLocation[] = Array.isArray(
-        userProfileRes.data?.professional_locations,
+        (userProfileRes.data as any)?.professional_locations,
       )
-        ? (userProfileRes.data.professional_locations as any[])
+        ? ((userProfileRes.data as any).professional_locations as any[])
         : []
 
       const rawLinks = linksRes.data || []
@@ -447,22 +451,18 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
         ]),
       )
 
-      let patientProfilesMap: Record<
-        string,
-        { name: string; email: string; is_offline?: boolean }
-      > = {}
+      let patientProfilesMap: Record<string, { name: string; email: string }> = {}
       if (patientIds.length > 0) {
         const { data: pProfiles } = await supabase
           .from('profiles')
-          .select('id, display_name, email, is_offline')
+          .select('id, name, email')
           .in('id', patientIds)
 
         if (pProfiles) {
           pProfiles.forEach((p: any) => {
             patientProfilesMap[p.id] = {
-              name: p.display_name || p.email.split('@')[0],
-              email: p.email,
-              is_offline: Boolean(p.is_offline),
+              name: p.name || p.email?.split('@')[0] || 'Paciente',
+              email: p.email || '',
             }
           })
         }
@@ -472,7 +472,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
         ...l,
         granted_pages: Array.isArray(l.granted_pages) ? l.granted_pages : [],
         allow_multidisciplinary: Boolean(l.allow_multidisciplinary),
-        is_offline: Boolean(patientProfilesMap[l.patient_id]?.is_offline),
+        is_offline: Boolean((l as any).is_offline),
         offline_details: l.offline_details || {},
         patient_name: patientProfilesMap[l.patient_id]?.name || 'Paciente',
         patient_email: patientProfilesMap[l.patient_id]?.email || '',
@@ -525,8 +525,8 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       // Collect professional user ids
       const profUserIds = Array.from(new Set(links.map((l: any) => l.professional_id)))
       const [profProfilesRes, clinicProfilesRes] = await Promise.all([
-        supabase.from('profiles').select('id, display_name, email').in('id', profUserIds),
-        supabase.from('professional_profiles').select('*').in('user_id', profUserIds),
+        supabase.from('profiles').select('id, name, email').in('id', profUserIds),
+        (supabase as any).from('professional_profiles').select('*').in('user_id', profUserIds),
       ])
 
       const profMap: Record<string, { name: string; email: string }> = {}
@@ -536,9 +536,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
         profProfilesRes.data.forEach((p: any) => {
           const emailPrefix = p.email ? p.email.split('@')[0] : ''
           profMap[p.id] = {
-            name: p.display_name?.trim()
-              ? p.display_name
-              : emailPrefix || p.email || 'Profissional',
+            name: p.name?.trim() ? p.name : emailPrefix || p.email || 'Profissional',
             email: p.email || '',
           }
         })
@@ -602,14 +600,18 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
 
       let res
       if (current?.id) {
-        res = await supabase
+        res = await (supabase as any)
           .from('professional_profiles')
           .update(payload)
           .eq('user_id', user.id)
           .select()
           .single()
       } else {
-        res = await supabase.from('professional_profiles').insert(payload).select().single()
+        res = await (supabase as any)
+          .from('professional_profiles')
+          .insert(payload)
+          .select()
+          .single()
       }
 
       if (res.error) throw res.error
@@ -631,13 +633,17 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
     }
     try {
       const { data, error } = await supabase.rpc('check_offline_email', {
-        email_to_check: cleanEmail,
+        p_email: cleanEmail,
       })
       if (error) {
         console.error('checkOfflineEmail error:', error)
         return { status: 'free' }
       }
-      return data as {
+      // A RPC real (p_email) retorna boolean: existe/occupied.
+      const exists = Boolean(data)
+      return {
+        status: exists ? 'already_linked' : 'free',
+      } as {
         status: 'free' | 'offline_patient' | 'registered_user' | 'already_linked'
         patient_id?: string
         first_professional_id?: string
@@ -659,9 +665,9 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       } = await supabase.auth.getUser()
       if (!user) throw new Error('Não autenticado')
 
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('profiles')
-        .update({ professional_locations: locations as any })
+        .update({ professional_locations: (locations as any) ?? null })
         .eq('id', user.id)
 
       if (error) throw error
@@ -765,14 +771,14 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       if (!user) throw new Error('Não autenticado')
 
       // Call create_offline_patient RPC
+      // Assinatura real: (p_professional_id, p_name, p_email, p_phone, p_birth_date).
+      // notes/gender ficam apenas no offline_details do vínculo.
       const { data: newPatientId, error: rpcErr } = await supabase.rpc('create_offline_patient', {
         p_professional_id: user.id,
+        p_name: cleanName,
         p_email: cleanEmail || null,
-        p_display_name: cleanName,
         p_phone: data.phone?.trim() || null,
         p_birth_date: data.birthDate || null,
-        p_notes: data.notes?.trim() || null,
-        p_gender: data.gender || null,
       })
 
       if (rpcErr) {
@@ -975,7 +981,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
       // Look up target profile by email
       const { data: targetProfile, error: searchErr } = await supabase
         .from('profiles')
-        .select('id, display_name, email')
+        .select('id, name, email')
         .eq('email', cleanEmail)
         .maybeSingle()
 
@@ -1020,7 +1026,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
 
       const newLink: PatientLink = {
         ...(created as any),
-        patient_name: targetProfile.display_name || targetProfile.email.split('@')[0],
+        patient_name: (targetProfile as any).name || targetProfile.email.split('@')[0],
         patient_email: targetProfile.email,
       }
 
@@ -1839,7 +1845,7 @@ export const useProfessionalStore = create<ProfessionalState>((set, get) => ({
           .lte('date', lastDayOfMonth)
           .order('date', { ascending: false })
           .limit(100),
-        supabase.from('investments').select('*').eq('user_id', patientId),
+        (supabase as any).from('investments').select('*').eq('user_id', patientId),
         supabase
           .from('billings')
           .select('*')

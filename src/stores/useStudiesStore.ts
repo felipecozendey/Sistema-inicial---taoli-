@@ -319,7 +319,9 @@ export const useStudiesStore = create<StudiesState>()(
         if (updates.notebookId !== undefined) updateData.notebook_id = updates.notebookId || null
         if (updates.tags !== undefined) updateData.tag_ids = updates.tags
 
-        const { error } = await supabase.from('notes').update(updateData).eq('id', id)
+        // Tabela `notes` não existe no schema reconstruído; cast no cliente
+        // segue a convenção do projeto (ver use-professional-patient-write.ts).
+        const { error } = await (supabase as any).from('notes').update(updateData).eq('id', id)
         if (error) {
           set({ notes: prevNotes })
           toast({
@@ -342,7 +344,7 @@ export const useStudiesStore = create<StudiesState>()(
         // Clean up orphan references first
         cleanupOrphanReferences(id)
 
-        const { error } = await supabase.from('notes').delete().eq('id', id)
+        const { error } = await (supabase as any).from('notes').delete().eq('id', id)
         if (error) {
           set({ notes: prevNotes, flashcards: prevFlashcards })
           toast({
@@ -571,7 +573,7 @@ export const useStudiesStore = create<StudiesState>()(
             { data: logsData },
           ] = await Promise.all([
             supabase.from('notebooks').select('*').order('created_at', { ascending: true }),
-            supabase.from('notes').select('*').order('updated_at', { ascending: false }),
+            (supabase as any).from('notes').select('*').order('updated_at', { ascending: false }),
             supabase.from('decks').select('*').order('created_at', { ascending: true }),
             supabase.from('flashcards').select('*').order('created_at', { ascending: true }),
             (supabase as any)

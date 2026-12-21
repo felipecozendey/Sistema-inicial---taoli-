@@ -389,8 +389,9 @@ export const useSystemStore = create<SystemState>((set, get) => ({
     set({ globalExercises: [optimisticExercise, ...previousExercises] })
 
     try {
-      const { data, error } = await supabase
-        .from('global_exercises')
+      // Colunas `difficulty`/`instructions`/`video_url` não existem na tabela
+      // reconstruída; cast no cliente segue a convenção do projeto.
+      const { data, error } = await (supabase.from('global_exercises') as any)
         .insert({
           name: input.name,
           muscle_group: input.muscleGroup,

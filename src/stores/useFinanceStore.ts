@@ -458,7 +458,9 @@ let state: FinanceStoreState = {
       data: { session },
     } = await supabase.auth.getSession()
     if (!session) return
-    const { data } = await supabase
+    // Tabela `passwords` não existe no schema reconstruído; cast no cliente
+    // segue a convenção do projeto (ver use-professional-patient-write.ts).
+    const { data } = await (supabase as any)
       .from('passwords')
       .select('*')
       .eq('user_id', session.user.id)
@@ -658,12 +660,14 @@ let state: FinanceStoreState = {
     if (tx.investmentId) {
       const targetInv = recomputedInv.find((i) => i.id === tx.investmentId)
       if (targetInv) {
-        supabase
+        // Tabelas `investments`/`investment_goals` não existem no schema
+        // reconstruído; cast no cliente segue a convenção do projeto.
+        ;(supabase as any)
           .from('investments')
           .update({
             invested_amount: targetInv.investedAmount,
             current_amount: targetInv.currentAmount,
-          } as any)
+          })
           .eq('id', tx.investmentId)
           .then()
       }
@@ -671,11 +675,11 @@ let state: FinanceStoreState = {
     if (tx.goalId) {
       const targetGoal = recomputedGoals.find((g) => g.id === tx.goalId)
       if (targetGoal) {
-        supabase
+        ;(supabase as any)
           .from('investment_goals')
           .update({
             current_amount: targetGoal.currentAmount,
-          } as any)
+          })
           .eq('id', tx.goalId)
           .then()
       }
@@ -714,12 +718,12 @@ let state: FinanceStoreState = {
     if (targetTx.investmentId) {
       const targetInv = nextInvestments.find((i) => i.id === targetTx.investmentId)
       if (targetInv) {
-        supabase
+        ;(supabase as any)
           .from('investments')
           .update({
             invested_amount: targetInv.investedAmount,
             current_amount: targetInv.currentAmount,
-          } as any)
+          })
           .eq('id', targetTx.investmentId)
           .then()
       }
@@ -727,11 +731,11 @@ let state: FinanceStoreState = {
     if (targetTx.goalId) {
       const targetGoal = nextGoals.find((g) => g.id === targetTx.goalId)
       if (targetGoal) {
-        supabase
+        ;(supabase as any)
           .from('investment_goals')
           .update({
             current_amount: targetGoal.currentAmount,
-          } as any)
+          })
           .eq('id', targetTx.goalId)
           .then()
       }
@@ -751,7 +755,8 @@ let state: FinanceStoreState = {
     } = await supabase.auth.getSession()
     if (!session) return
 
-    const { data, error } = await (supabase.from('passwords') as any)
+    const { data, error } = await (supabase as any)
+      .from('passwords')
       .insert({
         user_id: session.user.id,
         title: pwd.title,
@@ -773,7 +778,7 @@ let state: FinanceStoreState = {
   deletePassword: async (id: string) => {
     const prev = state.passwords
     setState({ passwords: prev.filter((p) => p.id !== id) })
-    const { error } = await supabase.from('passwords').delete().eq('id', id)
+    const { error } = await (supabase as any).from('passwords').delete().eq('id', id)
     if (error) {
       setState({ passwords: prev })
       toast.error('Erro ao remover senha')
@@ -1075,7 +1080,12 @@ let state: FinanceStoreState = {
     setState({
       transactions: prev.map((t) => (t.id === id ? { ...t, status: newStatus } : t)),
     })
-    const { error } = await supabase.from('transactions').update({ status: newStatus }).eq('id', id)
+    // Coluna `status` não existe na tabela reconstruída; cast no cliente segue
+    // a convenção do projeto (ver use-professional-patient-write.ts).
+    const { error } = await (supabase as any)
+      .from('transactions')
+      .update({ status: newStatus })
+      .eq('id', id)
     if (error) {
       setState({ transactions: prev })
       toast.error('Erro ao atualizar status')
@@ -1099,7 +1109,9 @@ let state: FinanceStoreState = {
     } = await supabase.auth.getSession()
     if (!session) return
 
-    const { data, error } = await supabase
+    // Coluna `parent_id` não existe na tabela reconstruída; cast no cliente
+    // segue a convenção do projeto.
+    const { data, error } = await (supabase as any)
       .from('finance_categories')
       .insert({
         user_id: session.user.id,

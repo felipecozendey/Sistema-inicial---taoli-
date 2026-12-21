@@ -3131,7 +3131,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
       supabase.from('habits').delete().neq('id', '00000000-0000-0000-0000-000000000000'),
       supabase.from('flashcards').delete().neq('id', '00000000-0000-0000-0000-000000000000'),
       supabase.from('decks').delete().neq('id', '00000000-0000-0000-0000-000000000000'),
-      supabase.from('notes').delete().neq('id', '00000000-0000-0000-0000-000000000000'),
+      // Tabela `notes` não existe no schema reconstruído; cast no cliente segue
+      // a convenção do projeto (ver use-professional-patient-write.ts).
+      (supabase as any).from('notes').delete().neq('id', '00000000-0000-0000-0000-000000000000'),
       (supabase as any)
         .from('meal_logs')
         .delete()

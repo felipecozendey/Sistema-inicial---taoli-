@@ -174,7 +174,9 @@ export const useAiStore = create<AiState>((set, get) => ({
           .select('*')
           .order('created_at', { ascending: false })
           .limit(200),
-        supabase.from('profiles').select('id, display_name, email'),
+        // `profiles` não tem coluna display_name no schema reconstruído (usa `name`);
+        // cast no cliente segue a convenção do projeto.
+        (supabase as any).from('profiles').select('id, display_name, email'),
       ])
 
       if (configRes.error) throw configRes.error

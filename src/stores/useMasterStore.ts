@@ -7,9 +7,44 @@ import { useSiteSettingsStore } from './useSiteSettingsStore'
 import type { Tables } from '@/lib/supabase/types'
 
 export type ProfileRow = Tables<'profiles'>
-export type BillingRow = Tables<'billings'>
-export type FeatureFlagRow = Tables<'feature_flags'>
-export type AdminAuditLogRow = Tables<'admin_audit_logs'>
+
+// Tabelas `billings`/`feature_flags`/`admin_audit_logs` não existem no schema
+// reconstruído; tipos locais mantêm o contrato de mapeamento e os acessos usam
+// cast no cliente (convenção do projeto, ver use-professional-patient-write.ts).
+export interface BillingRow {
+  id: string
+  user_id: string
+  description: string
+  amount: number
+  due_date: string
+  status: string | null
+  paid_at: string | null
+  created_by: string | null
+  created_at: string
+  [key: string]: unknown
+}
+
+export interface FeatureFlagRow {
+  id: string
+  key: string
+  label: string
+  description: string | null
+  enabled: boolean
+  updated_at: string
+  [key: string]: unknown
+}
+
+export interface AdminAuditLogRow {
+  id: string
+  actor_id: string | null
+  actor_email: string | null
+  action: string
+  target_user_id: string | null
+  target_email: string | null
+  details: Record<string, unknown> | null
+  created_at: string
+  [key: string]: unknown
+}
 
 export interface Profile {
   id: string
@@ -164,7 +199,8 @@ function mapProfile(
   return {
     id: data.id,
     email: data.email,
-    displayName: data.display_name ?? null,
+    // O schema reconstruído usa `name` (sem display_name); mantém fallback.
+    displayName: (data as any).display_name ?? (data as any).name ?? null,
     role: data.role === 'master' ? 'master' : 'user',
     status: data.status === 'suspended' ? 'suspended' : 'active',
     is_professional: Boolean((data as any).is_professional),
@@ -227,9 +263,9 @@ export const useMasterStore = create<MasterState>((set, get) => ({
     try {
       const [profilesRes, billingsRes, flagsRes, logsRes] = await Promise.all([
         supabase.from('profiles').select('*').order('created_at', { ascending: false }),
-        supabase.from('billings').select('*').order('due_date', { ascending: false }),
-        supabase.from('feature_flags').select('*').order('label', { ascending: true }),
-        supabase
+        (supabase as any).from('billings').select('*').order('due_date', { ascending: false }),
+        (supabase as any).from('feature_flags').select('*').order('label', { ascending: true }),
+        (supabase as any)
           .from('admin_audit_logs')
           .select('*')
           .order('created_at', { ascending: false })
@@ -338,7 +374,9 @@ export const useMasterStore = create<MasterState>((set, get) => ({
     })
 
     try {
-      const { error } = await supabase.rpc('set_user_professional', {
+      // RPC `set_user_professional` não existe no banco reconstruído; cast no
+      // cliente segue a convenção do projeto.
+      const { error } = await (supabase as any).rpc('set_user_professional', {
         target: userId,
         is_prof: isProf,
       })
@@ -684,7 +722,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
     set((state) => ({ billings: [optimisticBilling, ...state.billings] }))
 
     try {
-      const { data, error } = await supabase
+      const { data, error } = await (supabase as any)
         .from('billings')
         .insert({
           user_id: userId,
@@ -731,7 +769,7 @@ export const useMasterStore = create<MasterState>((set, get) => ({
     })
 
     try {
-      const { error } = await supabase
+      const { error } = await (supabase as any)
         .from('billings')
         .update({ status: 'paid', paid_at: nowIso })
         .eq('id', id)
@@ -754,7 +792,9 @@ export const useMasterStore = create<MasterState>((set, get) => ({
     })
 
     try {
-      const { error } = await supabase.rpc('set_feature_flag', {
+      // RPC `set_feature_flag` não existe no banco reconstruído; cast no cliente
+      // segue a convenção do projeto.
+      const { error } = await (supabase as any).rpc('set_feature_flag', {
         p_key: key,
         p_enabled: enabled,
       })
