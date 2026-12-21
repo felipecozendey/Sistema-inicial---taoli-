@@ -8,16 +8,16 @@ import { corsHeaders } from '../_shared/cors.ts'
  * Contrato de chamada para integrações futuras (Fase 2):
  * supabase.functions.invoke('ai-proxy', {
  *   body: {
- *     provider?: 'openai' | 'gemini' | 'anthropic', // Opcional (usa o provedor ativo padrão)
+ *     provider?: 'openai' | 'gemini' | 'anthropic', // Opcional (usa o primeiro provedor ativo com chave)
  *     model?: string,                               // Opcional (usa o default_model do provedor)
- *     feature: string,                              // Obrigatório (ex.: 'resumo_prontuario', 'gerar_treino', etc.)
+ *     feature: string,                              // Obrigatório (ex.: 'resumo_prontuario', 'gerar_treino')
  *     prompt?: string,                              // Texto simples de prompt OU
  *     messages?: Array<{ role: 'system'|'user'|'assistant', content: string }>, // Formato chat
  *     max_tokens?: number,                          // Opcional
  *     temperature?: number                          // Opcional
  *   }
  * })
- * Retorno em caso de sucesso:
+ * Retorno em caso de sucesso (resposta + tokens):
  * {
  *   ok: true,
  *   data: {
@@ -32,13 +32,20 @@ import { corsHeaders } from '../_shared/cors.ts'
  *     }
  *   }
  * }
- * Retorno em caso de erro / quota excedida:
+ * Retorno em caso de erro / quota excedida (nunca 500 inesperado, nunca vaza chave):
  * { ok: false, error: string, code?: string }
  *
  * Ação administrativa para teste de chave:
  * { action: 'test_key', provider: 'openai' | 'gemini' | 'anthropic', api_key?: string }
  * Somente Master pode executar 'test_key'. Se 'api_key' for enviada no corpo, testa ela antes de salvar.
  * Se não for enviada, usa a que já está gravada em ai_provider_settings.
+ *
+ * REGRAS DA FASE 2: nenhuma integração futura chama provedor de IA diretamente
+ * (fetch para OpenAI/Gemini/Anthropic) nem guarda chave própria — todo consumo
+ * de IA passa exclusivamente por esta edge function, que lê as chaves de
+ * ai_provider_settings via service role e registra o uso em ai_usage_logs.
+ * Chamadas bloqueadas (IA desativada, feature indisponível, sem provedor,
+ * quota excedida) também são registradas em ai_usage_logs com status 'error'.
  */
 
 interface ChatMessage {
@@ -232,12 +239,19 @@ Deno.serve(async (req: Request) => {
 
     // Valida se a IA está ativa globalmente no app
     if (!aiConfig.ai_enabled) {
+      await logUsageCall(adminClient, {
+        userId: callerUser.id,
+        provider: payload.provider || 'n/a',
+        model: payload.model || null,
+        feature: payload.feature || 'n/a',
+        status: 'error',
+        errorMessage: 'AI_DISABLED',
+      })
       return new Response(
         JSON.stringify({
           ok: false,
           code: 'AI_DISABLED',
-          error:
-            'Os recursos de Inteligência Artificial estão temporariamente desativados pela moderação.',
+          error: 'IA desativada no momento',
         }),
         { status: 503, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       )
@@ -266,6 +280,14 @@ Deno.serve(async (req: Request) => {
     }
 
     if (!isFeatureAllowed) {
+      await logUsageCall(adminClient, {
+        userId: callerUser.id,
+        provider: payload.provider || 'n/a',
+        model: payload.model || null,
+        feature: featureKey,
+        status: 'error',
+        errorMessage: 'FEATURE_DISABLED',
+      })
       return new Response(
         JSON.stringify({
           ok: false,
@@ -304,6 +326,14 @@ Deno.serve(async (req: Request) => {
     }
 
     if (!providerRow || !providerRow.enabled || !providerRow.api_key_encrypted) {
+      await logUsageCall(adminClient, {
+        userId: callerUser.id,
+        provider: chosenProvider || 'n/a',
+        model: payload.model || providerRow?.default_model || null,
+        feature: featureKey,
+        status: 'error',
+        errorMessage: 'NO_PROVIDER_AVAILABLE',
+      })
       return new Response(
         JSON.stringify({
           ok: false,
@@ -331,6 +361,14 @@ Deno.serve(async (req: Request) => {
       .gte('created_at', startOfDay)
 
     if (dailyLimit > 0 && (dailyCount ?? 0) >= dailyLimit) {
+      await logUsageCall(adminClient, {
+        userId: callerUser.id,
+        provider: providerRow.provider,
+        model: payload.model || providerRow.default_model,
+        feature: featureKey,
+        status: 'error',
+        errorMessage: 'QUOTA_EXCEEDED_DAILY',
+      })
       return new Response(
         JSON.stringify({
           ok: false,
@@ -350,6 +388,14 @@ Deno.serve(async (req: Request) => {
       .gte('created_at', startOfMonth)
 
     if (monthlyLimit > 0 && (monthlyCount ?? 0) >= monthlyLimit) {
+      await logUsageCall(adminClient, {
+        userId: callerUser.id,
+        provider: providerRow.provider,
+        model: payload.model || providerRow.default_model,
+        feature: featureKey,
+        status: 'error',
+        errorMessage: 'QUOTA_EXCEEDED_MONTHLY',
+      })
       return new Response(
         JSON.stringify({
           ok: false,
@@ -407,17 +453,17 @@ Deno.serve(async (req: Request) => {
     }
 
     // 8. Gravar log em ai_usage_logs (sucesso ou erro)
-    await adminClient.from('ai_usage_logs').insert({
-      user_id: callerUser.id,
+    await logUsageCall(adminClient, {
+      userId: callerUser.id,
       provider: providerRow.provider,
       model: modelToUse,
       feature: featureKey,
-      prompt_tokens: callResult.usage?.prompt_tokens || 0,
-      completion_tokens: callResult.usage?.completion_tokens || 0,
-      total_tokens: callResult.usage?.total_tokens || 0,
-      cost_usd: costUsd,
       status: callResult.ok ? 'success' : 'error',
-      error_message: callResult.ok ? null : callResult.error,
+      errorMessage: callResult.ok ? null : callResult.error || 'PROVIDER_ERROR',
+      promptTokens: callResult.usage?.prompt_tokens || 0,
+      completionTokens: callResult.usage?.completion_tokens || 0,
+      totalTokens: callResult.usage?.total_tokens || 0,
+      costUsd,
     })
 
     if (!callResult.ok) {
@@ -454,6 +500,42 @@ Deno.serve(async (req: Request) => {
     )
   }
 })
+
+// -------------------------------------------------------------
+// LOG DE USO (sucesso, erro de provedor e chamadas bloqueadas)
+// -------------------------------------------------------------
+
+interface UsageLogParams {
+  userId: string
+  provider: string
+  model: string | null
+  feature: string
+  status: 'success' | 'error'
+  errorMessage?: string | null
+  promptTokens?: number
+  completionTokens?: number
+  totalTokens?: number
+  costUsd?: number
+}
+
+async function logUsageCall(adminClient: any, params: UsageLogParams): Promise<void> {
+  try {
+    await adminClient.from('ai_usage_logs').insert({
+      user_id: params.userId,
+      provider: params.provider,
+      model: params.model,
+      feature: params.feature,
+      prompt_tokens: params.promptTokens ?? 0,
+      completion_tokens: params.completionTokens ?? 0,
+      total_tokens: params.totalTokens ?? 0,
+      cost_usd: params.costUsd ?? 0,
+      status: params.status,
+      error_message: params.errorMessage ?? null,
+    })
+  } catch {
+    // Falha ao logar nunca deve quebrar a resposta ao usuário
+  }
+}
 
 // -------------------------------------------------------------
 // ADAPTERS PARA OS TRÊS PROVEDORES
