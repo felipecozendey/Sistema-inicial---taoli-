@@ -275,9 +275,9 @@ export const useMasterStore = create<MasterState>((set, get) => ({
       // Also trigger loading of site_settings and content_flags for the Master panel
       useSiteSettingsStore.getState().loadSiteData()
 
+      // Perfis falham apenas com erro real (toast); billings/feature_flags/admin_audit_logs
+      // não existem no banco atual — erro nelas vira lista vazia, sem derrubar o painel.
       if (profilesRes.error) throw profilesRes.error
-      if (billingsRes.error) throw billingsRes.error
-      if (flagsRes.error) throw flagsRes.error
 
       const mappedProfiles = (profilesRes.data || []).map(mapProfile)
       const profileMap = new Map<string, Profile>(mappedProfiles.map((p) => [p.id, p]))

@@ -201,6 +201,7 @@ Deno.serve(async (req: Request) => {
           JSON.stringify({
             ok: false,
             error: testResult.error || 'Falha ao testar conexão com o provedor.',
+            ...(testResult.errorCode ? { code: testResult.errorCode } : {}),
           }),
           { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
         )
@@ -555,11 +556,35 @@ interface ProviderCallResult {
   ok: boolean
   content?: string
   error?: string
+  errorCode?: string
   usage?: {
     prompt_tokens: number
     completion_tokens: number
     total_tokens: number
   }
+}
+
+// Chave recusada pelo provedor (401/UNAUTHENTICATED): mensagem amigável sem expor
+// detalhes internos — chaves recém-criadas no Google AI Studio podem levar até
+// 1 minuto para ativar.
+const UNAUTH_FRIENDLY_MESSAGE =
+  'Chave recusada pelo Google. Chaves recém-criadas podem levar até 1 minuto para ativar — aguarde e teste novamente.'
+
+function mapProviderError(
+  error: string | undefined,
+  status?: number,
+): {
+  error: string
+  errorCode?: string
+} {
+  if (
+    status === 401 ||
+    /UNAUTHENTICATED/i.test(error || '') ||
+    /API key not valid/i.test(error || '')
+  ) {
+    return { error: UNAUTH_FRIENDLY_MESSAGE, errorCode: 'UNAUTHENTICATED' }
+  }
+  return { error: error || 'PROVIDER_ERROR' }
 }
 
 async function executeProviderCall(params: ProviderCallParams): Promise<ProviderCallResult> {
@@ -607,10 +632,12 @@ async function callOpenAi(params: {
     if (!res.ok) {
       return {
         ok: false,
-        error: json?.error?.message || `OpenAI retornou erro HTTP ${res.status}`,
+        ...mapProviderError(
+          json?.error?.message || `Gemini retornou erro HTTP ${res.status}`,
+          res.status,
+        ),
       }
     }
-
     const content = json.choices?.[0]?.message?.content || ''
     const usage = json.usage || {}
 
@@ -682,10 +709,12 @@ async function callGemini(params: {
     if (!res.ok) {
       return {
         ok: false,
-        error: json?.error?.message || `Gemini retornou erro HTTP ${res.status}`,
+        ...mapProviderError(
+          json?.error?.message || `OpenAI retornou erro HTTP ${res.status}`,
+          res.status,
+        ),
       }
     }
-
     const candidate = json.candidates?.[0]
     const content = candidate?.content?.parts?.map((p: any) => p.text || '').join('') || ''
     const usageMetadata = json.usageMetadata || {}
@@ -756,7 +785,10 @@ async function callAnthropic(params: {
     if (!res.ok) {
       return {
         ok: false,
-        error: json?.error?.message || `Anthropic retornou erro HTTP ${res.status}`,
+        ...mapProviderError(
+          json?.error?.message || `Anthropic retornou erro HTTP ${res.status}`,
+          res.status,
+        ),
       }
     }
 

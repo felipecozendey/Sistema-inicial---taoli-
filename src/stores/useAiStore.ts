@@ -176,7 +176,7 @@ export const useAiStore = create<AiState>((set, get) => ({
           .limit(200),
         // `profiles` não tem coluna display_name no schema reconstruído (usa `name`);
         // cast no cliente segue a convenção do projeto.
-        (supabase as any).from('profiles').select('id, display_name, email'),
+        (supabase as any).from('profiles').select('id, name, email'),
       ])
 
       if (configRes.error) throw configRes.error
@@ -184,7 +184,7 @@ export const useAiStore = create<AiState>((set, get) => ({
       if (pricingRes.error) throw pricingRes.error
       if (logsRes.error) throw logsRes.error
 
-      const profileMap = new Map<string, { display_name: string | null; email: string | null }>()
+      const profileMap = new Map<string, { name: string | null; email: string | null }>()
       if (profilesRes.data) {
         profilesRes.data.forEach((p) => profileMap.set(p.id, p))
       }
@@ -265,8 +265,7 @@ export const useAiStore = create<AiState>((set, get) => ({
         return {
           id: l.id,
           userId: l.user_id,
-          userName:
-            user?.display_name || user?.email?.split('@')[0] || (l.user_id ? 'Usuário' : 'Sistema'),
+          userName: user?.name || user?.email?.split('@')[0] || (l.user_id ? 'Usuário' : 'Sistema'),
           userEmail: user?.email || '',
           provider: l.provider,
           model: l.model,

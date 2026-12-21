@@ -18,6 +18,19 @@ import {
   EyeOff,
 } from 'lucide-react'
 
+// Chaves do Google AI Studio: "AQ." (~53 chars, formato novo desde 28/05/2026)
+// ou "AIza" (~39 chars, formato antigo). Fora disso, apenas aviso inline —
+// a validação NÃO bloqueia o salvamento.
+const GEMINI_AUTH_KEY_REGEX = /^AQ\..{50}$/
+const GEMINI_LEGACY_KEY_REGEX = /^AIza[0-9A-Za-z_-]{35}$/
+
+function getGeminiKeyWarning(key: string): string | null {
+  const trimmed = key.trim()
+  if (!trimmed) return null
+  if (GEMINI_AUTH_KEY_REGEX.test(trimmed) || GEMINI_LEGACY_KEY_REGEX.test(trimmed)) return null
+  return 'Isto não parece uma chave de API do Google AI Studio'
+}
+
 interface AiProvidersSubTabProps {
   providers: AiProvider[]
   testingProvider: string | null
@@ -94,7 +107,7 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
           themeColor: 'border-b-[#1CB0F6]',
           badgeBg: 'bg-[#1CB0F6]/10 text-[#1CB0F6]',
           modelSuggestions: ['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-2.0-flash-exp'],
-          hint: 'Chave obtida no Google AI Studio (aistudio.google.com)',
+          hint: 'Chave obtida no Google AI Studio (aistudio.google.com). Formato novo "AQ." (desde 28/05/2026) ou antigo "AIza..." — ambos são aceitos.',
         }
       case 'anthropic':
         return {
@@ -150,6 +163,10 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
           const currentModel =
             editingModels[p.provider] !== undefined ? editingModels[p.provider] : p.defaultModel
           const isPlainVisible = Boolean(showKeyPlain[p.provider])
+          const keyWarning =
+            p.provider === 'gemini' && isKeyEntered
+              ? getGeminiKeyWarning(editingKeys[p.provider])
+              : null
 
           const hasUnsavedChanges =
             isKeyEntered ||
@@ -260,6 +277,12 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
                       </button>
                     )}
                   </div>
+                  {keyWarning && (
+                    <p className="text-[10px] font-bold text-amber-500 flex items-center gap-1">
+                      <XCircle className="w-3 h-3 shrink-0" />
+                      {keyWarning}
+                    </p>
+                  )}
                   <p className="text-[10px] text-muted-foreground font-medium flex items-center gap-1">
                     <HelpCircle className="w-3 h-3 shrink-0" />
                     {meta.hint}
