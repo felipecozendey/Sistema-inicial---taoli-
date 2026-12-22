@@ -58,16 +58,19 @@ function SectorCard({
   chart,
 }: SectorCardProps) {
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-4 sm:p-5 shadow-sm space-y-3">
+    <div className="glass-card border-2 border-b-4 border-border rounded-3xl p-4 sm:p-5 space-y-3">
       {/* Cabeçalho */}
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-extrabold flex items-center gap-1.5" style={{ color }}>
+        <h3 className={cn('text-sm font-extrabold flex items-center gap-1.5', colorClass)}>
           {icon}
           {title}
         </h3>
         <span
-          className="text-[10px] font-extrabold px-2 py-0.5 rounded-full"
-          style={{ backgroundColor: `${color}22`, color }}
+          className={cn(
+            'text-[10px] font-extrabold px-2 py-0.5 rounded-full',
+            colorBgSoftClass,
+            colorClass,
+          )}
         >
           Hoje
         </span>

@@ -83,10 +83,10 @@ export default function Dashboard() {
             onClick={() => setLogoutDialogOpen(true)}
             title="Sair da conta"
             aria-label="Sair da conta"
-            className="h-10 px-3 rounded-2xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:text-[#FF4B4B] hover:border-[#FF4B4B] hover:bg-[#FF4B4B]/5 active:border-b-2 active:translate-y-0.5 transition-all flex items-center gap-1.5 font-bold text-xs shadow-xs cursor-pointer shrink-0"
+            className="h-10 px-3 rounded-2xl bg-card border-2 border-b-4 border-border text-muted-foreground hover:text-destructive hover:border-destructive hover:bg-destructive/5 active:border-b-2 active:translate-y-0.5 transition-all flex items-center gap-1.5 font-bold text-xs shadow-xs cursor-pointer shrink-0"
           >
             <LogOut
-              className="w-4 h-4 text-muted-foreground group-hover:text-[#FF4B4B]"
+              className="w-4 h-4 text-muted-foreground group-hover:text-destructive"
               strokeWidth={2.5}
             />
             <span className="hidden sm:inline">Sair</span>
@@ -103,7 +103,7 @@ export default function Dashboard() {
             className={cn(
               'px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer border-b-4',
               mainTab === 'hoje'
-                ? 'bg-[#58CC02] text-white border-[#46A302] shadow-sm translate-y-[-1px]'
+                ? 'bg-primary text-primary-foreground edge-primary shadow-sm translate-y-[-1px]'
                 : 'bg-card text-muted-foreground border-border hover:bg-muted/70 hover:text-foreground active:border-b-0 active:translate-y-1',
             )}
           >
@@ -117,15 +117,13 @@ export default function Dashboard() {
             className={cn(
               'px-6 py-2.5 rounded-2xl text-xs sm:text-sm font-black transition-all duration-150 flex items-center justify-center gap-2 whitespace-nowrap cursor-pointer border-b-4',
               mainTab === 'foco'
-                ? 'bg-[#FFC800] text-black border-[#E5B400] shadow-sm translate-y-[-1px]'
+                ? 'bg-accent text-accent-foreground edge-accent shadow-sm translate-y-[-1px]'
                 : 'bg-card text-muted-foreground border-border hover:bg-muted/70 hover:text-foreground active:border-b-0 active:translate-y-1',
             )}
           >
             <span>🍅</span>
             <span>Foco</span>
-            {adaFocus.enabled && (
-              <span className="w-2 h-2 rounded-full bg-[#58CC02] animate-pulse" />
-            )}
+            {adaFocus.enabled && <span className="w-2 h-2 rounded-full bg-primary animate-pulse" />}
           </button>
         </div>
       </div>
@@ -137,14 +135,12 @@ export default function Dashboard() {
         <div className="space-y-6 animate-fade-in">
           {/* Tira compacta "Resumo do dia" apenas se houver dados de foco hoje */}
           {hasFocusDataToday && (
-            <div className="bg-[#58CC02]/10 border-2 border-b-4 border-[#58CC02]/30 rounded-2xl p-3 flex items-center justify-between gap-3 text-xs font-bold">
+            <div className="bg-primary/10 border-2 border-b-4 border-primary/30 rounded-2xl p-3 flex items-center justify-between gap-3 text-xs font-bold">
               <div className="flex items-center gap-2 text-foreground">
                 <span className="text-base">🍅</span>
                 <span>
                   Resumo de foco hoje:{' '}
-                  <strong className="text-[#58CC02] font-black">
-                    {todayStats.focusMinutes} min
-                  </strong>{' '}
+                  <strong className="text-primary font-black">{todayStats.focusMinutes} min</strong>{' '}
                   em {todayStats.sessions} {todayStats.sessions === 1 ? 'sessão' : 'sessões'}
                   {isRunning && ' • Timer ativo agora'}
                 </span>
@@ -152,7 +148,7 @@ export default function Dashboard() {
               <button
                 type="button"
                 onClick={() => setMainTab('foco')}
-                className="text-[#58CC02] hover:underline font-extrabold flex items-center gap-1 shrink-0 cursor-pointer"
+                className="text-primary hover:underline font-extrabold flex items-center gap-1 shrink-0 cursor-pointer"
               >
                 Ver Foco <ArrowRight className="w-3.5 h-3.5" />
               </button>
@@ -180,8 +176,8 @@ export default function Dashboard() {
 
           {/* Chip de Sequência */}
           <div className="flex items-center justify-center gap-2">
-            <div className="flex items-center gap-1.5 text-[#374151] bg-[#FFC800] px-4 py-2 rounded-full text-sm font-extrabold shadow-sm border-b-2 border-[#D9A700]">
-              <Flame className="w-4 h-4 fill-[#374151]" /> Sequência: {maxStreak} dias
+            <div className="flex items-center gap-1.5 text-accent-foreground bg-accent px-4 py-2 rounded-full text-sm font-extrabold shadow-sm border-b-2 edge-accent">
+              <Flame className="w-4 h-4 fill-accent-foreground" /> Sequência: {maxStreak} dias
             </div>
           </div>
 
@@ -193,13 +189,13 @@ export default function Dashboard() {
             <TabsList className="grid grid-cols-2 w-full max-w-md mx-auto rounded-2xl p-1.5 border">
               <TabsTrigger
                 value="tasks"
-                className="rounded-xl font-bold data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white transition-all text-xs sm:text-sm"
+                className="rounded-xl font-bold data-[state=active]:bg-secondary data-[state=active]:text-secondary-foreground transition-all text-xs sm:text-sm"
               >
                 Hábitos e Tarefas Diárias
               </TabsTrigger>
               <TabsTrigger
                 value="habits"
-                className="rounded-xl font-bold data-[state=active]:bg-[#FFC800] data-[state=active]:text-[#374151] transition-all text-xs sm:text-sm"
+                className="rounded-xl font-bold data-[state=active]:bg-accent data-[state=active]:text-accent-foreground transition-all text-xs sm:text-sm"
               >
                 Hábitos do Dia
               </TabsTrigger>
@@ -210,7 +206,7 @@ export default function Dashboard() {
                 <h2 className="text-xl font-extrabold">Foco de Hoje</h2>
                 <Link
                   to="/tasks"
-                  className="text-sm font-bold text-[#1CB0F6] flex items-center gap-1 hover:underline"
+                  className="text-sm font-bold text-secondary flex items-center gap-1 hover:underline"
                 >
                   Ver todas <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -229,7 +225,7 @@ export default function Dashboard() {
                 <h2 className="text-xl font-extrabold">Hábitos de Hoje</h2>
                 <Link
                   to="/tasks?tab=habitos"
-                  className="text-sm font-bold text-[#FFC800] flex items-center gap-1 hover:underline"
+                  className="text-sm font-bold text-accent-foreground flex items-center gap-1 hover:underline"
                 >
                   Ver todos <ArrowRight className="w-4 h-4" />
                 </Link>
@@ -255,7 +251,7 @@ export default function Dashboard() {
       <AlertDialog open={logoutDialogOpen} onOpenChange={setLogoutDialogOpen}>
         <AlertDialogContent className="rounded-3xl border-2 max-w-sm">
           <AlertDialogHeader>
-            <div className="w-12 h-12 rounded-2xl bg-[#FF4B4B]/15 text-[#FF4B4B] flex items-center justify-center mx-auto mb-2">
+            <div className="w-12 h-12 rounded-2xl bg-destructive/15 text-destructive flex items-center justify-center mx-auto mb-2">
               <LogOut className="w-6 h-6" strokeWidth={2.5} />
             </div>
             <AlertDialogTitle className="text-center font-black text-xl">
@@ -272,7 +268,7 @@ export default function Dashboard() {
             <AlertDialogAction
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="rounded-2xl font-black bg-[#FF4B4B] hover:bg-[#FF4B4B]/90 border-b-4 border-[#CC3C3C] text-white flex-1 cursor-pointer"
+              className="rounded-2xl font-black bg-destructive hover:bg-destructive/90 border-b-4 edge-destructive text-destructive-foreground flex-1 cursor-pointer"
             >
               {isLoggingOut ? (
                 <span className="flex items-center gap-1.5 justify-center">

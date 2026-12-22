@@ -277,24 +277,24 @@ export function SmartReminders({
                 // Estilos por tipo (Duolingo)
                 const styleMap = {
                   danger: {
-                    border: 'border-[#FF4B4B] bg-[#FF4B4B]/10 text-foreground',
-                    iconBg: 'bg-[#FF4B4B] text-white',
-                    btn: 'bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 border-[#CC3C3C]',
+                    border: 'border-destructive bg-destructive/10 text-foreground',
+                    iconBg: 'bg-destructive text-destructive-foreground',
+                    btn: 'bg-destructive text-destructive-foreground hover:bg-destructive/90 edge-destructive',
                   },
                   warning: {
-                    border: 'border-[#FFC800] bg-[#FFC800]/15 text-foreground',
-                    iconBg: 'bg-[#FFC800] text-black',
-                    btn: 'bg-[#FFC800] text-black hover:bg-[#FFC800]/90 border-[#D9A700]',
+                    border: 'border-accent bg-accent/15 text-foreground',
+                    iconBg: 'bg-accent text-accent-foreground',
+                    btn: 'bg-accent text-accent-foreground hover:bg-accent/90 edge-accent',
                   },
                   info: {
-                    border: 'border-[#1CB0F6] bg-[#1CB0F6]/10 text-foreground',
-                    iconBg: 'bg-[#1CB0F6] text-white',
-                    btn: 'bg-[#1CB0F6] text-white hover:bg-[#1CB0F6]/90 border-[#1899D6]',
+                    border: 'border-secondary bg-secondary/10 text-foreground',
+                    iconBg: 'bg-secondary text-secondary-foreground',
+                    btn: 'bg-secondary text-secondary-foreground hover:bg-secondary/90 edge-secondary',
                   },
                   purple: {
-                    border: 'border-[#CE82FF] bg-[#CE82FF]/10 text-foreground',
-                    iconBg: 'bg-[#CE82FF] text-white',
-                    btn: 'bg-[#CE82FF] text-white hover:bg-[#CE82FF]/90 border-[#A347DF]',
+                    border: 'border-ring bg-ring/10 text-foreground',
+                    iconBg: 'bg-ring text-ring-foreground',
+                    btn: 'bg-ring text-ring-foreground hover:bg-ring/90 edge-purple',
                   },
                 }
 
@@ -304,7 +304,7 @@ export function SmartReminders({
                   <div
                     key={rem.id}
                     className={cn(
-                      'w-72 sm:w-80 shrink-0 p-4 rounded-3xl border-2 border-b-4 flex flex-col justify-between shadow-xs transition-all hover:scale-[1.01]',
+                      'w-72 sm:w-80 shrink-0 p-4 rounded-3xl border-2 border-b-4 bg-card flex flex-col justify-between shadow-xs transition-all hover:scale-[1.01]',
                       s.border,
                     )}
                   >
@@ -377,11 +377,11 @@ export function SmartReminders({
               return (
                 <div
                   key={sug.id}
-                  className="bg-card border-2 border-b-4 rounded-3xl p-4 flex flex-col justify-between shadow-xs hover:border-[#1CB0F6]/60 transition-all"
+                  className="bg-card border-2 border-b-4 border-border rounded-3xl p-4 flex flex-col justify-between shadow-xs hover:border-secondary/60 transition-all"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#1CB0F6]/15 text-[#1CB0F6]">
+                      <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-secondary/15 text-secondary">
                         {sug.badge}
                       </span>
                       <IconComp className="w-4 h-4 text-muted-foreground" />
@@ -398,7 +398,7 @@ export function SmartReminders({
                     {sug.actionTo ? (
                       <Link
                         to={sug.actionTo}
-                        className="text-xs font-black text-[#1CB0F6] hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-black text-secondary hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         {sug.actionLabel} <ArrowRight className="w-3 h-3" />
                       </Link>
@@ -406,7 +406,7 @@ export function SmartReminders({
                       <button
                         type="button"
                         onClick={sug.actionFn}
-                        className="text-xs font-black text-[#1CB0F6] hover:underline flex items-center gap-1 cursor-pointer"
+                        className="text-xs font-black text-secondary hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         {sug.actionLabel} <ArrowRight className="w-3 h-3" />
                       </button>

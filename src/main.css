@@ -609,6 +609,35 @@
     box-shadow: var(--shadow-card);
   }
 
+  /* Aresta 3D (border-b-4) de botões/blocos com fundo de marca:
+     deriva a borda inferior do PRÓPRIO token via color-mix com preto,
+     então fica sempre mais escura que o corpo do botão — no claro e
+     no escuro — e acompanha os 6 temas sem hex fixo. */
+  .edge-primary {
+    border-bottom-color: color-mix(in srgb, var(--brand-green) 75%, black);
+  }
+  .edge-secondary {
+    border-bottom-color: color-mix(in srgb, var(--brand-blue) 75%, black);
+  }
+  .edge-accent {
+    border-bottom-color: color-mix(in srgb, var(--brand-amber) 75%, black);
+  }
+  .edge-purple {
+    border-bottom-color: color-mix(in srgb, var(--brand-purple) 75%, black);
+  }
+  .edge-destructive {
+    border-bottom-color: color-mix(in srgb, var(--brand-red) 75%, black);
+  }
+
+  /* Gráficos Recharts seguem o tema: eixos e grid usam tokens
+     (regra CSS ganha dos atributos de apresentação do SVG). */
+  .recharts-cartesian-axis-tick text {
+    fill: hsl(var(--muted-foreground));
+  }
+  .recharts-cartesian-grid line {
+    stroke: hsl(var(--border));
+  }
+
   /* Fase D2: vidro nos toasts do Sonner — o Toaster não expõe uma
      classe própria editável, então o tratamento fica no sonner.css
      (que já era carregado com !important pelo mesmo motivo). */
