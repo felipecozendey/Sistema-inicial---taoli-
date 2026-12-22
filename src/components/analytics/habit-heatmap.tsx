@@ -37,9 +37,9 @@ export function HabitHeatmap({ habits }: { habits: Habit[] }) {
             className={cn(
               'w-4 h-4 md:w-5 md:h-5 rounded-[4px] transition-all duration-300 hover:scale-125 cursor-default',
               day.level === 0 && 'bg-muted',
-              day.level === 1 && 'bg-[#58CC02]/40',
-              day.level === 2 && 'bg-[#58CC02]/70',
-              day.level === 3 && 'bg-[#58CC02]',
+              day.level === 1 && 'bg-[color-mix(in_srgb,var(--brand-green)_40%,transparent)]',
+              day.level === 2 && 'bg-[color-mix(in_srgb,var(--brand-green)_70%,transparent)]',
+              day.level === 3 && 'bg-[var(--brand-green)]',
             )}
           />
         ))}
@@ -47,9 +47,9 @@ export function HabitHeatmap({ habits }: { habits: Habit[] }) {
       <div className="flex items-center gap-2 mt-4 justify-end">
         <span className="text-xs text-muted-foreground">Menos</span>
         <div className="w-4 h-4 rounded-[4px] bg-muted" />
-        <div className="w-4 h-4 rounded-[4px] bg-[#58CC02]/40" />
-        <div className="w-4 h-4 rounded-[4px] bg-[#58CC02]/70" />
-        <div className="w-4 h-4 rounded-[4px] bg-[#58CC02]" />
+        <div className="w-4 h-4 rounded-[4px] bg-[color-mix(in_srgb,var(--brand-green)_40%,transparent)]" />
+        <div className="w-4 h-4 rounded-[4px] bg-[color-mix(in_srgb,var(--brand-green)_70%,transparent)]" />
+        <div className="w-4 h-4 rounded-[4px] bg-[var(--brand-green)]" />
         <span className="text-xs text-muted-foreground">Mais</span>
       </div>
     </div>

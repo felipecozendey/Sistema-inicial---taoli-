@@ -127,7 +127,7 @@ export function HabitForm({
         <DialogHeader>
           {isProfessional && (
             <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[#1CB0F6]">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[var(--brand-blue)]">
                 Prescrição
               </span>
               <span className="text-xs font-bold text-muted-foreground truncate">
@@ -177,8 +177,8 @@ export function HabitForm({
                 className={cn(
                   'p-3 rounded-2xl text-sm font-bold border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                   frequency === 'daily'
-                    ? 'border-[#FFC800] bg-[#FFC800]/10 text-[#374151]'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50',
+                    ? 'border-accent bg-accent/10 text-accent-foreground'
+                    : 'border-border bg-muted/50',
                 )}
               >
                 Diário
@@ -189,8 +189,8 @@ export function HabitForm({
                 className={cn(
                   'p-3 rounded-2xl text-sm font-bold border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                   frequency === 'weekly'
-                    ? 'border-[#FFC800] bg-[#FFC800]/10 text-[#374151]'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50',
+                    ? 'border-accent bg-accent/10 text-accent-foreground'
+                    : 'border-border bg-muted/50',
                 )}
               >
                 Semanal
@@ -210,8 +210,8 @@ export function HabitForm({
                       className={cn(
                         'py-2.5 rounded-2xl text-sm font-bold border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                         weeklyGoal === g
-                          ? 'border-[#FFC800] bg-[#FFC800]/10 text-[#374151]'
-                          : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50',
+                          ? 'border-accent bg-accent/10 text-accent-foreground'
+                          : 'border-border bg-muted/50',
                       )}
                     >
                       {g}x
@@ -228,7 +228,7 @@ export function HabitForm({
                     className={cn(
                       'flex-1 py-2 rounded-xl text-xs font-bold transition-all',
                       weekDays.includes(i)
-                        ? 'bg-[#FFC800] text-[#374151]'
+                        ? 'bg-accent text-accent-foreground'
                         : 'bg-muted/50 text-muted-foreground',
                     )}
                   >
@@ -252,11 +252,12 @@ export function HabitForm({
             />
           </div>
           {!editHabit && !isProfessional && (
-            <div className="flex items-center gap-2 p-3 rounded-2xl bg-[#1CB0F6]/10">
-              <Shield className="w-5 h-5 text-[#1CB0F6] shrink-0" strokeWidth={2.5} />
+            <div className="flex items-center gap-2 p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]">
+              <Shield className="w-5 h-5 text-[var(--brand-blue)] shrink-0" strokeWidth={2.5} />
               <p className="text-xs font-semibold text-muted-foreground">
-                Você começa com <span className="text-[#1CB0F6] font-bold">2 Escudos</span> de
-                proteção de streak.
+                Você começa com{' '}
+                <span className="text-[var(--brand-blue)] font-bold">2 Escudos</span> de proteção de
+                streak.
               </p>
             </div>
           )}

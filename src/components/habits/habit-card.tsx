@@ -28,7 +28,7 @@ export function HabitCard({ habit }: { habit: Habit }) {
   return (
     <div
       className={cn(
-        'group flex flex-col gap-3 p-4 rounded-3xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm transition-all duration-200 animate-slide-up',
+        'group flex flex-col gap-3 p-4 rounded-3xl bg-card border-2 border-b-4 border-border shadow-sm transition-all duration-200 animate-slide-up',
         completedToday ? 'opacity-80' : 'hover:shadow-md hover:-translate-y-0.5',
       )}
     >
@@ -38,8 +38,8 @@ export function HabitCard({ habit }: { habit: Habit }) {
           className={cn(
             'w-8 h-8 shrink-0 rounded-full border-2 border-b-4 flex items-center justify-center transition-all active:translate-y-1 active:border-b-0',
             completedToday
-              ? 'bg-[#58CC02] border-[#46A302] text-white'
-              : 'border-[#E5E5E5] dark:border-[#3B4A55] text-transparent hover:border-[#58CC02]',
+              ? 'bg-[var(--brand-green)] edge-primary text-white'
+              : 'border-border text-transparent hover:border-[var(--brand-green)]',
           )}
         >
           <Check className="w-4 h-4" strokeWidth={3} />
@@ -69,13 +69,13 @@ export function HabitCard({ habit }: { habit: Habit }) {
               </span>
             )}
             {streak > 0 && (
-              <span className="flex items-center text-[#374151] font-extrabold text-xs bg-[#FFC800] px-2 py-0.5 rounded-full">
+              <span className="flex items-center text-accent-foreground font-extrabold text-xs bg-accent px-2 py-0.5 rounded-full">
                 <Flame className="w-3 h-3 mr-1" strokeWidth={2.5} /> {streak}
               </span>
             )}
             {habit.escudos > 0 && (
               <span
-                className="flex items-center text-[#1CB0F6] font-extrabold text-xs bg-[#1CB0F6]/10 px-2 py-0.5 rounded-full"
+                className="flex items-center text-[var(--brand-blue)] font-extrabold text-xs bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] px-2 py-0.5 rounded-full"
                 title="Escudos de proteção de streak"
               >
                 <Shield className="w-3 h-3 mr-1" strokeWidth={2.5} /> {habit.escudos}
@@ -93,14 +93,14 @@ export function HabitCard({ habit }: { habit: Habit }) {
         <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
           <button
             onClick={() => setEditOpen(true)}
-            className="p-2 text-muted-foreground hover:text-[#1CB0F6] rounded-full hover:bg-[#1CB0F6]/10 transition-colors"
+            className="p-2 text-muted-foreground hover:text-[var(--brand-blue)] rounded-full hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] transition-colors"
             aria-label="Edit habit"
           >
             <Pencil className="w-4 h-4" strokeWidth={2.5} />
           </button>
           <button
             onClick={() => deleteHabit(habit.id)}
-            className="p-2 text-muted-foreground hover:text-[#FF4B4B] rounded-full hover:bg-[#FF4B4B]/10 transition-colors"
+            className="p-2 text-muted-foreground hover:text-[var(--brand-red)] rounded-full hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors"
             aria-label="Delete habit"
           >
             <Trash2 className="w-4 h-4" strokeWidth={2.5} />
@@ -119,7 +119,7 @@ export function HabitCard({ habit }: { habit: Habit }) {
             <span className="text-xs font-bold text-muted-foreground flex items-center gap-1">
               <Trophy className="w-3 h-3" strokeWidth={2.5} /> Meta de Longo Prazo
             </span>
-            <span className={cn('text-xs font-bold', goalCompleted && 'text-[#58CC02]')}>
+            <span className={cn('text-xs font-bold', goalCompleted && 'text-[var(--brand-green)]')}>
               {goalCompleted
                 ? 'Meta Concluída! 🎉'
                 : `${totalCompletions} / ${habit.targetCompletions} concluídos`}
