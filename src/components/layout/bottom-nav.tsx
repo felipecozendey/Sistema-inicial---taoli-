@@ -114,7 +114,10 @@ export function BottomNav() {
   const visibleItems = [...dynamicItems, ...fixedItems]
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-card border-t flex items-center justify-around px-0.5 pb-safe z-40 print:hidden overflow-hidden">
+    /* Fase D2: casca de vidro (.glass-nav, fill 88% + blur 16px) — o item
+       ativo ganha o pill sólido bg-card, para manter contraste 4.5:1
+       mesmo com conteúdo rolando atrás do vidro. */
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 h-16 glass-nav border-t flex items-center justify-around px-0.5 pb-safe z-40 print:hidden overflow-hidden">
       {visibleItems.map((item) => {
         const isActive =
           location.pathname.startsWith(item.path) &&
@@ -128,13 +131,13 @@ export function BottomNav() {
             title={item.label}
             aria-label={item.label}
             className={cn(
-              'flex flex-col items-center justify-center flex-1 min-w-0 h-full px-0.5 space-y-0.5 transition-colors',
+              'flex flex-col items-center justify-center flex-1 min-w-0 h-full px-0.5 space-y-0.5 transition-colors rounded-3xl',
               isActive
                 ? isMasterTab
-                  ? 'text-amber-500 font-black'
+                  ? 'bg-card text-amber-600 font-black shadow-card'
                   : isProTab
-                    ? 'text-[#1CB0F6] font-black'
-                    : 'text-primary font-black'
+                    ? 'bg-card text-[#1CB0F6] font-black shadow-card'
+                    : 'bg-card text-primary font-black shadow-card'
                 : isMasterTab
                   ? 'text-amber-600/70 dark:text-amber-400/70'
                   : isProTab
@@ -146,8 +149,9 @@ export function BottomNav() {
               className={cn(
                 'w-5 h-5 shrink-0 transition-transform',
                 isActive && 'scale-110',
-                isMasterTab && 'text-amber-500',
-                isProTab && 'text-[#1CB0F6]',
+                // Fase D2: no pill ativo o ícone herda a cor do texto
+                isMasterTab && !isActive && 'text-amber-500',
+                isProTab && !isActive && 'text-[#1CB0F6]',
               )}
               strokeWidth={isActive ? 2.5 : 2}
             />

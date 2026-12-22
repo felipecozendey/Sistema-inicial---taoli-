@@ -80,7 +80,7 @@ export function Sidebar() {
   })
 
   return (
-    <aside className="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 border-r bg-card px-4 py-6 z-40 print:hidden overflow-hidden">
+    <aside className="hidden md:flex flex-col w-64 h-dvh fixed left-0 top-0 border-r glass-nav px-4 py-6 z-40 print:hidden overflow-hidden">
       <div className="flex items-center gap-3 px-2 mb-8 text-primary shrink-0">
         <Sparkles className="w-8 h-8 text-[#58CC02]" strokeWidth={1.5} />
         <span

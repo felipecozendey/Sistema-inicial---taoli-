@@ -599,20 +599,54 @@
   }
 
   .glass-nav {
-    background: color-mix(in srgb, var(--card) 72%, transparent);
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent);
+    /* Fase D2: barras de navegação de borda a borda, então borda/raio
+       ficam por conta do componente (border-t / border-r). Fill mais
+       opaco que .glass-card para o item ativo manter contraste mesmo
+       com conteúdo rolando atrás do vidro. */
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    backdrop-filter: blur(16px) saturate(1.4);
     box-shadow: var(--shadow-card);
-    border-radius: var(--radius);
   }
 
+  /* Fase D2: vidro nos toasts do Sonner — o Toaster não expõe uma
+     classe própria editável, então o tratamento fica no sonner.css
+     (que já era carregado com !important pelo mesmo motivo). */
+
+  /* Fase D2: wash do fundo do app — o glass precisa de algo atrás
+     (nunca vidro sobre cor chapada). Gradiente radial discreto no
+     matiz do tema sobre o --background, em camada fixa decorativa. */
+  .app-wash {
+    background:
+      radial-gradient(120% 80% at 50% 0%, hsl(var(--primary) / 0.07), transparent 55%),
+      radial-gradient(90% 70% at 100% 100%, hsl(var(--accent) / 0.05), transparent 60%),
+      hsl(var(--background));
+  }
+
+  /* Textura "floral" extra: brilhos escuros suaves para dar volume ao
+     wash em telas grandes, ainda quase imperceptível. */
+  .app-wash::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 15% 45%, hsl(var(--muted) / 0.35), transparent 70%),
+      radial-gradient(50% 45% at 85% 70%, hsl(var(--primary) / 0.04), transparent 70%);
+  }
+
+  /* O wash é decorativo: sob "reduzir transparência" vira fundo sólido. */
   @media (prefers-reduced-transparency: reduce) {
     .glass-card,
     .glass-nav {
       background: var(--card);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+    }
+    .app-wash,
+    .app-wash::before {
+      background: hsl(var(--background));
     }
   }
 

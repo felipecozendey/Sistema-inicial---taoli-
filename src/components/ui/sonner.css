@@ -2,3 +2,29 @@ section[aria-label^='Notifications'] {
   padding: 0 !important;
   margin: 0 !important;
 }
+
+/* Fase D2: vidro nos toasts do Sonner — o Toaster não aceita className
+   por toast, então o tratamento fica aqui (fill semi-opaco garante
+   fundo previsível para o texto; o fallback para
+   prefers-reduced-transparency fica em main.css). */
+section[aria-label^='Notifications'] [data-sonner-toast] {
+  background: color-mix(in srgb, var(--card) 85%, transparent) !important;
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--foreground) 8%, transparent) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-pop) !important;
+  color: var(--foreground);
+}
+
+section[aria-label^='Notifications'] [data-sonner-toast][data-testid='toast-close'] {
+  color: var(--foreground);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  section[aria-label^='Notifications'] [data-sonner-toast] {
+    background: var(--card) !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
