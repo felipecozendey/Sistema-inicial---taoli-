@@ -34,9 +34,22 @@ export function TaskDateFilter({
     return `${fromStr} - ${toStr}`
   }
 
+  // Corpo dos botões ativos usa os tokens da Fase D1; a aresta 3D (border-b-4)
+  // vem dos utilitários edge-* (derivados do próprio token via color-mix).
+  // Agenda (teal) e Período (laranja) não têm token próprio — reusam
+  // --secondary e --accent, que acompanham os 6 temas.
+  const activeCls = {
+    today: 'bg-primary edge-primary',
+    week: 'bg-secondary edge-secondary',
+    month: 'bg-[var(--brand-purple)] edge-purple',
+    scheduled: 'bg-secondary edge-secondary',
+    deadline: 'bg-destructive edge-destructive',
+    custom: 'bg-accent edge-accent',
+  } as const
+
   return (
     <div className="flex items-center gap-1.5 overflow-x-auto pb-1 pt-0.5 scrollbar-hide max-w-full">
-      {/* Botão Hoje - Duolingo Verde (#58CC02) */}
+      {/* Botão Hoje */}
       <button
         type="button"
         onClick={() => onModeChange('today')}
@@ -45,15 +58,18 @@ export function TaskDateFilter({
         className={cn(
           'shrink-0 px-2.5 sm:px-3 py-1.5 rounded-2xl font-black text-xs transition-all duration-150 flex items-center gap-1.5 select-none',
           mode === 'today'
-            ? 'bg-[#58CC02] hover:bg-[#4EBC02] text-white border-b-4 border-[#46A302] shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#58CC02]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? cn(
+                'text-white hover:brightness-95 border-b-4 shadow-sm active:translate-y-1 active:border-b-0',
+                activeCls.today,
+              )
+            : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:border-foreground/20 hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         <span className="text-sm leading-none">☀️</span>
         <span className="hidden sm:inline">Hoje</span>
       </button>
 
-      {/* Botão Semana - Duolingo Azul (#1CB0F6) */}
+      {/* Botão Semana */}
       <button
         type="button"
         onClick={() => onModeChange('week')}
@@ -62,15 +78,18 @@ export function TaskDateFilter({
         className={cn(
           'shrink-0 px-2.5 sm:px-3 py-1.5 rounded-2xl font-black text-xs transition-all duration-150 flex items-center gap-1.5 select-none',
           mode === 'week'
-            ? 'bg-[#1CB0F6] hover:bg-[#1899D6] text-white border-b-4 border-[#1899D6] shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#1CB0F6]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? cn(
+                'text-white hover:brightness-95 border-b-4 shadow-sm active:translate-y-1 active:border-b-0',
+                activeCls.week,
+              )
+            : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:border-foreground/20 hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         <span className="text-sm leading-none">📅</span>
         <span className="hidden sm:inline">Semana</span>
       </button>
 
-      {/* Botão Mês - Duolingo Roxo/Neutro */}
+      {/* Botão Mês */}
       <button
         type="button"
         onClick={() => onModeChange('month')}
@@ -79,15 +98,18 @@ export function TaskDateFilter({
         className={cn(
           'shrink-0 px-2.5 sm:px-3 py-1.5 rounded-2xl font-black text-xs transition-all duration-150 flex items-center gap-1.5 select-none',
           mode === 'month'
-            ? 'bg-[#CE82FF] hover:bg-[#B36BD9] text-white border-b-4 border-[#9B54BA] shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#CE82FF]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? cn(
+                'text-white hover:brightness-95 border-b-4 shadow-sm active:translate-y-1 active:border-b-0',
+                activeCls.month,
+              )
+            : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:border-foreground/20 hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         <span className="text-sm leading-none">🗓️</span>
         <span className="hidden sm:inline">Mês</span>
       </button>
 
-      {/* Botão Agendado para - Duolingo Teal/Cyan */}
+      {/* Botão Agendado para */}
       <button
         type="button"
         onClick={() => onModeChange('scheduled')}
@@ -96,15 +118,18 @@ export function TaskDateFilter({
         className={cn(
           'shrink-0 px-2.5 sm:px-3 py-1.5 rounded-2xl font-black text-xs transition-all duration-150 flex items-center gap-1.5 select-none',
           mode === 'scheduled'
-            ? 'bg-[#00CD9C] hover:bg-[#00B88C] text-white border-b-4 border-[#009E77] shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#00CD9C]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? cn(
+                'text-white hover:brightness-95 border-b-4 shadow-sm active:translate-y-1 active:border-b-0',
+                activeCls.scheduled,
+              )
+            : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:border-foreground/20 hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         <Clock className="w-3.5 h-3.5" strokeWidth={2.5} />
         <span className="hidden sm:inline">Agenda</span>
       </button>
 
-      {/* Botão Prazo limite - Duolingo Coral/Laranja */}
+      {/* Botão Prazo limite */}
       <button
         type="button"
         onClick={() => onModeChange('deadline')}
@@ -113,8 +138,11 @@ export function TaskDateFilter({
         className={cn(
           'shrink-0 px-2.5 sm:px-3 py-1.5 rounded-2xl font-black text-xs transition-all duration-150 flex items-center gap-1.5 select-none',
           mode === 'deadline'
-            ? 'bg-[#FF4B4B] hover:bg-[#E03A3A] text-white border-b-4 border-[#C92A2A] shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#FF4B4B]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? cn(
+                'text-white hover:brightness-95 border-b-4 shadow-sm active:translate-y-1 active:border-b-0',
+                activeCls.deadline,
+              )
+            : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:border-foreground/20 hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         <Hourglass className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -136,8 +164,11 @@ export function TaskDateFilter({
             className={cn(
               'shrink-0 px-2.5 sm:px-3 py-1.5 rounded-2xl font-black text-xs transition-all duration-150 flex items-center gap-1.5 select-none',
               mode === 'custom'
-                ? 'bg-[#FF9600] hover:bg-[#E58700] text-white border-b-4 border-[#CC7A00] shadow-sm active:translate-y-1 active:border-b-0'
-                : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#FF9600]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+                ? cn(
+                    'text-white hover:brightness-95 border-b-4 shadow-sm active:translate-y-1 active:border-b-0',
+                    activeCls.custom,
+                  )
+                : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:border-foreground/20 hover:text-foreground active:translate-y-0.5 active:border-b-2',
             )}
           >
             <CalendarIcon className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -149,7 +180,7 @@ export function TaskDateFilter({
           </button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-auto p-3 rounded-3xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-xl"
+          className="w-auto p-3 rounded-3xl border-2 border-b-4 border-border shadow-xl"
           align="start"
           collisionPadding={12}
         >
@@ -164,7 +195,7 @@ export function TaskDateFilter({
                   onClick={() => {
                     onCustomRangeChange(undefined)
                   }}
-                  className="text-xs font-bold text-muted-foreground hover:text-[#FF4B4B] flex items-center gap-1"
+                  className="text-xs font-bold text-muted-foreground hover:text-destructive flex items-center gap-1"
                 >
                   <X className="w-3.5 h-3.5" /> Limpar
                 </button>
