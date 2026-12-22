@@ -117,18 +117,18 @@ export default function TasksAndHabits() {
             <DialogTrigger asChild>
               <button
                 type="button"
-                className="h-9 sm:h-10 px-2.5 sm:px-3 rounded-2xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:text-foreground hover:bg-muted active:border-b-2 active:translate-y-0.5 transition-all flex items-center gap-1.5 font-bold text-xs shadow-sm"
+                className="h-9 sm:h-10 px-2.5 sm:px-3 rounded-2xl bg-card border-2 border-b-4 border-border text-muted-foreground hover:text-foreground hover:bg-muted active:border-b-2 active:translate-y-0.5 transition-all flex items-center gap-1.5 font-bold text-xs shadow-sm"
                 title="Configurações de Performance"
                 aria-label="Configurações de Performance"
               >
-                <SettingsIcon className="w-4 h-4 text-[#1CB0F6]" strokeWidth={2.5} />
+                <SettingsIcon className="w-4 h-4 text-[var(--brand-blue)]" strokeWidth={2.5} />
                 <span className="hidden sm:inline">Tags & Config</span>
               </button>
             </DialogTrigger>
-            <DialogContent className="sm:max-w-[550px] p-0 rounded-3xl overflow-hidden border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+            <DialogContent className="sm:max-w-[550px] p-0 rounded-3xl overflow-hidden border-2 border-b-4 border-border">
               <DialogHeader className="p-6 pb-2 border-b">
                 <DialogTitle className="text-xl font-extrabold flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
+                  <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center">
                     <SettingsIcon className="w-4 h-4" strokeWidth={2.5} />
                   </div>
                   Configurações de Performance
@@ -147,13 +147,13 @@ export default function TasksAndHabits() {
       {/* Tabs Principais com design Duolingo: Estudos · Jardim · Tarefas · Hábitos */}
       <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full space-y-6">
         <div className="flex justify-center w-full overflow-x-auto pb-1 scrollbar-hide">
-          <TabsList className="inline-flex w-full max-w-xl min-w-max h-13 p-1.5 rounded-3xl bg-muted/60 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] gap-1">
+          <TabsList className="inline-flex w-full max-w-xl min-w-max h-13 p-1.5 rounded-3xl bg-muted/60 border-2 border-b-4 border-border gap-1">
             {showGarden && (
               <TabsTrigger
                 value="jardim"
                 className={cn(
                   'rounded-2xl font-black text-xs sm:text-sm px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 select-none',
-                  'data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#46A302] data-[state=active]:shadow-sm',
+                  'data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-green)_75%,black)] data-[state=active]:shadow-sm',
                 )}
               >
                 <Flower2 className="w-4 h-4 shrink-0" strokeWidth={2.5} />
@@ -164,7 +164,7 @@ export default function TasksAndHabits() {
               value="tarefas"
               className={cn(
                 'rounded-2xl font-black text-xs sm:text-sm px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 select-none',
-                'data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#1899D6] data-[state=active]:shadow-sm',
+                'data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] data-[state=active]:shadow-sm',
               )}
             >
               <CheckSquare className="w-4 h-4 shrink-0" strokeWidth={2.5} />
@@ -174,7 +174,7 @@ export default function TasksAndHabits() {
               value="habitos"
               className={cn(
                 'rounded-2xl font-black text-xs sm:text-sm px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 select-none',
-                'data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#46A302] data-[state=active]:shadow-sm',
+                'data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-green)_75%,black)] data-[state=active]:shadow-sm',
               )}
             >
               <Repeat className="w-4 h-4 shrink-0" strokeWidth={2.5} />
@@ -184,7 +184,7 @@ export default function TasksAndHabits() {
               value="evolucao"
               className={cn(
                 'rounded-2xl font-black text-xs sm:text-sm px-3 sm:px-4 flex-1 flex items-center justify-center gap-1.5 sm:gap-2 transition-all duration-200 select-none',
-                'data-[state=active]:bg-[#CE82FF] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#A347DF] data-[state=active]:shadow-sm',
+                'data-[state=active]:bg-[var(--brand-purple)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] data-[state=active]:shadow-sm',
               )}
             >
               <TrendingUp className="w-4 h-4 shrink-0" strokeWidth={2.5} />
@@ -205,8 +205,8 @@ export default function TasksAndHabits() {
                 className={cn(
                   'shrink-0 px-3 py-1.5 rounded-2xl text-[11px] font-black whitespace-nowrap transition-all duration-150 flex items-center gap-1 select-none',
                   nearDeadlineOnly
-                    ? 'bg-[#FF4B4B] text-white border-b-4 border-[#CC3C3C] shadow-sm active:translate-y-1 active:border-b-0'
-                    : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted active:translate-y-0.5 active:border-b-2',
+                    ? 'bg-[var(--brand-red)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-red)_75%,black)] shadow-sm active:translate-y-1 active:border-b-0'
+                    : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:bg-muted active:translate-y-0.5 active:border-b-2',
                 )}
               >
                 <Clock className="w-3 h-3" strokeWidth={2.5} />
@@ -227,7 +227,7 @@ export default function TasksAndHabits() {
                 'shrink-0 px-3 py-1.5 rounded-2xl text-[11px] font-black whitespace-nowrap transition-all duration-150 select-none',
                 selectedTags.length === 0
                   ? 'bg-foreground text-background border-b-4 border-foreground/70 shadow-sm active:translate-y-1 active:border-b-0'
-                  : 'bg-card text-muted-foreground border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted active:translate-y-0.5 active:border-b-2',
+                  : 'bg-card text-muted-foreground border-2 border-b-4 border-border hover:bg-muted active:translate-y-0.5 active:border-b-2',
               )}
             >
               Todas
