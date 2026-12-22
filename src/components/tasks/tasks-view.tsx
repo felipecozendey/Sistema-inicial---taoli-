@@ -314,7 +314,7 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
   return (
     <div className="space-y-6">
       {/* Barra de Filtro de Datas com Duolingo 3D Design */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-card border-2 border-b-4 border-border shadow-sm">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
             <span className="text-lg">🎯</span>
@@ -344,16 +344,16 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
 
       {/* Resumo de Conclusão estilo Duolingo */}
       {totalCount > 0 && (
-        <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-[#58CC02]/10 border-2 border-[#58CC02]/20">
+        <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#58CC02]" />
-            <span className="text-xs sm:text-sm font-extrabold text-[#58CC02]">
+            <Sparkles className="w-4 h-4 text-[var(--brand-green)]" />
+            <span className="text-xs sm:text-sm font-extrabold text-[var(--brand-green)]">
               {completedCount === totalCount
                 ? 'Todas as tarefas concluídas! Parabéns! 🎉'
                 : `${completedCount} de ${totalCount} tarefas concluídas no período`}
             </span>
           </div>
-          <span className="text-xs font-black text-[#58CC02]">
+          <span className="text-xs font-black text-[var(--brand-green)]">
             {Math.round((completedCount / totalCount) * 100)}%
           </span>
         </div>
@@ -375,8 +375,8 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
                   className={cn(
                     'flex-shrink-0 flex flex-col items-center justify-center min-w-[70px] py-2 px-3 rounded-2xl border-2 transition-all select-none',
                     isSelected
-                      ? 'bg-[#58CC02] text-white border-b-4 border-[#46A302] shadow-sm'
-                      : 'bg-card text-muted-foreground border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#58CC02]/50 hover:text-foreground',
+                      ? 'bg-[var(--brand-green)] text-white border-b-4 edge-primary shadow-sm'
+                      : 'bg-card text-muted-foreground border-b-4 border-border hover:border-[color-mix(in_srgb,var(--brand-green)_50%,transparent)] hover:text-foreground',
                   )}
                 >
                   <span className="text-[11px] font-bold uppercase tracking-wider">
@@ -389,7 +389,7 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
                       isSelected
                         ? 'bg-white/25 text-white'
                         : count > 0
-                          ? 'bg-[#58CC02]/15 text-[#58CC02] dark:text-[#58CC02]'
+                          ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)]'
                           : 'bg-muted text-muted-foreground',
                     )}
                   >
@@ -403,7 +403,7 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
           {/* Desktop & Conteúdo com layout de coluna lateral */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
             {/* Coluna lateral esquerda no Desktop (7 dias da semana) */}
-            <div className="hidden md:flex md:col-span-4 lg:col-span-3 flex-col gap-2 p-2 rounded-3xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+            <div className="hidden md:flex md:col-span-4 lg:col-span-3 flex-col gap-2 p-2 rounded-3xl bg-card border-2 border-b-4 border-border">
               <div className="px-3 py-2 border-b border-border/60">
                 <p className="text-xs font-black uppercase tracking-wider text-muted-foreground">
                   Dias da semana
@@ -421,8 +421,8 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
                       className={cn(
                         'w-full flex items-center justify-between px-3.5 py-2.5 rounded-2xl border-2 text-left transition-all duration-150 select-none',
                         isSelected
-                          ? 'bg-[#58CC02] text-white border-b-4 border-[#46A302] shadow-sm active:translate-y-0.5 active:border-b-2'
-                          : 'bg-card text-foreground border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#58CC02]/50 hover:bg-muted/40 active:translate-y-0.5 active:border-b-2',
+                          ? 'bg-[var(--brand-green)] text-white border-b-4 edge-primary shadow-sm active:translate-y-0.5 active:border-b-2'
+                          : 'bg-card text-foreground border-b-4 border-border hover:border-[color-mix(in_srgb,var(--brand-green)_50%,transparent)] hover:bg-muted/40 active:translate-y-0.5 active:border-b-2',
                       )}
                     >
                       <div className="flex items-center gap-2.5">
@@ -432,7 +432,7 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
                             isSelected
                               ? 'bg-white/20 border-white/30 text-white'
                               : d.isToday
-                                ? 'bg-[#58CC02]/15 border-[#58CC02]/30 text-[#58CC02]'
+                                ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] text-[var(--brand-green)]'
                                 : 'bg-muted border-border/50 text-muted-foreground',
                           )}
                         >
@@ -460,7 +460,7 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
                           isSelected
                             ? 'bg-white/25 text-white'
                             : count > 0
-                              ? 'bg-[#58CC02]/15 text-[#58CC02]'
+                              ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)]'
                               : 'bg-muted text-muted-foreground',
                         )}
                       >
@@ -476,7 +476,7 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
             <div className="md:col-span-8 lg:col-span-9 space-y-4">
               <div className="flex items-center justify-between pb-2 border-b-2 border-border/60">
                 <div className="flex items-center gap-2">
-                  <div className="px-3 py-1 rounded-2xl bg-[#58CC02] text-white border-b-2 border-[#46A302] font-black text-xs uppercase tracking-wider flex items-center gap-1.5">
+                  <div className="px-3 py-1 rounded-2xl bg-[var(--brand-green)] text-white border-b-2 edge-primary font-black text-xs uppercase tracking-wider flex items-center gap-1.5">
                     <CalendarIcon className="w-3.5 h-3.5" />
                     <span>{formatGroupHeader(selectedWeekDay).title}</span>
                   </div>
@@ -488,9 +488,9 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
               </div>
 
               {weekSelectedDayTasks.length === 0 ? (
-                <div className="text-center p-8 bg-card rounded-3xl border-2 border-b-4 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] space-y-3 animate-fade-in">
-                  <div className="w-12 h-12 mx-auto rounded-2xl bg-[#58CC02]/10 flex items-center justify-center">
-                    <ListTodo className="w-6 h-6 text-[#58CC02]" strokeWidth={2.5} />
+                <div className="text-center p-8 bg-card rounded-3xl border-2 border-b-4 border-dashed border-border space-y-3 animate-fade-in">
+                  <div className="w-12 h-12 mx-auto rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] flex items-center justify-center">
+                    <ListTodo className="w-6 h-6 text-[var(--brand-green)]" strokeWidth={2.5} />
                   </div>
                   <div className="space-y-0.5">
                     <h4 className="text-base font-extrabold">Sem tarefas para este dia</h4>
@@ -512,9 +512,9 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
         </div>
       ) : filteredTasks.length === 0 ? (
         /* Estado Vazio Geral */
-        <div className="text-center p-10 bg-card rounded-3xl border-2 border-b-4 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] space-y-4 animate-fade-in">
-          <div className="w-16 h-16 mx-auto rounded-3xl bg-[#1CB0F6]/10 flex items-center justify-center">
-            <ListTodo className="w-8 h-8 text-[#1CB0F6]" strokeWidth={2.5} />
+        <div className="text-center p-10 bg-card rounded-3xl border-2 border-b-4 border-dashed border-border space-y-4 animate-fade-in">
+          <div className="w-16 h-16 mx-auto rounded-3xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] flex items-center justify-center">
+            <ListTodo className="w-8 h-8 text-[var(--brand-blue)]" strokeWidth={2.5} />
           </div>
           <div className="space-y-1">
             <h4 className="text-lg font-extrabold">Nenhuma tarefa encontrada</h4>
@@ -571,8 +571,8 @@ export function TasksView({ selectedTags, nearDeadlineOnly }: TasksViewProps) {
                     className={cn(
                       'px-3 py-1 rounded-2xl font-black text-xs uppercase tracking-wider flex items-center gap-1.5 border-b-2',
                       headerInfo.isToday
-                        ? 'bg-[#58CC02] text-white border-[#46A302]'
-                        : 'bg-card text-foreground border-[#E5E5E5] dark:border-[#3B4A55]',
+                        ? 'bg-[var(--brand-green)] text-white edge-primary'
+                        : 'bg-card text-foreground border-border',
                     )}
                   >
                     <CalendarIcon className="w-3.5 h-3.5" />
