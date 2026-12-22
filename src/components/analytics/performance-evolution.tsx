@@ -98,7 +98,7 @@ export function PerformanceEvolution() {
                 className={cn(
                   'px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-extrabold transition-all duration-150 flex items-center gap-1.5 whitespace-nowrap cursor-pointer border-b-4',
                   isActive
-                    ? 'bg-[#1CB0F6] text-white border-[#1899D6] shadow-sm translate-y-[-1px]'
+                    ? 'bg-[var(--brand-blue)] text-white edge-blue shadow-sm translate-y-[-1px]'
                     : 'bg-card text-muted-foreground border-border hover:bg-muted/70 hover:text-foreground active:border-b-0 active:translate-y-1',
                 )}
               >
@@ -123,8 +123,8 @@ export function PerformanceEvolution() {
         {/* 2. PRODUTIVIDADE */}
         {activeSection === 'productivity' && (
           <div className="space-y-6 animate-fade-in">
-            <div className="bg-[#1CB0F6]/15 border-2 border-b-4 border-[#1CB0F6] text-foreground rounded-3xl p-5 shadow-sm flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6] text-white flex items-center justify-center shrink-0">
+            <div className="bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] border-2 border-b-4 border-[var(--brand-blue)] text-foreground rounded-3xl p-5 shadow-sm flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[var(--brand-blue)] text-white flex items-center justify-center shrink-0">
                 <Lightbulb className="w-5 h-5" />
               </div>
               <p className="font-extrabold text-xs sm:text-sm leading-relaxed">
