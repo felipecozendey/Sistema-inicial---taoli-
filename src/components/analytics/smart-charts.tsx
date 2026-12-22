@@ -15,6 +15,7 @@ import { ChartContainer } from '@/components/ui/chart'
 import { CircularProgress } from '@/components/ui/circular-progress'
 import { isHabitScheduledOn } from '@/lib/habit-utils'
 import { CheckCircle2, Flame, Radio } from 'lucide-react'
+import { cn } from '@/lib/utils'
 
 interface SmartChartsProps {
   tasks: Task[]
@@ -29,14 +30,33 @@ const DAY_LABELS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb']
 type TrendPoint = { day: string; value: number; date: string }
 
 /* ============================================================
-   Card unificado por setor: anel de progresso + hoje vs média
-   + mini gráfico de 7 dias — tudo em um único card Duolingo.
+   Card unificado por setor (glass-card hero da Dashboard): anel de
+   progresso + hoje vs média + mini gráfico de 7 dias.
+   Cores via TOKENS (nunca hex): a série do gráfico usa
+   var(--chart-1..3) e o anel usa var(--brand-*) — valores CSS
+   completos definidos na D1 e que mudam com o tema.
    ============================================================ */
+
+// Classes de texto/fundo por setor — o tema define o valor real
+// (claro/escuro/tema alternativo) via tokens hsl(var(--x)).
+const sectorTextClass = {
+  tasks: 'text-secondary',
+  habits: 'text-accent-foreground',
+  focus: 'text-primary',
+} as const
+
+const sectorBadgeClass = {
+  tasks: 'bg-secondary/15 text-secondary',
+  habits: 'bg-accent/20 text-accent-foreground',
+  focus: 'bg-primary/15 text-primary',
+} as const
+
 interface SectorCardProps {
   title: string
   icon: React.ReactNode
-  color: string
-  ringCssVar: string
+  sector: keyof typeof sectorTextClass
+  /** Valor CSS completo (var(--brand-*)) para o stroke do anel. */
+  brandVar: string
   ring: { value: number; centerLabel: React.ReactNode }
   today: React.ReactNode
   avg: number
@@ -48,8 +68,8 @@ interface SectorCardProps {
 function SectorCard({
   title,
   icon,
-  color,
-  ringCssVar,
+  sector,
+  brandVar,
   ring,
   today,
   avg,
@@ -58,31 +78,35 @@ function SectorCard({
   chart,
 }: SectorCardProps) {
   return (
-    <div className="glass-card border-2 border-b-4 border-border rounded-3xl p-4 sm:p-5 space-y-3">
+    <div className="glass-card rounded-3xl p-4 sm:p-5 space-y-3">
       {/* Cabeçalho */}
       <div className="flex items-center justify-between">
-        <h3 className={cn('text-sm font-extrabold flex items-center gap-1.5', colorClass)}>
+        <h3
+          className={cn(
+            'text-sm font-extrabold flex items-center gap-1.5',
+            sectorTextClass[sector],
+          )}
+        >
           {icon}
           {title}
         </h3>
         <span
           className={cn(
             'text-[10px] font-extrabold px-2 py-0.5 rounded-full',
-            colorBgSoftClass,
-            colorClass,
+            sectorBadgeClass[sector],
           )}
         >
           Hoje
         </span>
       </div>
 
-      {/* Anel de progresso compacto + comparativo hoje vs média */}
+      {/* Anel de progresso compacto + comparativo hoje vs média.
+          Trilho do anel usa text-muted; o arco de progresso recebe
+          a cor da marca via token (var(--brand-*)) no prop color. */}
       <div className="flex items-center gap-4">
-        <div style={{ '--ring': ringCssVar, '--primary': ringCssVar } as React.CSSProperties}>
-          <CircularProgress value={ring.value} size={100} strokeWidth={10}>
-            {ring.centerLabel}
-          </CircularProgress>
-        </div>
+        <CircularProgress value={ring.value} size={100} strokeWidth={10} color={brandVar}>
+          {ring.centerLabel}
+        </CircularProgress>
         <div className="min-w-0 space-y-1">
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="text-xl font-black text-foreground">{today}</span>
@@ -100,7 +124,9 @@ function SectorCard({
   )
 }
 
-/* Tooltip padrão dos mini gráficos (data + valor) */
+/* Tooltip padrão dos mini gráficos (data + valor) — fundo popover
+   opaco legível nos dois temas, valor colorido pela marca do setor
+   (token CSS passado no color). */
 function MiniTooltip({
   active,
   payload,
@@ -128,6 +154,14 @@ function MiniTooltip({
       </div>
     </div>
   )
+}
+
+/* Eixos padrão dos mini gráficos: ticks e grid via tokens, legíveis
+   no claro e no escuro (o main.css também força fill/stroke por CSS). */
+const axisTickProps = {
+  tick: { fontSize: 10, fill: 'hsl(var(--muted-foreground))' } as const,
+  axisLine: false,
+  tickLine: false,
 }
 
 export function SmartCharts({
@@ -244,9 +278,9 @@ export function SmartCharts({
       {/* ── Card 1: TAREFAS ─────────────────────────────── */}
       <SectorCard
         title="Tarefas"
-        color="#1CB0F6"
+        sector="tasks"
         icon={<CheckCircle2 className="w-4 h-4" />}
-        ringCssVar="199 92% 54%"
+        brandVar="var(--brand-blue)"
         ring={{
           value: taskPercent,
           centerLabel: (
@@ -275,24 +309,18 @@ export function SmartCharts({
               >
                 <defs>
                   <linearGradient id="taskAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#1CB0F6" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#1CB0F6" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="var(--chart-2)" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="var(--chart-2)" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis
-                  tick={{ fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  width={30}
-                  allowDecimals={false}
-                />
+                <XAxis dataKey="day" {...axisTickProps} />
+                <YAxis {...axisTickProps} width={30} allowDecimals={false} />
                 <Tooltip
                   content={(props) => (
                     <MiniTooltip
                       {...props}
                       points={completedTasksTrend}
-                      color="#1CB0F6"
+                      color="var(--chart-2)"
                       renderValue={(v) => `Tarefas concluídas: ${v}`}
                     />
                   )}
@@ -300,11 +328,11 @@ export function SmartCharts({
                 <Area
                   type="monotone"
                   dataKey="value"
-                  stroke="#1CB0F6"
+                  stroke="var(--chart-2)"
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#taskAreaGrad)"
-                  dot={{ fill: '#1CB0F6', r: 3 }}
+                  dot={{ fill: 'var(--chart-2)', r: 3 }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -315,9 +343,9 @@ export function SmartCharts({
       {/* ── Card 2: HÁBITOS ─────────────────────────────── */}
       <SectorCard
         title="Hábitos"
-        color="#FFC800"
+        sector="habits"
         icon={<Flame className="w-4 h-4" />}
-        ringCssVar="47 100% 50%"
+        brandVar="var(--brand-amber)"
         ring={{
           value: habitPercent,
           centerLabel: (
@@ -343,24 +371,18 @@ export function SmartCharts({
               <AreaChart data={habitsTrend} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
                 <defs>
                   <linearGradient id="habitAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#FFC800" stopOpacity={0.4} />
-                    <stop offset="95%" stopColor="#FFC800" stopOpacity={0.0} />
+                    <stop offset="5%" stopColor="var(--chart-3)" stopOpacity={0.4} />
+                    <stop offset="95%" stopColor="var(--chart-3)" stopOpacity={0.0} />
                   </linearGradient>
                 </defs>
-                <XAxis dataKey="day" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis
-                  tick={{ fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  width={30}
-                  allowDecimals={false}
-                />
+                <XAxis dataKey="day" {...axisTickProps} />
+                <YAxis {...axisTickProps} width={30} allowDecimals={false} />
                 <Tooltip
                   content={(props) => (
                     <MiniTooltip
                       {...props}
                       points={habitsTrend}
-                      color="#D9A700"
+                      color="var(--chart-3)"
                       renderValue={(v) => `Hábitos feitos: ${v}`}
                     />
                   )}
@@ -368,11 +390,11 @@ export function SmartCharts({
                 <Area
                   type="monotone"
                   dataKey="value"
-                  stroke="#FFC800"
+                  stroke="var(--chart-3)"
                   strokeWidth={2.5}
                   fillOpacity={1}
                   fill="url(#habitAreaGrad)"
-                  dot={{ fill: '#FFC800', r: 3 }}
+                  dot={{ fill: 'var(--chart-3)', r: 3 }}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -383,16 +405,16 @@ export function SmartCharts({
       {/* ── Card 3: FOCO ────────────────────────────────── */}
       <SectorCard
         title="Foco"
-        color="#58CC02"
+        sector="focus"
         icon={<Radio className="w-4 h-4" />}
-        ringCssVar="98 79% 41%"
+        brandVar="var(--brand-green)"
         ring={{
           // Sem meta diária de foco configurável hoje: o anel mostra o
           // total de minutos de hoje como número grande no centro.
           value: 0,
           centerLabel: (
             <>
-              <span className="text-xl font-extrabold tracking-tighter text-[#58CC02]">
+              <span className="text-xl font-extrabold tracking-tighter text-primary">
                 {comparison.focus.today}
               </span>
               <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider mt-0.5">
@@ -413,25 +435,19 @@ export function SmartCharts({
           <ChartContainer config={{}} className="h-full w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={focusTrend} margin={{ top: 5, right: 10, left: -25, bottom: 0 }}>
-                <XAxis dataKey="day" tick={{ fontSize: 10 }} axisLine={false} tickLine={false} />
-                <YAxis
-                  tick={{ fontSize: 10 }}
-                  axisLine={false}
-                  tickLine={false}
-                  width={30}
-                  tickFormatter={(v) => `${v}m`}
-                />
+                <XAxis dataKey="day" {...axisTickProps} />
+                <YAxis {...axisTickProps} width={30} tickFormatter={(v) => `${v}m`} />
                 <Tooltip
                   content={(props) => (
                     <MiniTooltip
                       {...props}
                       points={focusTrend}
-                      color="#58CC02"
+                      color="var(--chart-1)"
                       renderValue={(v) => `Foco total: ${v} min`}
                     />
                   )}
                 />
-                <Bar dataKey="value" fill="#58CC02" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="value" fill="var(--chart-1)" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </ChartContainer>

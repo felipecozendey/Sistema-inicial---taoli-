@@ -6,6 +6,9 @@ interface CircularProgressProps {
   size?: number
   strokeWidth?: number
   className?: string
+  /** Cor opcional do arco de progresso (valor CSS completo, ex.: var(--brand-green)). */
+  color?: string
+  style?: React.CSSProperties
   children?: React.ReactNode
 }
 
@@ -14,6 +17,8 @@ export function CircularProgress({
   size = 120,
   strokeWidth = 12,
   className,
+  color,
+  style,
   children,
 }: CircularProgressProps) {
   const [progress, setProgress] = useState(0)
@@ -30,7 +35,7 @@ export function CircularProgress({
   return (
     <div
       className={cn('relative flex items-center justify-center', className)}
-      style={{ width: size, height: size }}
+      style={{ width: size, height: size, ...style }}
     >
       <svg className="transform -rotate-90 w-full h-full">
         {/* Background Circle */}
@@ -43,7 +48,8 @@ export function CircularProgress({
           fill="transparent"
           className="text-muted"
         />
-        {/* Progress Circle */}
+        {/* Progress Circle — cor via token (prop color, ex. var(--brand-*))
+            aplicada por style (suporta var()); fallback text-primary. */}
         <circle
           cx={size / 2}
           cy={size / 2}
@@ -55,6 +61,7 @@ export function CircularProgress({
           strokeDashoffset={offset}
           strokeLinecap="round"
           className="text-primary transition-all duration-1000 ease-in-out"
+          style={color ? { stroke: color } : undefined}
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center flex-col">{children}</div>
