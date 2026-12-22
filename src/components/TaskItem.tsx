@@ -5,7 +5,7 @@ import { formatTime } from '@/lib/habit-utils'
 import { GameProgress } from '@/components/ui/game-progress'
 import { ProfessionalTag } from '@/components/professional/ProfessionalTag'
 
-const ENERGY_COLORS = ['#58CC02', '#FFC800', '#FF4B4B']
+const ENERGY_COLORS = ['var(--brand-green)', 'var(--brand-amber)', 'var(--brand-red)']
 
 function EnergyLevelDisplay({ level }: { level: number }) {
   const color = ENERGY_COLORS[level - 1] || ENERGY_COLORS[0]
@@ -27,15 +27,15 @@ export function TaskItem({ task }: { task: Task }) {
     totalSubtasks > 0 ? Math.round((completedSubtasks / totalSubtasks) * 100) : 0
 
   return (
-    <div className="group flex flex-col gap-3 p-4 bg-card rounded-3xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm mb-3 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up">
+    <div className="group flex flex-col gap-3 p-4 bg-card rounded-3xl border-2 border-b-4 border-border shadow-sm mb-3 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 animate-slide-up">
       <div className="flex items-center">
         <button
           onClick={() => toggleTask(task.id)}
           className={cn(
             'w-7 h-7 shrink-0 rounded-full border-2 border-b-4 flex items-center justify-center mr-4 transition-all active:translate-y-1 active:border-b-0',
             task.completed
-              ? 'bg-[#58CC02] border-[#46A302] text-white'
-              : 'border-[#E5E5E5] dark:border-[#3B4A55] text-transparent hover:border-[#58CC02]',
+              ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white'
+              : 'border-border text-transparent hover:border-[var(--brand-green)]',
           )}
         >
           <Check className="w-4 h-4" strokeWidth={3} />
@@ -75,7 +75,7 @@ export function TaskItem({ task }: { task: Task }) {
         </div>
         <button
           onClick={() => deleteTask(task.id)}
-          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 text-muted-foreground hover:text-[#FF4B4B] rounded-full hover:bg-[#FF4B4B]/10"
+          className="opacity-0 group-hover:opacity-100 transition-opacity p-2 text-muted-foreground hover:text-[var(--brand-red)] rounded-full hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)]"
           aria-label="Delete task"
         >
           <Trash2 className="w-4 h-4" strokeWidth={2.5} />
@@ -91,8 +91,8 @@ export function TaskItem({ task }: { task: Task }) {
                   className={cn(
                     'w-4 h-4 shrink-0 rounded-md border-2 flex items-center justify-center transition-all',
                     st.completed
-                      ? 'bg-[#58CC02] border-[#58CC02] text-white'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] text-transparent',
+                      ? 'bg-[var(--brand-green)] border-[var(--brand-green)] text-white'
+                      : 'border-border text-transparent',
                   )}
                 >
                   {st.completed && <Check className="w-3 h-3" strokeWidth={3} />}

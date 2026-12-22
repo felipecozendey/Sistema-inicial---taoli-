@@ -23,9 +23,9 @@ import { Plus, X, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const ENERGY_LEVELS: { value: EnergyLevel; label: string; bolts: number; color: string }[] = [
-  { value: 1, label: 'Baixa', bolts: 1, color: '#58CC02' },
-  { value: 2, label: 'Média', bolts: 2, color: '#FFC800' },
-  { value: 3, label: 'Alta', bolts: 3, color: '#FF4B4B' },
+  { value: 1, label: 'Baixa', bolts: 1, color: 'var(--brand-green)' },
+  { value: 2, label: 'Média', bolts: 2, color: 'var(--brand-amber)' },
+  { value: 3, label: 'Alta', bolts: 3, color: 'var(--brand-red)' },
 ]
 
 interface PatientContext {
@@ -147,7 +147,7 @@ export function TaskForm({
         <DialogHeader>
           {isProfessional && (
             <div className="flex items-center gap-2 mb-1">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[#1CB0F6]">
+              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[var(--brand-blue)]">
                 Prescrição
               </span>
               <span className="text-xs font-bold text-muted-foreground truncate">
@@ -173,7 +173,7 @@ export function TaskForm({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ex: Ler 10 páginas do livro..."
-              className="rounded-2xl bg-muted/50 border-transparent focus-visible:ring-[#58CC02] font-semibold"
+              className="rounded-2xl bg-muted/50 border-transparent focus-visible:ring-[var(--brand-green)] font-semibold"
               autoFocus
             />
           </div>
@@ -261,15 +261,13 @@ export function TaskForm({
                   onClick={() => setEnergyLevel(level.value)}
                   className={cn(
                     'flex flex-col items-center gap-1 p-3 rounded-2xl border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
-                    energyLevel === level.value
-                      ? 'border-current'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50',
+                    energyLevel === level.value ? 'border-current' : 'border-border bg-muted/50',
                   )}
                   style={
                     energyLevel === level.value
                       ? {
                           borderColor: level.color,
-                          backgroundColor: `${level.color}15`,
+                          backgroundColor: `color-mix(in srgb, ${level.color} 8%, transparent)`,
                           color: level.color,
                         }
                       : undefined
@@ -327,7 +325,7 @@ export function TaskForm({
               <button
                 type="button"
                 onClick={addSubtask}
-                className="shrink-0 w-10 h-10 rounded-2xl bg-[#58CC02] text-white flex items-center justify-center border-2 border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all"
+                className="shrink-0 w-10 h-10 rounded-2xl bg-[var(--brand-green)] text-white flex items-center justify-center border-2 border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all"
               >
                 <Plus className="w-5 h-5" strokeWidth={2.5} />
               </button>
@@ -341,7 +339,7 @@ export function TaskForm({
                     <button
                       type="button"
                       onClick={() => removeSubtask(i)}
-                      className="text-muted-foreground hover:text-[#FF4B4B] transition-colors"
+                      className="text-muted-foreground hover:text-[var(--brand-red)] transition-colors"
                     >
                       <X className="w-4 h-4" />
                     </button>

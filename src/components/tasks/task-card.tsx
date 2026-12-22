@@ -8,14 +8,14 @@ import { Zap, Trash2, Clock, Pencil, AlarmClock } from 'lucide-react'
 import { formatTime } from '@/lib/habit-utils'
 import { ProfessionalTag } from '@/components/professional/ProfessionalTag'
 
-const ENERGY_COLORS = ['#58CC02', '#FFC800', '#FF4B4B']
+const ENERGY_COLORS = ['var(--brand-green)', 'var(--brand-amber)', 'var(--brand-red)']
 
 function EnergyLevelDisplay({ level }: { level: number }) {
   const color = ENERGY_COLORS[level - 1] || ENERGY_COLORS[0]
   return (
     <span className="flex items-center gap-0.5" style={{ color }}>
       {Array.from({ length: level }).map((_, i) => (
-        <Zap key={i} className="w-3.5 h-3.5" strokeWidth={2.5} fill={color} />
+        <Zap key={i} className="w-3.5 h-3.5" strokeWidth={2.5} fill="currentColor" />
       ))}
     </span>
   )
@@ -39,17 +39,17 @@ export function TaskCard({ task }: TaskCardProps) {
       className={cn(
         'group flex flex-col gap-3 p-4 rounded-3xl bg-card border-2 border-b-4 shadow-sm transition-all duration-200 animate-slide-up',
         task.completed
-          ? 'opacity-60 border-[#E5E5E5] dark:border-[#3B4A55]'
+          ? 'opacity-60 border-border'
           : isNearDeadline
-            ? 'border-[#FF4B4B] animate-pulse'
-            : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:shadow-md hover:-translate-y-0.5',
+            ? 'border-[var(--brand-red)] animate-pulse'
+            : 'border-border hover:shadow-md hover:-translate-y-0.5',
       )}
     >
       <div className="flex items-center gap-4">
         <Checkbox
           checked={task.completed}
           onCheckedChange={() => toggleTask(task.id)}
-          className="w-6 h-6 rounded-full border-2 data-[state=checked]:bg-[#58CC02] data-[state=checked]:border-[#58CC02] transition-all duration-300"
+          className="w-6 h-6 rounded-full border-2 data-[state=checked]:bg-[var(--brand-green)] data-[state=checked]:border-[var(--brand-green)] transition-all duration-300"
         />
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
@@ -81,7 +81,7 @@ export function TaskCard({ task }: TaskCardProps) {
               <Clock className="w-3 h-3" strokeWidth={2.5} /> {formatTime(task.estimatedTime)}
             </span>
             {isNearDeadline && (
-              <span className="flex items-center gap-1 text-xs text-[#FF4B4B] font-bold animate-pulse">
+              <span className="flex items-center gap-1 text-xs text-[var(--brand-red)] font-bold animate-pulse">
                 <AlarmClock className="w-3 h-3" strokeWidth={2.5} /> Prazo próximo!
               </span>
             )}
@@ -90,14 +90,14 @@ export function TaskCard({ task }: TaskCardProps) {
         <div className="flex items-center opacity-0 group-hover:opacity-100 transition-opacity">
           <button
             onClick={() => setEditOpen(true)}
-            className="p-2 text-muted-foreground hover:text-[#1CB0F6] rounded-full hover:bg-[#1CB0F6]/10 transition-colors"
+            className="p-2 text-muted-foreground hover:text-[var(--brand-blue)] rounded-full hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] transition-colors"
             aria-label="Edit task"
           >
             <Pencil className="w-4 h-4" strokeWidth={2.5} />
           </button>
           <button
             onClick={() => deleteTask(task.id)}
-            className="p-2 text-muted-foreground hover:text-[#FF4B4B] rounded-full hover:bg-[#FF4B4B]/10 transition-colors"
+            className="p-2 text-muted-foreground hover:text-[var(--brand-red)] rounded-full hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors"
             aria-label="Delete task"
           >
             <Trash2 className="w-4 h-4" strokeWidth={2.5} />
@@ -112,7 +112,7 @@ export function TaskCard({ task }: TaskCardProps) {
                 <Checkbox
                   checked={st.completed}
                   onCheckedChange={() => toggleSubtask(task.id, st.id)}
-                  className="w-4 h-4 rounded-md border-2 data-[state=checked]:bg-[#58CC02] data-[state=checked]:border-[#58CC02] transition-all"
+                  className="w-4 h-4 rounded-md border-2 data-[state=checked]:bg-[var(--brand-green)] data-[state=checked]:border-[var(--brand-green)] transition-all"
                 />
                 <span
                   className={cn(
