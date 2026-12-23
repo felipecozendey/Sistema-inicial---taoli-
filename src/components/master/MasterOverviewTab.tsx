@@ -141,13 +141,13 @@ export function MasterOverviewTab({ onGoToUsers, onGoToAudit }: MasterOverviewTa
         </Card>
 
         {/* Ativos */}
-        <Card className="rounded-3xl border-2 border-b-4 border-b-[#58CC02]/40 p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
-          <div className="flex items-center justify-between text-[#58CC02] mb-2">
+        <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+          <div className="flex items-center justify-between text-[var(--brand-green)] mb-2">
             <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
               Ativos
             </span>
-            <div className="p-2 rounded-2xl bg-[#58CC02]/10">
-              <UserCheck className="w-5 h-5 text-[#58CC02]" />
+            <div className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]">
+              <UserCheck className="w-5 h-5 text-[var(--brand-green)]" />
             </div>
           </div>
           <div>

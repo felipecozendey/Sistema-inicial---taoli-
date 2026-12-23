@@ -92,7 +92,7 @@ export function MasterExercisesSubTab() {
           <select
             value={selectedMuscle}
             onChange={(e) => setSelectedMuscle(e.target.value)}
-            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#FF9600]"
+            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]"
           >
             {MUSCLE_GROUPS.map((mg) => (
               <option key={mg} value={mg}>
@@ -104,7 +104,7 @@ export function MasterExercisesSubTab() {
           <select
             value={selectedDifficulty}
             onChange={(e) => setSelectedDifficulty(e.target.value)}
-            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#FF9600]"
+            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]"
           >
             <option value="all">Todas Dificuldades</option>
             <option value="Iniciante">Iniciante</option>
@@ -115,7 +115,7 @@ export function MasterExercisesSubTab() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#FF9600]"
+            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[hsl(var(--accent))]"
           >
             <option value="all">Todos Status</option>
             <option value="active">Ativos</option>
@@ -128,7 +128,7 @@ export function MasterExercisesSubTab() {
             setEditingExercise(null)
             setCreateModalOpen(true)
           }}
-          className="rounded-2xl h-11 px-4 font-black bg-[#FF9600] hover:bg-[#E68700] text-white border-b-4 border-[#CC7800] active:translate-y-1 active:border-b-0 transition-all text-xs flex items-center gap-1.5"
+          className="rounded-2xl h-11 px-4 font-black bg-[hsl(var(--accent))] hover:bg-[color-mix(in_srgb,hsl(var(--accent))_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,hsl(var(--accent))_75%,black)] active:translate-y-1 active:border-b-0 transition-all text-xs flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Novo Exercício</span>
@@ -161,7 +161,9 @@ export function MasterExercisesSubTab() {
             <Card
               key={ex.id}
               className={`rounded-3xl border-2 border-b-4 p-4 bg-card shadow-sm transition-all hover:translate-y-[-2px] flex flex-col justify-between ${
-                ex.isActive ? 'border-b-[#FF9600]/40' : 'border-b-muted-foreground/30 opacity-75'
+                ex.isActive
+                  ? 'border-b-[color-mix(in_srgb,hsl(var(--accent))_40%,transparent)]'
+                  : 'border-b-muted-foreground/30 opacity-75'
               }`}
             >
               <div>
@@ -183,7 +185,7 @@ export function MasterExercisesSubTab() {
                       title={ex.isActive ? 'Desativar exercício' : 'Ativar exercício'}
                       className={`h-8 w-8 rounded-xl ${
                         ex.isActive
-                          ? 'text-[#58CC02] hover:bg-[#58CC02]/10'
+                          ? 'text-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]'
                           : 'text-muted-foreground hover:bg-muted'
                       }`}
                     >
@@ -239,7 +241,7 @@ export function MasterExercisesSubTab() {
                     variant="secondary"
                     className={`text-[10px] font-extrabold rounded-full px-2 py-0.5 ${
                       ex.isActive
-                        ? 'bg-[#58CC02]/15 text-[#58CC02]'
+                        ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)]'
                         : 'bg-muted text-muted-foreground'
                     }`}
                   >
@@ -252,7 +254,7 @@ export function MasterExercisesSubTab() {
                     href={ex.videoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[11px] font-bold text-[#1CB0F6] hover:underline flex items-center gap-1"
+                    className="text-[11px] font-bold text-[var(--brand-blue)] hover:underline flex items-center gap-1"
                   >
                     Vídeo <ExternalLink className="w-3 h-3" />
                   </a>

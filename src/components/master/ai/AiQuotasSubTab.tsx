@@ -49,8 +49,8 @@ export function AiQuotasSubTab({ config }: AiQuotasSubTabProps) {
   return (
     <div className="space-y-6">
       {/* Banner Informativo Duolingo Style */}
-      <div className="p-4 rounded-3xl bg-[#1CB0F6]/10 border-2 border-[#1CB0F6]/30 flex items-start gap-3">
-        <Info className="w-5 h-5 text-[#1CB0F6] shrink-0 mt-0.5" />
+      <div className="p-4 rounded-3xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] flex items-start gap-3">
+        <Info className="w-5 h-5 text-[var(--brand-blue)] shrink-0 mt-0.5" />
         <div className="text-xs space-y-1">
           <p className="font-extrabold text-foreground">
             Como funcionam as Quotas de Requisições de IA
@@ -70,9 +70,9 @@ export function AiQuotasSubTab({ config }: AiQuotasSubTabProps) {
       <form onSubmit={handleSave} className="space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card Usuários Comuns */}
-          <Card className="rounded-3xl border-2 border-b-4 border-b-[#1CB0F6]/40 p-5 sm:p-6 bg-card shadow-sm space-y-4">
+          <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] p-5 sm:p-6 bg-card shadow-sm space-y-4">
             <div className="flex items-center gap-2.5 pb-2 border-b border-border">
-              <span className="p-2 rounded-2xl bg-[#1CB0F6]/10 text-[#1CB0F6]">
+              <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)]">
                 <User className="w-5 h-5" />
               </span>
               <div>
@@ -133,9 +133,9 @@ export function AiQuotasSubTab({ config }: AiQuotasSubTabProps) {
           </Card>
 
           {/* Card Usuários Pro / Profissionais */}
-          <Card className="rounded-3xl border-2 border-b-4 border-b-[#FFC800]/50 p-5 sm:p-6 bg-card shadow-sm space-y-4">
+          <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-amber)_50%,transparent)] p-5 sm:p-6 bg-card shadow-sm space-y-4">
             <div className="flex items-center gap-2.5 pb-2 border-b border-border">
-              <span className="p-2 rounded-2xl bg-[#FFC800]/10 text-amber-500">
+              <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)] text-amber-500">
                 <Crown className="w-5 h-5" />
               </span>
               <div>
@@ -208,7 +208,7 @@ export function AiQuotasSubTab({ config }: AiQuotasSubTabProps) {
           <Button
             type="submit"
             disabled={isSaving || !hasChanges}
-            className="w-full sm:w-auto rounded-2xl h-11 px-8 font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3d8c02] active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full sm:w-auto rounded-2xl h-11 px-8 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {isSaving ? (
               <>

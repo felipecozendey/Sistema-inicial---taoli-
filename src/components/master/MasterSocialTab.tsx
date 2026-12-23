@@ -175,14 +175,14 @@ export function MasterSocialTab() {
           <TabsList className="p-1 rounded-2xl bg-muted/60 border-2 gap-1">
             <TabsTrigger
               value="feed"
-              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5 cursor-pointer"
+              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5 cursor-pointer"
             >
               <Sparkles className="w-4 h-4" />
               Feed
             </TabsTrigger>
             <TabsTrigger
               value="groups"
-              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5 cursor-pointer"
+              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5 cursor-pointer"
             >
               <Users className="w-4 h-4" />
               Grupos
@@ -206,7 +206,7 @@ export function MasterSocialTab() {
       <>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           <div className="bg-card rounded-3xl border-2 p-4 shadow-sm flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
               <Layers className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -218,7 +218,7 @@ export function MasterSocialTab() {
           </div>
 
           <div className="bg-card rounded-3xl border-2 p-4 shadow-sm flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center shrink-0">
               <Sparkles className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -284,7 +284,7 @@ export function MasterSocialTab() {
                 onClick={() => setTypeFilter('photo')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
                   typeFilter === 'photo'
-                    ? 'bg-[#1CB0F6] text-white shadow-sm font-black'
+                    ? 'bg-[var(--brand-blue)] text-white shadow-sm font-black'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -294,7 +294,7 @@ export function MasterSocialTab() {
                 onClick={() => setTypeFilter('reminder')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
                   typeFilter === 'reminder'
-                    ? 'bg-[#58CC02] text-white shadow-sm font-black'
+                    ? 'bg-[var(--brand-green)] text-white shadow-sm font-black'
                     : 'text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -323,7 +323,7 @@ export function MasterSocialTab() {
         <div className="space-y-4">
           <div className="flex items-center justify-between px-1">
             <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#58CC02]" />
+              <Layers className="w-5 h-5 text-[var(--brand-green)]" />
               Fila de Moderação de Posts ({posts.length})
             </h2>
             {loading && (
@@ -335,7 +335,7 @@ export function MasterSocialTab() {
 
           {posts.length === 0 && !loading ? (
             <div className="bg-card rounded-3xl border-2 p-12 text-center space-y-2">
-              <CheckCircle className="w-10 h-10 text-[#58CC02] mx-auto" />
+              <CheckCircle className="w-10 h-10 text-[var(--brand-green)] mx-auto" />
               <h3 className="font-extrabold text-base">Fila limpa!</h3>
               <p className="text-xs text-muted-foreground font-medium">
                 Nenhuma publicação corresponde aos filtros atuais.
@@ -364,7 +364,7 @@ export function MasterSocialTab() {
                               className="w-full h-full object-cover"
                             />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-sm">
+                            <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-sm">
                               {(author?.display_name || author?.username || 'U')
                                 .charAt(0)
                                 .toUpperCase()}
@@ -380,7 +380,7 @@ export function MasterSocialTab() {
                             >
                               {author?.display_name || author?.username || 'Usuário'}
                             </Link>
-                            <span className="text-xs font-bold text-[#1CB0F6]">
+                            <span className="text-xs font-bold text-[var(--brand-blue)]">
                               @{author?.username || 'user'}
                             </span>
                             {isBanned && (
@@ -419,7 +419,7 @@ export function MasterSocialTab() {
                             onClick={() => setConfirmPostAction({ post, action: 'restore' })}
                             className="rounded-xl h-8 px-2.5 font-bold text-xs border-2 gap-1"
                           >
-                            <RotateCcw className="w-3.5 h-3.5 text-[#58CC02]" />
+                            <RotateCcw className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                             <span className="hidden sm:inline">Restaurar</span>
                           </Button>
                         ) : (
@@ -453,7 +453,7 @@ export function MasterSocialTab() {
                                 }
                                 className="font-bold text-xs rounded-xl cursor-pointer"
                               >
-                                <CheckCircle className="w-3.5 h-3.5 mr-2 text-[#58CC02]" />
+                                <CheckCircle className="w-3.5 h-3.5 mr-2 text-[var(--brand-green)]" />
                                 Desbanir Usuário
                               </DropdownMenuItem>
                             ) : (
@@ -601,7 +601,7 @@ export function MasterSocialTab() {
                 className={`rounded-2xl font-black flex-1 ${
                   confirmPostAction?.action === 'delete'
                     ? 'bg-destructive text-destructive-foreground'
-                    : 'bg-[#58CC02] text-white'
+                    : 'bg-[var(--brand-green)] text-white'
                 }`}
               >
                 {processing ? (
@@ -658,7 +658,7 @@ export function MasterSocialTab() {
                 className={`rounded-2xl font-black flex-1 ${
                   confirmUserBan?.ban
                     ? 'bg-destructive text-destructive-foreground'
-                    : 'bg-[#58CC02] text-white'
+                    : 'bg-[var(--brand-green)] text-white'
                 }`}
               >
                 {processing ? (

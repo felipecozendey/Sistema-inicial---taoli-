@@ -301,7 +301,7 @@ export function UserDetailsModal({
                     </Badge>
                   )}
                   {user.is_professional && (
-                    <Badge className="bg-[#1CB0F6] hover:bg-[#1CB0F6] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full border-b-2 border-[#1899d6]">
+                    <Badge className="bg-[var(--brand-blue)] hover:bg-[var(--brand-blue)] text-white font-extrabold text-[10px] px-2 py-0.5 rounded-full border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]">
                       PRO
                     </Badge>
                   )}
@@ -328,7 +328,7 @@ export function UserDetailsModal({
             <TabsList className="bg-muted/50 p-1 rounded-2xl border w-full sm:w-auto grid grid-cols-4 sm:flex gap-1 h-auto">
               <TabsTrigger
                 value="profile"
-                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[#58CC02] data-[state=active]:text-white transition-all flex items-center gap-1.5"
+                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
               >
                 <User className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Perfil</span>
@@ -336,7 +336,7 @@ export function UserDetailsModal({
 
               <TabsTrigger
                 value="password"
-                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[#58CC02] data-[state=active]:text-white transition-all flex items-center gap-1.5"
+                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
               >
                 <KeyRound className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Senha</span>
@@ -344,7 +344,7 @@ export function UserDetailsModal({
 
               <TabsTrigger
                 value="permissions"
-                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[#58CC02] data-[state=active]:text-white transition-all flex items-center gap-1.5"
+                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
               >
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Permissões</span>
@@ -352,7 +352,7 @@ export function UserDetailsModal({
 
               <TabsTrigger
                 value="audit"
-                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[#58CC02] data-[state=active]:text-white transition-all flex items-center gap-1.5"
+                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
               >
                 <History className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Auditoria</span>
@@ -436,14 +436,14 @@ export function UserDetailsModal({
                   </div>
 
                   {/* Toggle Perfil Profissional (Master pode ativar em si mesmo) */}
-                  <div className="p-3.5 rounded-2xl bg-[#1CB0F6]/10 border-2 border-[#1CB0F6]/30 flex items-center justify-between gap-3">
+                  <div className="p-3.5 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] flex items-center justify-between gap-3">
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-black text-xs text-foreground">
                           Perfil Profissional (Consultório)
                         </span>
                         {isProfessional && (
-                          <Badge className="bg-[#1CB0F6] text-white text-[9px] font-black uppercase">
+                          <Badge className="bg-[var(--brand-blue)] text-white text-[9px] font-black uppercase">
                             Ativo
                           </Badge>
                         )}
@@ -463,7 +463,7 @@ export function UserDetailsModal({
                         if (ok) setIsProfessional(val)
                         setTogglingProf(false)
                       }}
-                      className="data-[state=checked]:bg-[#1CB0F6]"
+                      className="data-[state=checked]:bg-[var(--brand-blue)]"
                     />
                   </div>
                 </div>
@@ -472,7 +472,7 @@ export function UserDetailsModal({
                   <Button
                     type="submit"
                     disabled={savingProfile}
-                    className="rounded-2xl bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white font-black text-xs h-10 px-5 flex items-center gap-1.5 active:translate-y-0.5 active:border-b-0"
+                    className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white font-black text-xs h-10 px-5 flex items-center gap-1.5 active:translate-y-0.5 active:border-b-0"
                   >
                     <Save className="w-4 h-4" />
                     <span>{savingProfile ? 'Salvando...' : 'Salvar dados do perfil'}</span>
@@ -525,7 +525,7 @@ export function UserDetailsModal({
                     <Button
                       type="button"
                       onClick={() => openResetConfirm('clinical')}
-                      className="rounded-2xl font-black text-xs h-10 bg-[#FFC800] hover:bg-[#e6b400] border-b-4 border-[#cca000] text-neutral-900 flex items-center justify-center gap-1.5 active:translate-y-0.5 active:border-b-0 shadow-xs"
+                      className="rounded-2xl font-black text-xs h-10 bg-[var(--brand-amber)] hover:bg-[color-mix(in_srgb,var(--brand-amber)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-amber)_75%,black)] text-neutral-900 flex items-center justify-center gap-1.5 active:translate-y-0.5 active:border-b-0 shadow-xs"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       <span>Limpar consultório</span>
@@ -608,7 +608,7 @@ export function UserDetailsModal({
                       >
                         {copiedPassword ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-[#58CC02]" /> Copiado
+                            <Check className="w-3.5 h-3.5 text-[var(--brand-green)]" /> Copiado
                           </>
                         ) : (
                           <>
@@ -631,7 +631,7 @@ export function UserDetailsModal({
                         size="sm"
                         disabled={sendingEmail}
                         onClick={handleSendPasswordByEmail}
-                        className="rounded-xl bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-2 border-[#46A302] text-white font-bold text-xs h-8 px-3 flex items-center gap-1.5 w-full sm:w-auto"
+                        className="rounded-xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white font-bold text-xs h-8 px-3 flex items-center gap-1.5 w-full sm:w-auto"
                       >
                         <Mail className="w-3.5 h-3.5" />
                         <span>{sendingEmail ? 'Enviando...' : 'Enviar por E-mail'}</span>
@@ -645,7 +645,7 @@ export function UserDetailsModal({
               <Card className="p-4 rounded-2xl border-2 space-y-3 bg-muted/10">
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <Send className="w-4 h-4 text-[#1CB0F6]" />
+                    <Send className="w-4 h-4 text-[var(--brand-blue)]" />
                     <h4 className="font-black text-sm text-foreground">
                       E-mail de Confirmação & Convite
                     </h4>
@@ -672,9 +672,9 @@ export function UserDetailsModal({
                 </Button>
 
                 {lastActionLink && (
-                  <div className="p-3.5 rounded-2xl bg-[#1CB0F6]/10 border-2 border-[#1CB0F6]/30 space-y-2 mt-2">
+                  <div className="p-3.5 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] space-y-2 mt-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-black text-[#1CB0F6]">
+                      <span className="text-[11px] font-black text-[var(--brand-blue)]">
                         Link de confirmação gerado
                       </span>
                       <Button
@@ -686,7 +686,7 @@ export function UserDetailsModal({
                       >
                         {copiedLink ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-[#58CC02]" /> Copiado
+                            <Check className="w-3.5 h-3.5 text-[var(--brand-green)]" /> Copiado
                           </>
                         ) : (
                           <>
@@ -740,7 +740,7 @@ export function UserDetailsModal({
                       <Switch
                         checked={isEnabled}
                         onCheckedChange={() => handleToggleOverride(perm.key, overrides[perm.key])}
-                        className="data-[state=checked]:bg-[#58CC02]"
+                        className="data-[state=checked]:bg-[var(--brand-green)]"
                       />
                     </div>
                   )

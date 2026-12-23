@@ -99,7 +99,7 @@ export const MasterRouteGuard: React.FC<MasterRouteGuardProps> = ({ children }) 
             setLoading(true)
             setRetryCount((prev) => prev + 1)
           }}
-          className="bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 rounded-2xl font-black text-sm gap-2 mt-2 px-6 h-12 shadow-sm"
+          className="bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 rounded-2xl font-black text-sm gap-2 mt-2 px-6 h-12 shadow-sm"
         >
           <RefreshCw className="w-4 h-4" strokeWidth={2.5} />
           Tentar novamente
@@ -111,7 +111,7 @@ export const MasterRouteGuard: React.FC<MasterRouteGuardProps> = ({ children }) 
   if (authLoading || loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <Loader2 className="w-10 h-10 animate-spin text-[#58CC02]" />
+        <Loader2 className="w-10 h-10 animate-spin text-[var(--brand-green)]" />
         <p className="text-sm text-muted-foreground font-black animate-pulse">
           Verificando permissões de acesso...
         </p>

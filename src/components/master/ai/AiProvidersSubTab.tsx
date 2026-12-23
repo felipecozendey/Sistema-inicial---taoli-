@@ -97,22 +97,25 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
     switch (provider) {
       case 'openai':
         return {
-          themeColor: 'border-b-[#10A37F]',
-          badgeBg: 'bg-[#10A37F]/10 text-[#10A37F]',
+          themeColor: 'border-b-[hsl(var(--accent))]',
+          badgeBg:
+            'bg-[color-mix(in_srgb,hsl(var(--accent))_10%,transparent)] text-[hsl(var(--accent))]',
           modelSuggestions: ['gpt-4o-mini', 'gpt-4o', 'gpt-4-turbo'],
           hint: 'Chave obtida no dashboard platform.openai.com/api-keys (sk-...)',
         }
       case 'gemini':
         return {
-          themeColor: 'border-b-[#1CB0F6]',
-          badgeBg: 'bg-[#1CB0F6]/10 text-[#1CB0F6]',
+          themeColor: 'border-b-[var(--brand-blue)]',
+          badgeBg:
+            'bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)]',
           modelSuggestions: ['gemini-1.5-flash', 'gemini-1.5-pro', 'gemini-2.0-flash-exp'],
           hint: 'Chave obtida no Google AI Studio (aistudio.google.com). Formato novo "AQ." (desde 28/05/2026) ou antigo "AIza..." — ambos são aceitos.',
         }
       case 'anthropic':
         return {
-          themeColor: 'border-b-[#FF9600]',
-          badgeBg: 'bg-[#FF9600]/10 text-[#FF9600]',
+          themeColor: 'border-b-[hsl(var(--accent))]',
+          badgeBg:
+            'bg-[color-mix(in_srgb,hsl(var(--accent))_10%,transparent)] text-[hsl(var(--accent))]',
           modelSuggestions: [
             'claude-3-5-haiku-20241022',
             'claude-3-5-sonnet-20241022',
@@ -193,7 +196,7 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
                       </h4>
                       <div className="flex items-center gap-1.5 mt-0.5">
                         {p.enabled ? (
-                          <Badge className="bg-[#58CC02] text-white text-[10px] font-black h-5">
+                          <Badge className="bg-[var(--brand-green)] text-white text-[10px] font-black h-5">
                             Ativo
                           </Badge>
                         ) : (
@@ -223,7 +226,7 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
                     <Switch
                       checked={p.enabled}
                       onCheckedChange={(checked) => handleToggleProvider(p, checked)}
-                      className="data-[state=checked]:bg-[#58CC02]"
+                      className="data-[state=checked]:bg-[var(--brand-green)]"
                     />
                   </div>
                 </div>
@@ -366,7 +369,7 @@ export function AiProvidersSubTab({ providers, testingProvider }: AiProvidersSub
                     type="button"
                     disabled={isPendingSave || !hasUnsavedChanges}
                     onClick={() => handleSaveProvider(p)}
-                    className="rounded-2xl h-10 text-xs font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3d8c02] active:scale-95 transition-all shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-50"
+                    className="rounded-2xl h-10 text-xs font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:scale-95 transition-all shadow-sm flex items-center justify-center gap-1.5 disabled:opacity-50"
                   >
                     {isPendingSave ? (
                       <>

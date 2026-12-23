@@ -143,7 +143,7 @@ export function MasterGroupsSubTab() {
       {/* 4 Summary Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div className="bg-card rounded-3xl border-2 p-4 shadow-sm flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
             <Users className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -155,7 +155,7 @@ export function MasterGroupsSubTab() {
         </div>
 
         <div className="bg-card rounded-3xl border-2 p-4 shadow-sm flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center shrink-0">
             <MessageSquare className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -179,7 +179,7 @@ export function MasterGroupsSubTab() {
         </div>
 
         <div className="bg-card rounded-3xl border-2 p-4 shadow-sm flex items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#CE82FF]/15 text-[#CE82FF] flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] text-[var(--brand-purple)] flex items-center justify-center shrink-0">
             <Clock className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -221,7 +221,7 @@ export function MasterGroupsSubTab() {
               onClick={() => setPostTypeFilter('photo')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
                 postTypeFilter === 'photo'
-                  ? 'bg-[#1CB0F6] text-white shadow-sm font-black'
+                  ? 'bg-[var(--brand-blue)] text-white shadow-sm font-black'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -231,7 +231,7 @@ export function MasterGroupsSubTab() {
               onClick={() => setPostTypeFilter('reminder')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-all flex items-center gap-1 ${
                 postTypeFilter === 'reminder'
-                  ? 'bg-[#58CC02] text-white shadow-sm font-black'
+                  ? 'bg-[var(--brand-green)] text-white shadow-sm font-black'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -260,7 +260,7 @@ export function MasterGroupsSubTab() {
       <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#58CC02]" />
+            <Layers className="w-5 h-5 text-[var(--brand-green)]" />
             Fila de Moderação de Posts de Grupo ({groupPosts.length})
           </h2>
           {loading && (
@@ -272,7 +272,7 @@ export function MasterGroupsSubTab() {
 
         {groupPosts.length === 0 && !loading ? (
           <div className="bg-card rounded-3xl border-2 p-8 text-center space-y-2">
-            <CheckCircle className="w-8 h-8 text-[#58CC02] mx-auto" />
+            <CheckCircle className="w-8 h-8 text-[var(--brand-green)] mx-auto" />
             <h3 className="font-extrabold text-sm">Nenhum post de grupo encontrado</h3>
             <p className="text-xs text-muted-foreground font-medium">
               A fila está limpa para os filtros selecionados.
@@ -301,7 +301,7 @@ export function MasterGroupsSubTab() {
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-sm">
+                          <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-sm">
                             {(author?.display_name || author?.username || 'U')
                               .charAt(0)
                               .toUpperCase()}
@@ -317,12 +317,12 @@ export function MasterGroupsSubTab() {
                           >
                             {author?.display_name || author?.username || 'Usuário'}
                           </Link>
-                          <span className="text-xs font-bold text-[#1CB0F6]">
+                          <span className="text-xs font-bold text-[var(--brand-blue)]">
                             @{author?.username || 'user'}
                           </span>
 
                           {/* Group origin badge */}
-                          <Badge className="bg-[#58CC02]/15 text-[#58CC02] border border-[#58CC02]/40 font-black text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                          <Badge className="bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] font-black text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
                             <Users className="w-2.5 h-2.5" />
                             <span>Grupo: {post.group?.name || 'Comunidade'}</span>
                           </Badge>
@@ -363,7 +363,7 @@ export function MasterGroupsSubTab() {
                           onClick={() => setConfirmPostAction({ post, action: 'restore' })}
                           className="rounded-xl h-8 px-2.5 font-bold text-xs border-2 gap-1 cursor-pointer"
                         >
-                          <RotateCcw className="w-3.5 h-3.5 text-[#58CC02]" />
+                          <RotateCcw className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                           <span className="hidden sm:inline">Restaurar</span>
                         </Button>
                       ) : (
@@ -408,7 +408,7 @@ export function MasterGroupsSubTab() {
       <div className="space-y-4 pt-4 border-t">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#58CC02]" />
+            <Users className="w-5 h-5 text-[var(--brand-green)]" />
             Lista Geral de Grupos ({groups.length})
           </h2>
         </div>
@@ -446,7 +446,7 @@ export function MasterGroupsSubTab() {
                         ) : (
                           <Badge
                             variant="outline"
-                            className="text-[#1CB0F6] border-[#1CB0F6] text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1"
+                            className="text-[var(--brand-blue)] border-[var(--brand-blue)] text-[10px] font-black px-2 py-0.5 rounded-full flex items-center gap-1"
                           >
                             <Globe className="w-3 h-3" /> Aberto
                           </Badge>
@@ -467,7 +467,9 @@ export function MasterGroupsSubTab() {
                       <div className="flex items-center gap-3 text-xs text-muted-foreground font-bold pt-1 flex-wrap">
                         <span>
                           Dono:{' '}
-                          <span className="text-[#1CB0F6]">@{group.owner?.username || 'user'}</span>
+                          <span className="text-[var(--brand-blue)]">
+                            @{group.owner?.username || 'user'}
+                          </span>
                         </span>
                         <span>•</span>
                         <span>{group.members_count || 1} membros</span>
@@ -541,7 +543,7 @@ export function MasterGroupsSubTab() {
               className={`rounded-2xl font-black flex-1 ${
                 confirmPostAction?.action === 'delete'
                   ? 'bg-destructive text-destructive-foreground'
-                  : 'bg-[#58CC02] text-white'
+                  : 'bg-[var(--brand-green)] text-white'
               }`}
             >
               {processing ? (

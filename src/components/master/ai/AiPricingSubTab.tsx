@@ -139,10 +139,10 @@ export function AiPricingSubTab({ pricing }: AiPricingSubTabProps) {
                         <span
                           className={`w-2 h-2 rounded-full ${
                             item.provider === 'openai'
-                              ? 'bg-[#10A37F]'
+                              ? 'bg-[hsl(var(--accent))]'
                               : item.provider === 'gemini'
-                                ? 'bg-[#1CB0F6]'
-                                : 'bg-[#FF9600]'
+                                ? 'bg-[var(--brand-blue)]'
+                                : 'bg-[hsl(var(--accent))]'
                           }`}
                         />
                         {item.provider}
@@ -206,7 +206,7 @@ export function AiPricingSubTab({ pricing }: AiPricingSubTabProps) {
                         size="sm"
                         disabled={!isEditing || isSaving}
                         onClick={() => handleSaveRow(item)}
-                        className="h-8 px-3 rounded-xl font-black text-[11px] bg-[#58CC02] hover:bg-[#46a302] text-white border-b-2 border-[#3d8c02] active:scale-95 transition-all disabled:opacity-40"
+                        className="h-8 px-3 rounded-xl font-black text-[11px] bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:scale-95 transition-all disabled:opacity-40"
                       >
                         {isSaving ? (
                           <RotateCw className="w-3 h-3 animate-spin" />

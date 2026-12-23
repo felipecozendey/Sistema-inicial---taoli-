@@ -24,7 +24,7 @@ export function MasterAiTab() {
       <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between pb-2 border-b border-border">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-2xl bg-[#58CC02]/10 text-[#58CC02] border-2 border-[#58CC02]/30">
+            <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
               <Sparkles className="w-5 h-5" />
             </span>
             <h2 className="text-xl sm:text-2xl font-black tracking-tight text-foreground">
@@ -54,7 +54,7 @@ export function MasterAiTab() {
           <TabsList className="flex w-max min-w-full sm:w-auto p-1.5 rounded-2xl bg-muted/60 border-2 gap-1">
             <TabsTrigger
               value="overview"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <BarChart3 className="w-4 h-4" />
               Visão Geral & Gastos
@@ -62,7 +62,7 @@ export function MasterAiTab() {
 
             <TabsTrigger
               value="providers"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <KeyRound className="w-4 h-4" />
               Provedores & Chaves
@@ -70,7 +70,7 @@ export function MasterAiTab() {
 
             <TabsTrigger
               value="features"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#CE82FF] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-purple)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Sliders className="w-4 h-4" />
               Recursos & Acesso
@@ -78,7 +78,7 @@ export function MasterAiTab() {
 
             <TabsTrigger
               value="quotas"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#FF9600] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[hsl(var(--accent))] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Gauge className="w-4 h-4" />
               Quotas
@@ -86,7 +86,7 @@ export function MasterAiTab() {
 
             <TabsTrigger
               value="pricing"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#FFC800] data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-amber)] data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Coins className="w-4 h-4" />
               Tabela de Preços

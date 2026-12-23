@@ -243,7 +243,7 @@ export function MasterUsersTab() {
 
         <Button
           onClick={handleOpenCreateModal}
-          className="rounded-2xl h-11 px-5 font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 transition-all shadow-sm flex items-center gap-2"
+          className="rounded-2xl h-11 px-5 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all shadow-sm flex items-center gap-2"
         >
           <UserPlus className="w-4 h-4" />
           <span>Criar Usuário</span>
@@ -320,7 +320,7 @@ export function MasterUsersTab() {
                             </span>
                           )}
                           {p.is_professional && (
-                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black bg-[#1CB0F6]/15 text-[#1CB0F6] border border-[#1CB0F6]/30">
+                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-black bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] border border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
                               Pro
                             </span>
                           )}
@@ -383,9 +383,9 @@ export function MasterUsersTab() {
                                   target: p,
                                 })
                               }
-                              className="rounded-xl font-bold text-xs py-2 cursor-pointer text-[#1CB0F6]"
+                              className="rounded-xl font-bold text-xs py-2 cursor-pointer text-[var(--brand-blue)]"
                             >
-                              <User className="w-4 h-4 mr-2 text-[#1CB0F6]" />
+                              <User className="w-4 h-4 mr-2 text-[var(--brand-blue)]" />
                               {p.is_professional
                                 ? 'Revogar perfil Profissional'
                                 : 'Conceder perfil Profissional'}
@@ -431,7 +431,7 @@ export function MasterUsersTab() {
                               }}
                               className="rounded-xl font-bold text-xs py-2 cursor-pointer text-foreground"
                             >
-                              <User className="w-4 h-4 mr-2 text-[#58CC02]" />
+                              <User className="w-4 h-4 mr-2 text-[var(--brand-green)]" />
                               Gerenciar Usuário
                             </DropdownMenuItem>
 
@@ -481,7 +481,7 @@ export function MasterUsersTab() {
         <DialogContent className="sm:max-w-md rounded-3xl border-2 p-6 shadow-2xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-black text-foreground flex items-center gap-2">
-              <UserPlus className="w-5 h-5 text-[#58CC02]" />
+              <UserPlus className="w-5 h-5 text-[var(--brand-green)]" />
               Novo Usuário
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
@@ -587,7 +587,7 @@ export function MasterUsersTab() {
               <Button
                 type="submit"
                 disabled={creating}
-                className="rounded-2xl h-11 font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 transition-all"
+                className="rounded-2xl h-11 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all"
               >
                 {creating ? 'Criando...' : 'Salvar e Criar'}
               </Button>
@@ -637,7 +637,7 @@ export function MasterUsersTab() {
                 </p>
                 <Button
                   onClick={copyPasswordToClipboard}
-                  className="rounded-2xl h-12 px-4 font-bold bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all shrink-0"
+                  className="rounded-2xl h-12 px-4 font-bold bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all shrink-0"
                 >
                   {copied ? (
                     <Check className="w-4 h-4 mr-1 text-white" />
@@ -660,7 +660,7 @@ export function MasterUsersTab() {
           <DialogFooter>
             <Button
               onClick={() => setPasswordModalOpen(false)}
-              className="w-full rounded-2xl h-11 font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1"
+              className="w-full rounded-2xl h-11 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1"
             >
               Concluir
             </Button>

@@ -138,7 +138,7 @@ export function MasterFoodModal({ open, onOpenChange, foodToEdit }: Props) {
       <DialogContent className="max-w-lg rounded-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-2xl bg-[#58CC02]/10 text-[#58CC02] border-2 border-[#58CC02]/30">
+            <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
               <Utensils className="w-5 h-5" />
             </span>
             <div>
@@ -231,7 +231,7 @@ export function MasterFoodModal({ open, onOpenChange, foodToEdit }: Props) {
                   min="0"
                   value={calories}
                   onChange={(e) => setCalories(e.target.value)}
-                  className="rounded-xl border-2 font-extrabold text-sm text-[#FF4B4B]"
+                  className="rounded-xl border-2 font-extrabold text-sm text-[var(--brand-red)]"
                 />
               </div>
 
@@ -245,7 +245,7 @@ export function MasterFoodModal({ open, onOpenChange, foodToEdit }: Props) {
                   min="0"
                   value={carbsG}
                   onChange={(e) => setCarbsG(e.target.value)}
-                  className="rounded-xl border-2 font-extrabold text-sm text-[#FFC800]"
+                  className="rounded-xl border-2 font-extrabold text-sm text-[var(--brand-amber)]"
                 />
               </div>
 
@@ -257,7 +257,7 @@ export function MasterFoodModal({ open, onOpenChange, foodToEdit }: Props) {
                   min="0"
                   value={proteinG}
                   onChange={(e) => setProteinG(e.target.value)}
-                  className="rounded-xl border-2 font-extrabold text-sm text-[#58CC02]"
+                  className="rounded-xl border-2 font-extrabold text-sm text-[var(--brand-green)]"
                 />
               </div>
 
@@ -269,7 +269,7 @@ export function MasterFoodModal({ open, onOpenChange, foodToEdit }: Props) {
                   min="0"
                   value={fatG}
                   onChange={(e) => setFatG(e.target.value)}
-                  className="rounded-xl border-2 font-extrabold text-sm text-[#1CB0F6]"
+                  className="rounded-xl border-2 font-extrabold text-sm text-[var(--brand-blue)]"
                 />
               </div>
 
@@ -341,7 +341,7 @@ export function MasterFoodModal({ open, onOpenChange, foodToEdit }: Props) {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 rounded-2xl h-12 font-black bg-[#58CC02] hover:bg-[#46B302] text-white border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-1.5"
+              className="flex-1 rounded-2xl h-12 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>{foodToEdit ? 'Salvar Alterações' : 'Criar Alimento'}</span>

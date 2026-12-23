@@ -17,12 +17,12 @@ export function AiFeaturesSubTab({ config }: AiFeaturesSubTabProps) {
   return (
     <div className="space-y-6">
       {/* 1. Master Switch Geral da IA */}
-      <Card className="rounded-3xl border-2 border-b-4 border-b-[#58CC02]/40 p-5 sm:p-6 bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] p-5 sm:p-6 bg-card shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start sm:items-center gap-3">
           <div
             className={`p-3 rounded-2xl border-2 transition-colors ${
               aiEnabled
-                ? 'bg-[#58CC02]/15 text-[#58CC02] border-[#58CC02]/30'
+                ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]'
                 : 'bg-muted text-muted-foreground border-border'
             }`}
           >
@@ -34,7 +34,7 @@ export function AiFeaturesSubTab({ config }: AiFeaturesSubTabProps) {
                 Inteligência Artificial no Aplicativo
               </h3>
               {aiEnabled ? (
-                <Badge className="bg-[#58CC02] text-white text-[10px] font-black h-5">
+                <Badge className="bg-[var(--brand-green)] text-white text-[10px] font-black h-5">
                   ATIVADA
                 </Badge>
               ) : (
@@ -60,7 +60,7 @@ export function AiFeaturesSubTab({ config }: AiFeaturesSubTabProps) {
           <Switch
             checked={aiEnabled}
             onCheckedChange={(checked) => toggleAiEnabled(checked)}
-            className="data-[state=checked]:bg-[#58CC02]"
+            className="data-[state=checked]:bg-[var(--brand-green)]"
           />
         </div>
       </Card>
@@ -127,7 +127,7 @@ export function AiFeaturesSubTab({ config }: AiFeaturesSubTabProps) {
                       onCheckedChange={(checked) =>
                         toggleFeatureAccess(feat.key, 'common', checked)
                       }
-                      className="data-[state=checked]:bg-[#1CB0F6]"
+                      className="data-[state=checked]:bg-[var(--brand-blue)]"
                     />
                   </div>
 
@@ -140,7 +140,7 @@ export function AiFeaturesSubTab({ config }: AiFeaturesSubTabProps) {
                       checked={access.pro}
                       disabled={!aiEnabled}
                       onCheckedChange={(checked) => toggleFeatureAccess(feat.key, 'pro', checked)}
-                      className="data-[state=checked]:bg-[#FF9600]"
+                      className="data-[state=checked]:bg-[hsl(var(--accent))]"
                     />
                   </div>
                 </div>

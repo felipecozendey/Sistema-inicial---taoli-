@@ -93,7 +93,7 @@ export function MasterAuditTab() {
         return {
           label: 'Perfil Pro Concedido',
           icon: ShieldCheck,
-          color: 'bg-blue-500/10 text-[#1CB0F6] border-blue-500/30',
+          color: 'bg-blue-500/10 text-blue-600 border-blue-500/30',
         }
       case 'professional_revoked':
         return {

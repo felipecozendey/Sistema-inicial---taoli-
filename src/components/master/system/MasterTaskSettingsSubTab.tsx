@@ -117,10 +117,10 @@ export function MasterTaskSettingsSubTab() {
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Barra de Ações Superior */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-3xl bg-card border-2 border-b-4 border-border shadow-sm">
         <div>
           <h4 className="font-extrabold text-base flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#58CC02]" />
+            <Sparkles className="w-4 h-4 text-[var(--brand-green)]" />
             Parâmetros de Gamificação & Exibição
           </h4>
           <p className="text-xs font-semibold text-muted-foreground mt-0.5">
@@ -144,7 +144,7 @@ export function MasterTaskSettingsSubTab() {
             type="button"
             onClick={handleSave}
             disabled={saving || !dirty}
-            className="rounded-2xl bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 font-black text-xs h-10 px-4 shadow-sm gap-1.5 transition-all disabled:opacity-50"
+            className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 font-black text-xs h-10 px-4 shadow-sm gap-1.5 transition-all disabled:opacity-50"
           >
             <Save className="w-3.5 h-3.5" />
             <span>{saving ? 'Salvando...' : 'Salvar Alterações'}</span>
@@ -154,10 +154,10 @@ export function MasterTaskSettingsSubTab() {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {/* Card 1: Pontuações e Recompensas */}
-        <Card className="rounded-3xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm">
+        <Card className="rounded-3xl border-2 border-b-4 border-border shadow-sm">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-extrabold flex items-center gap-2">
-              <Award className="w-5 h-5 text-[#FF9600]" />
+              <Award className="w-5 h-5 text-[hsl(var(--accent))]" />
               Pontuação e Recompensas
             </CardTitle>
             <CardDescription className="text-xs font-semibold">
@@ -219,10 +219,10 @@ export function MasterTaskSettingsSubTab() {
         </Card>
 
         {/* Card 2: Economia do Jardim */}
-        <Card className="rounded-3xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm">
+        <Card className="rounded-3xl border-2 border-b-4 border-border shadow-sm">
           <CardHeader className="pb-3">
             <CardTitle className="text-base font-extrabold flex items-center gap-2">
-              <Zap className="w-5 h-5 text-[#1CB0F6]" />
+              <Zap className="w-5 h-5 text-[var(--brand-blue)]" />
               Economia do Jardim & Níveis
             </CardTitle>
             <CardDescription className="text-xs font-semibold">
@@ -251,10 +251,10 @@ export function MasterTaskSettingsSubTab() {
       </div>
 
       {/* Card 3: Toggles de Exibição Global */}
-      <Card className="rounded-3xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm">
+      <Card className="rounded-3xl border-2 border-b-4 border-border shadow-sm">
         <CardHeader className="pb-3">
           <CardTitle className="text-base font-extrabold flex items-center gap-2">
-            <Layers className="w-5 h-5 text-[#58CC02]" />
+            <Layers className="w-5 h-5 text-[var(--brand-green)]" />
             Visibilidade e Comportamento Visual
           </CardTitle>
           <CardDescription className="text-xs font-semibold">
@@ -265,7 +265,7 @@ export function MasterTaskSettingsSubTab() {
           <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border-2">
             <div className="space-y-0.5 pr-4">
               <div className="flex items-center gap-2">
-                <Flower2 className="w-4 h-4 text-[#58CC02]" />
+                <Flower2 className="w-4 h-4 text-[var(--brand-green)]" />
                 <Label htmlFor="toggle-garden" className="text-sm font-extrabold cursor-pointer">
                   Exibir Jardim
                 </Label>
@@ -285,7 +285,7 @@ export function MasterTaskSettingsSubTab() {
           <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/40 border-2">
             <div className="space-y-0.5 pr-4">
               <div className="flex items-center gap-2">
-                <CalendarDays className="w-4 h-4 text-[#1CB0F6]" />
+                <CalendarDays className="w-4 h-4 text-[var(--brand-blue)]" />
                 <Label htmlFor="toggle-week-tabs" className="text-sm font-extrabold cursor-pointer">
                   Exibir abas por dia na semana
                 </Label>

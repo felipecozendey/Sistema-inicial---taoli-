@@ -181,7 +181,7 @@ export function MasterFoodImportModal({ open, onOpenChange }: Props) {
       <DialogContent className="max-w-2xl rounded-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-2xl bg-[#1CB0F6]/10 text-[#1CB0F6] border-2 border-[#1CB0F6]/30">
+            <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
               <FileSpreadsheet className="w-5 h-5" />
             </span>
             <div>
@@ -207,7 +207,7 @@ export function MasterFoodImportModal({ open, onOpenChange }: Props) {
               <button
                 type="button"
                 onClick={handleApplySample}
-                className="text-[#1CB0F6] font-black hover:underline"
+                className="text-[var(--brand-blue)] font-black hover:underline"
               >
                 Colar Exemplo TACO
               </button>
@@ -281,7 +281,7 @@ export function MasterFoodImportModal({ open, onOpenChange }: Props) {
                 type="button"
                 disabled={!csvText.trim()}
                 onClick={() => setPreviewStep(true)}
-                className="flex-1 rounded-2xl h-12 font-black bg-[#1CB0F6] hover:bg-[#1899D6] text-white border-b-4 border-[#1479AB] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-2"
+                className="flex-1 rounded-2xl h-12 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-2"
               >
                 <Eye className="w-4 h-4" />
                 <span>Visualizar Preview ({parsedResults.length} linhas)</span>
@@ -333,14 +333,18 @@ export function MasterFoodImportModal({ open, onOpenChange }: Props) {
                       </td>
                       <td className="p-2.5 font-bold truncate max-w-[160px]">{food.name}</td>
                       <td className="p-2.5 text-muted-foreground">{food.category}</td>
-                      <td className="p-2.5 text-right font-extrabold text-[#FF4B4B]">
+                      <td className="p-2.5 text-right font-extrabold text-[var(--brand-red)]">
                         {food.calories}
                       </td>
-                      <td className="p-2.5 text-right font-bold text-[#FFC800]">{food.carbsG}g</td>
-                      <td className="p-2.5 text-right font-bold text-[#58CC02]">
+                      <td className="p-2.5 text-right font-bold text-[var(--brand-amber)]">
+                        {food.carbsG}g
+                      </td>
+                      <td className="p-2.5 text-right font-bold text-[var(--brand-green)]">
                         {food.proteinG}g
                       </td>
-                      <td className="p-2.5 text-right font-bold text-[#1CB0F6]">{food.fatG}g</td>
+                      <td className="p-2.5 text-right font-bold text-[var(--brand-blue)]">
+                        {food.fatG}g
+                      </td>
                     </tr>
                   ))}
                 </tbody>
@@ -365,7 +369,7 @@ export function MasterFoodImportModal({ open, onOpenChange }: Props) {
                 type="button"
                 disabled={isSubmitting || validRows.length === 0}
                 onClick={handleImport}
-                className="flex-1 rounded-2xl h-12 font-black bg-[#58CC02] hover:bg-[#46B302] text-white border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-2"
+                className="flex-1 rounded-2xl h-12 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-2"
               >
                 <Upload className="w-4 h-4" />
                 <span>

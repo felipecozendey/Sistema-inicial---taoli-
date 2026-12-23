@@ -66,9 +66,9 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
     })
 
     const colors: Record<string, string> = {
-      openai: '#10A37F', // Verde OpenAI
-      gemini: '#1CB0F6', // Azul Gemini
-      anthropic: '#FF9600', // Âmbar Anthropic
+      openai: 'hsl(var(--accent))', // Verde OpenAI
+      gemini: 'var(--brand-blue)', // Azul Gemini
+      anthropic: 'var(--brand-amber)', // Âmbar Anthropic
     }
 
     const labels: Record<string, string> = {
@@ -83,7 +83,7 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
       requests: val.requests,
       tokens: val.tokens,
       costUsd: Number(val.cost.toFixed(4)),
-      color: colors[key] || '#58CC02',
+      color: colors[key] || 'var(--brand-green)',
     }))
   }, [logs])
 
@@ -137,13 +137,13 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
       {/* 4 Cards Duolingo Style (border-b-4, rounded-3xl) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {/* Total de Requests */}
-        <Card className="rounded-3xl border-2 border-b-4 border-b-[#1CB0F6]/40 p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
-          <div className="flex items-center justify-between text-[#1CB0F6] mb-2">
+        <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+          <div className="flex items-center justify-between text-[var(--brand-blue)] mb-2">
             <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
               Requisições
             </span>
-            <div className="p-2 rounded-2xl bg-[#1CB0F6]/10">
-              <Zap className="w-5 h-5 text-[#1CB0F6]" />
+            <div className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]">
+              <Zap className="w-5 h-5 text-[var(--brand-blue)]" />
             </div>
           </div>
           <div>
@@ -157,13 +157,13 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
         </Card>
 
         {/* Total de Tokens */}
-        <Card className="rounded-3xl border-2 border-b-4 border-b-[#58CC02]/40 p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
-          <div className="flex items-center justify-between text-[#58CC02] mb-2">
+        <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+          <div className="flex items-center justify-between text-[var(--brand-green)] mb-2">
             <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
               Tokens
             </span>
-            <div className="p-2 rounded-2xl bg-[#58CC02]/10">
-              <Cpu className="w-5 h-5 text-[#58CC02]" />
+            <div className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]">
+              <Cpu className="w-5 h-5 text-[var(--brand-green)]" />
             </div>
           </div>
           <div>
@@ -179,12 +179,12 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
         </Card>
 
         {/* Custo Estimado USD */}
-        <Card className="rounded-3xl border-2 border-b-4 border-b-[#FFC800]/50 p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+        <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-amber)_50%,transparent)] p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
           <div className="flex items-center justify-between text-amber-500 mb-2">
             <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
               Custo (USD)
             </span>
-            <div className="p-2 rounded-2xl bg-[#FFC800]/10">
+            <div className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)]">
               <DollarSign className="w-5 h-5 text-amber-500" />
             </div>
           </div>
@@ -199,7 +199,7 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
         </Card>
 
         {/* Custo BRL Aproximado */}
-        <Card className="rounded-3xl border-2 border-b-4 border-b-[#CE82FF]/40 p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
+        <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-purple)_40%,transparent)] p-4 bg-card shadow-sm flex flex-col justify-between hover:translate-y-[-2px] transition-transform">
           <div className="flex items-center justify-between text-purple-500 mb-2">
             <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
               Estimativa (BRL)
@@ -245,13 +245,13 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
                 <BarChart data={providerData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <XAxis
                     dataKey="name"
-                    stroke="#888888"
+                    stroke="hsl(var(--muted-foreground))"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
                   />
                   <YAxis
-                    stroke="#888888"
+                    stroke="hsl(var(--muted-foreground))"
                     fontSize={11}
                     tickLine={false}
                     axisLine={false}
@@ -345,7 +345,7 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
           {/* Top Usuários */}
           <div className="bg-card border-2 rounded-3xl p-5 shadow-sm space-y-3">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-[#1CB0F6]" />
+              <Users className="w-4 h-4 text-[var(--brand-blue)]" />
               <h4 className="font-extrabold text-sm text-foreground">Top Usuários por Tokens</h4>
             </div>
 
@@ -366,7 +366,7 @@ export function AiOverviewSubTab({ logs, loading }: AiOverviewSubTabProps) {
                         {u.requests} chamadas · ${u.cost.toFixed(3)}
                       </div>
                     </div>
-                    <span className="font-black text-[11px] text-[#58CC02] shrink-0">
+                    <span className="font-black text-[11px] text-[var(--brand-green)] shrink-0">
                       {u.tokens.toLocaleString('pt-BR')} tok
                     </span>
                   </div>

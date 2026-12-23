@@ -117,7 +117,7 @@ export function MasterExerciseModal({ open, onOpenChange, exerciseToEdit }: Prop
       <DialogContent className="max-w-lg rounded-3xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-2xl bg-[#FF9600]/10 text-[#FF9600] border-2 border-[#FF9600]/30">
+            <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,hsl(var(--accent))_10%,transparent)] text-[hsl(var(--accent))] border-2 border-[color-mix(in_srgb,hsl(var(--accent))_30%,transparent)]">
               <Dumbbell className="w-5 h-5" />
             </span>
             <div>
@@ -233,7 +233,7 @@ export function MasterExerciseModal({ open, onOpenChange, exerciseToEdit }: Prop
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="flex-1 rounded-2xl h-12 font-black bg-[#FF9600] hover:bg-[#E68700] text-white border-b-4 border-[#CC7800] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-1.5"
+              className="flex-1 rounded-2xl h-12 font-black bg-[hsl(var(--accent))] hover:bg-[color-mix(in_srgb,hsl(var(--accent))_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,hsl(var(--accent))_75%,black)] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-1.5"
             >
               <Check className="w-4 h-4" />
               <span>{exerciseToEdit ? 'Salvar Exercício' : 'Criar Exercício'}</span>

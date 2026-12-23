@@ -295,7 +295,7 @@ export function MasterProfessionalTab() {
           <div className="p-5 rounded-3xl bg-card border-2 shadow-sm space-y-2 border-b-4 border-amber-500/40">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground">Profissionais Ativos</span>
-              <div className="w-9 h-9 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center">
                 <StethoscopeIcon size={18} />
               </div>
             </div>
@@ -306,10 +306,10 @@ export function MasterProfessionalTab() {
           </div>
 
           {/* Card 2: Vínculos Ativos */}
-          <div className="p-5 rounded-3xl bg-card border-2 shadow-sm space-y-2 border-b-4 border-[#58CC02]/40">
+          <div className="p-5 rounded-3xl bg-card border-2 shadow-sm space-y-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground">Vínculos Ativos</span>
-              <div className="w-9 h-9 rounded-xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center">
                 <UserCheck2 className="w-4 h-4" />
               </div>
             </div>
@@ -334,10 +334,10 @@ export function MasterProfessionalTab() {
           </div>
 
           {/* Card 4: Consultas Agendadas */}
-          <div className="p-5 rounded-3xl bg-card border-2 shadow-sm space-y-2 border-b-4 border-[#1CB0F6]/40">
+          <div className="p-5 rounded-3xl bg-card border-2 shadow-sm space-y-2 border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)]">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-muted-foreground">Consultas Agendadas</span>
-              <div className="w-9 h-9 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center">
                 <Calendar className="w-4 h-4" />
               </div>
             </div>
@@ -393,7 +393,7 @@ export function MasterProfessionalTab() {
                 className={cn(
                   'p-4 sm:p-5 rounded-2xl border-2 space-y-3.5 transition-all bg-card shadow-xs',
                   p.is_professional
-                    ? 'border-border hover:border-[#1CB0F6]/50'
+                    ? 'border-border hover:border-[color-mix(in_srgb,var(--brand-blue)_50%,transparent)]'
                     : 'border-dashed border-muted-foreground/30 opacity-75',
                 )}
               >
@@ -405,7 +405,7 @@ export function MasterProfessionalTab() {
                         {p.display_name}
                       </span>
                       {p.is_professional ? (
-                        <Badge className="bg-[#1CB0F6] text-white font-black text-[10px] rounded-full border-b border-[#147eb0]">
+                        <Badge className="bg-[var(--brand-blue)] text-white font-black text-[10px] rounded-full border-b border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]">
                           Ativo
                         </Badge>
                       ) : (
@@ -422,7 +422,7 @@ export function MasterProfessionalTab() {
                     </div>
                   </div>
 
-                  <span className="text-[10px] font-bold text-[#1CB0F6] bg-[#1CB0F6]/10 px-2 py-0.5 rounded-full shrink-0 border border-[#1CB0F6]/30">
+                  <span className="text-[10px] font-bold text-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] px-2 py-0.5 rounded-full shrink-0 border border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
                     {p.profession}
                   </span>
                 </div>
@@ -509,7 +509,7 @@ export function MasterProfessionalTab() {
                           isProf: true,
                         })
                       }
-                      className="rounded-xl h-8 text-xs font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-2 border-[#147eb0]"
+                      className="rounded-xl h-8 text-xs font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]"
                     >
                       <UserCheck2 className="w-3.5 h-3.5 mr-1" />
                       Conceder Perfil Pro
@@ -528,7 +528,7 @@ export function MasterProfessionalTab() {
           <div className="space-y-0.5">
             <h3 className="text-base font-black text-foreground flex items-center gap-2">
               <span>3. Vínculos e Consentimentos</span>
-              <Badge className="bg-[#58CC02]/15 text-[#58CC02] border border-[#58CC02]/30 text-[11px] font-black rounded-full">
+              <Badge className="bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] text-[11px] font-black rounded-full">
                 {links.length} no sistema
               </Badge>
             </h3>
@@ -768,7 +768,7 @@ export function MasterProfessionalTab() {
                         )}
                       </div>
                       <div className="text-[11px] text-muted-foreground">{p.email}</div>
-                      <div className="text-[11px] text-[#1CB0F6] font-semibold pt-1">
+                      <div className="text-[11px] text-[var(--brand-blue)] font-semibold pt-1">
                         Profissão: {p.profession} {p.register_code ? `(${p.register_code})` : ''}
                       </div>
                     </div>
@@ -870,7 +870,7 @@ export function MasterProfessionalTab() {
                 'rounded-2xl font-black text-white flex-1 border-b-4',
                 targetActionLink?.action === 'end'
                   ? 'bg-amber-600 hover:bg-amber-700 border-amber-800'
-                  : 'bg-[#FF4B4B] hover:bg-[#FF4B4B]/90 border-[#CC3C3C]',
+                  : 'bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] border-[color-mix(in_srgb,var(--brand-red)_75%,black)]',
               )}
             >
               {isManagingLink
@@ -896,7 +896,7 @@ export function MasterProfessionalTab() {
               className={cn(
                 'w-12 h-12 rounded-2xl flex items-center justify-center mx-auto mb-2',
                 targetToggleProf?.isProf
-                  ? 'bg-[#1CB0F6]/15 text-[#1CB0F6]'
+                  ? 'bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)]'
                   : 'bg-amber-500/15 text-amber-600',
               )}
             >
@@ -928,7 +928,7 @@ export function MasterProfessionalTab() {
               className={cn(
                 'rounded-2xl font-black text-white flex-1 border-b-4',
                 targetToggleProf?.isProf
-                  ? 'bg-[#1CB0F6] hover:bg-[#1899d6] border-[#147eb0]'
+                  ? 'bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
                   : 'bg-amber-600 hover:bg-amber-700 border-amber-800',
               )}
             >

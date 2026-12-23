@@ -92,7 +92,7 @@ export function MasterFoodsSubTab() {
           onClick={() => setSelectedSource('all')}
           className={`px-3 py-1.5 rounded-2xl font-bold transition-all text-xs shrink-0 border-2 ${
             selectedSource === 'all'
-              ? 'bg-[#58CC02] text-white border-[#46A602] shadow-sm'
+              ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)] shadow-sm'
               : 'bg-card text-muted-foreground hover:bg-muted border-border'
           }`}
         >
@@ -133,7 +133,7 @@ export function MasterFoodsSubTab() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#58CC02]"
+            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand-green)]"
           >
             <option value="all">Todas Categorias</option>
             {categories.map((c) => (
@@ -146,7 +146,7 @@ export function MasterFoodsSubTab() {
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value as any)}
-            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#58CC02]"
+            className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand-green)]"
           >
             <option value="all">Todos Status</option>
             <option value="active">Somente Ativos</option>
@@ -160,7 +160,7 @@ export function MasterFoodsSubTab() {
             variant="outline"
             className="rounded-2xl h-11 px-4 font-bold border-2 border-b-4 hover:bg-muted active:scale-95 transition-all text-xs flex items-center gap-1.5"
           >
-            <FileSpreadsheet className="w-4 h-4 text-[#1CB0F6]" />
+            <FileSpreadsheet className="w-4 h-4 text-[var(--brand-blue)]" />
             <span>Importador Multi-Tabelas</span>
           </Button>
 
@@ -169,7 +169,7 @@ export function MasterFoodsSubTab() {
               setEditingFood(null)
               setCreateModalOpen(true)
             }}
-            className="rounded-2xl h-11 px-4 font-black bg-[#58CC02] hover:bg-[#46B302] text-white border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all text-xs flex items-center gap-1.5"
+            className="rounded-2xl h-11 px-4 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all text-xs flex items-center gap-1.5"
           >
             <Plus className="w-4 h-4" />
             <span>Novo Alimento</span>
@@ -203,7 +203,9 @@ export function MasterFoodsSubTab() {
             <Card
               key={food.id}
               className={`rounded-3xl border-2 border-b-4 p-4 bg-card shadow-sm transition-all hover:translate-y-[-2px] flex flex-col justify-between ${
-                food.isActive ? 'border-b-[#58CC02]/40' : 'border-b-muted-foreground/30 opacity-75'
+                food.isActive
+                  ? 'border-b-[color-mix(in_srgb,var(--brand-green)_40%,transparent)]'
+                  : 'border-b-muted-foreground/30 opacity-75'
               }`}
             >
               <div>
@@ -215,7 +217,7 @@ export function MasterFoodsSubTab() {
                         variant="secondary"
                         className={`text-[10px] font-extrabold rounded-full px-2 py-0.5 ${
                           food.isActive
-                            ? 'bg-[#58CC02]/15 text-[#58CC02]'
+                            ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)]'
                             : 'bg-muted text-muted-foreground'
                         }`}
                       >
@@ -243,7 +245,7 @@ export function MasterFoodsSubTab() {
                       title={food.isActive ? 'Desativar alimento' : 'Ativar alimento'}
                       className={`h-8 w-8 rounded-xl ${
                         food.isActive
-                          ? 'text-[#58CC02] hover:bg-[#58CC02]/10'
+                          ? 'text-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]'
                           : 'text-muted-foreground hover:bg-muted'
                       }`}
                     >
@@ -279,19 +281,21 @@ export function MasterFoodsSubTab() {
                 <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5 pt-2 text-center text-xs">
                   <div className="bg-muted/40 rounded-xl p-1.5">
                     <span className="text-[10px] font-bold text-muted-foreground block">kcal</span>
-                    <span className="font-extrabold text-[#FF4B4B]">{food.calories}</span>
+                    <span className="font-extrabold text-[var(--brand-red)]">{food.calories}</span>
                   </div>
                   <div className="bg-muted/40 rounded-xl p-1.5">
                     <span className="text-[10px] font-bold text-muted-foreground block">Carb</span>
-                    <span className="font-extrabold text-[#FFC800]">{food.carbsG}g</span>
+                    <span className="font-extrabold text-[var(--brand-amber)]">{food.carbsG}g</span>
                   </div>
                   <div className="bg-muted/40 rounded-xl p-1.5">
                     <span className="text-[10px] font-bold text-muted-foreground block">Prot</span>
-                    <span className="font-extrabold text-[#58CC02]">{food.proteinG}g</span>
+                    <span className="font-extrabold text-[var(--brand-green)]">
+                      {food.proteinG}g
+                    </span>
                   </div>
                   <div className="bg-muted/40 rounded-xl p-1.5">
                     <span className="text-[10px] font-bold text-muted-foreground block">Gord</span>
-                    <span className="font-extrabold text-[#1CB0F6]">{food.fatG}g</span>
+                    <span className="font-extrabold text-[var(--brand-blue)]">{food.fatG}g</span>
                   </div>
                   <div className="bg-muted/40 rounded-xl p-1.5 hidden sm:block">
                     <span className="text-[10px] font-bold text-muted-foreground block">Fibra</span>

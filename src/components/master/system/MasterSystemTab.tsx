@@ -51,7 +51,7 @@ export function MasterSystemTab() {
           <TabsList className="flex w-max min-w-full sm:w-auto p-1.5 rounded-2xl bg-muted/60 border-2 gap-1.5">
             <TabsTrigger
               value="foods"
-              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
+              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
             >
               <Utensils className="w-4 h-4" />
               <span>Tabelas Nutricionais</span>
@@ -62,7 +62,7 @@ export function MasterSystemTab() {
 
             <TabsTrigger
               value="exercises"
-              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[#FF9600] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
+              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[hsl(var(--accent))] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
             >
               <Dumbbell className="w-4 h-4" />
               <span>Exercícios</span>
@@ -73,7 +73,7 @@ export function MasterSystemTab() {
 
             <TabsTrigger
               value="tasks-habits"
-              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
+              className="rounded-xl px-4 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
             >
               <CheckSquare className="w-4 h-4" />
               <span>Performance</span>
