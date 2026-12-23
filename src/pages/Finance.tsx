@@ -33,12 +33,12 @@ export default function FinancePage() {
       </header>
 
       {/* Barra compacta de filtro de período */}
-      <div className="flex items-center gap-2 p-2 px-3 rounded-2xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-xs">
+      <div className="flex items-center gap-2 p-2 px-3 rounded-2xl bg-card border-2 border-b-4 border-border shadow-xs">
         <div
           className="flex items-center gap-1.5 text-muted-foreground shrink-0"
           title="Filtro de período"
         >
-          <CalendarRange className="w-4 h-4 text-[#1CB0F6]" strokeWidth={2.5} />
+          <CalendarRange className="w-4 h-4 text-[var(--brand-blue)]" strokeWidth={2.5} />
           <span className="hidden sm:inline text-xs font-black text-foreground">Período:</span>
         </div>
         <div className="flex items-center gap-1.5 sm:gap-2 flex-1 min-w-0">
@@ -108,7 +108,7 @@ export default function FinancePage() {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="fixed bottom-20 md:bottom-6 right-4 md:right-8 z-30 flex items-center gap-2 px-5 py-4 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150 shadow-lg print:hidden"
+          className="fixed bottom-20 md:bottom-6 right-4 md:right-8 z-30 flex items-center gap-2 px-5 py-4 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150 shadow-lg print:hidden"
         >
           <Plus className="w-5 h-5" strokeWidth={3} />
           Nova Transação

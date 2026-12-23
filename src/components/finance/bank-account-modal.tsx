@@ -171,7 +171,7 @@ export function BankAccountModal({ open, onOpenChange, editingAccount }: BankAcc
           <Button
             type="button"
             onClick={handleSubmit}
-            className="w-full py-6 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             {isEditing ? 'Salvar Alterações' : 'Criar Conta'}
           </Button>
