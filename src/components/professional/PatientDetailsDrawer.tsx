@@ -563,7 +563,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
           <DialogHeader className="shrink-0 sticky top-0 z-20 p-4 sm:p-6 pb-2.5 border-b bg-background/95 backdrop-blur-md space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3 min-w-0">
-                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[#1CB0F6] text-white flex items-center justify-center font-black text-base sm:text-lg shadow-sm shrink-0 border-b-2 border-[#147eb0]">
+                <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-[var(--brand-blue)] text-white flex items-center justify-center font-black text-base sm:text-lg shadow-sm shrink-0 border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]">
                   {initials}
                 </div>
                 <div className="min-w-0 flex-1">
@@ -574,7 +574,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                         Offline
                       </span>
                     )}
-                    <Badge className="bg-[#1CB0F6] text-white text-[10px] font-extrabold uppercase shrink-0">
+                    <Badge className="bg-[var(--brand-blue)] text-white text-[10px] font-extrabold uppercase shrink-0">
                       {currentPatient?.status === 'active'
                         ? 'Ativo'
                         : currentPatient?.status === 'ended'
@@ -594,7 +594,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                   <Button
                     type="button"
                     onClick={() => setConfirmConvertOpen(true)}
-                    className="rounded-2xl h-10 px-3.5 sm:px-4 font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3c8c02] active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
+                    className="rounded-2xl h-10 px-3.5 sm:px-4 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-1.5 shadow-sm cursor-pointer whitespace-nowrap"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Convidar para o sistema</span>
@@ -636,7 +636,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
             {/* SEÇÃO DE LOCAIS DE ATENDIMENTO DO PACIENTE (Chips multi-seleção com salvamento otimista) */}
             <div className="pt-1 border-t flex flex-wrap items-center gap-2">
               <span className="text-[11px] font-black text-foreground flex items-center gap-1 shrink-0">
-                <MapPin className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 Locais de Atendimento:
               </span>
               {professionalLocations.length === 0 ? (
@@ -668,16 +668,18 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                         className={cn(
                           'px-2.5 py-1 rounded-xl text-[11px] font-bold border-2 transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer',
                           isSelected
-                            ? 'bg-[#1CB0F6]/15 border-[#1CB0F6] text-foreground font-black shadow-xs'
+                            ? 'bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] border-[var(--brand-blue)] text-foreground font-black shadow-xs'
                             : 'bg-card border-border/80 text-muted-foreground hover:bg-muted',
                         )}
                       >
                         <span
                           className="w-2 h-2 rounded-full shrink-0"
-                          style={{ backgroundColor: loc.color || '#1CB0F6' }}
+                          style={{ backgroundColor: loc.color || 'var(--brand-blue)' }}
                         />
                         <span>{loc.name}</span>
-                        {isSelected && <Check className="w-3 h-3 text-[#1CB0F6] stroke-[3]" />}
+                        {isSelected && (
+                          <Check className="w-3 h-3 text-[var(--brand-blue)] stroke-[3]" />
+                        )}
                       </button>
                     )
                   })}
@@ -699,12 +701,12 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                     // Duolingo 3D active colors based on scope category
                     const activeColorClass =
                       scope === 'mente'
-                        ? 'bg-[#CE82FF] text-white border-[#a552dc]'
+                        ? 'bg-[var(--brand-purple)] text-white border-[color-mix(in_srgb,var(--brand-purple)_75%,black)]'
                         : scope === 'tarefas'
-                          ? 'bg-[#58CC02] text-white border-[#45a300]'
+                          ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
                           : scope === 'financas'
-                            ? 'bg-[#FFC800] text-amber-950 border-[#cca000]'
-                            : 'bg-[#1CB0F6] text-white border-[#147eb0]'
+                            ? 'bg-[var(--brand-amber)] text-amber-950 border-[color-mix(in_srgb,var(--brand-amber)_75%,black)]'
+                            : 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
 
                     return (
                       <button
@@ -789,7 +791,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                           setEditingNote(null)
                           setNoteModalOpen(true)
                         }}
-                        className="w-full py-3 px-4 rounded-3xl bg-[#58CC02] hover:bg-[#46a302] text-white font-extrabold text-xs sm:text-sm border-b-4 border-[#3c8c02] active:translate-y-1 active:border-b-0 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                        className="w-full py-3 px-4 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-xs sm:text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                       >
                         <Plus className="w-4 h-4 stroke-[3]" />
                         <span>Entrada de prontuário</span>
@@ -800,12 +802,12 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
                         <h4 className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                          <FileText className="w-4 h-4 text-[#58CC02]" />
+                          <FileText className="w-4 h-4 text-[var(--brand-green)]" />
                           Entradas de Prontuário ({clinicalNotes.length})
                         </h4>
                         {loadingClinicalNotes && (
                           <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-                            <Loader2 className="w-3 h-3 animate-spin text-[#58CC02]" />
+                            <Loader2 className="w-3 h-3 animate-spin text-[var(--brand-green)]" />
                             Atualizando...
                           </span>
                         )}
@@ -839,7 +841,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             return (
                               <div
                                 key={note.id}
-                                className="p-3.5 rounded-2xl border-2 bg-card hover:border-[#58CC02]/40 transition-colors space-y-2 shadow-xs"
+                                className="p-3.5 rounded-2xl border-2 bg-card hover:border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] transition-colors space-y-2 shadow-xs"
                               >
                                 <div className="flex items-start justify-between gap-2">
                                   <div className="min-w-0 flex-1 space-y-1">
@@ -851,7 +853,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                         <ProfessionalTag createdBy={note.professional_id} />
                                       ) : null}
                                       {note.is_multidisciplinary && (
-                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#58CC02]/15 text-[#58CC02] border border-[#58CC02]/30 flex items-center gap-1 shrink-0">
+                                        <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center gap-1 shrink-0">
                                           <Users2 className="w-2.5 h-2.5" />
                                           Multidisciplinar
                                         </span>
@@ -876,7 +878,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                             setEditingNote(note)
                                             setNoteModalOpen(true)
                                           }}
-                                          className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#58CC02]"
+                                          className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-green)]"
                                           title="Editar entrada"
                                         >
                                           <Pencil className="w-3.5 h-3.5" />
@@ -931,7 +933,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
 
                     <div className="border-t pt-4 space-y-4">
                       <h4 className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                        <Activity className="w-4 h-4 text-[#1CB0F6]" />
+                        <Activity className="w-4 h-4 text-[var(--brand-blue)]" />
                         Métricas e Exames Clínicos
                       </h4>
 
@@ -962,7 +964,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                               <div className="text-[10px] font-bold text-muted-foreground">
                                 Meta de Peso
                               </div>
-                              <div className="text-base font-black text-[#1CB0F6] mt-0.5">
+                              <div className="text-base font-black text-[var(--brand-blue)] mt-0.5">
                                 {saudeData.goals?.target_weight
                                   ? `${saudeData.goals.target_weight} kg`
                                   : '—'}
@@ -992,14 +994,14 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                           {saudeData.medical_exams && saudeData.medical_exams.length > 0 && (
                             <div className="space-y-2">
                               <h4 className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                                <Paperclip className="w-4 h-4 text-[#1CB0F6]" />
+                                <Paperclip className="w-4 h-4 text-[var(--brand-blue)]" />
                                 Exames Médicos Anexados ({saudeData.medical_exams.length})
                               </h4>
                               <div className="space-y-1.5 max-h-[180px] overflow-y-auto pr-1">
                                 {saudeData.medical_exams.map((ex: any) => (
                                   <div
                                     key={ex.id}
-                                    className="p-2.5 rounded-xl border bg-card flex items-center justify-between text-xs hover:border-[#1CB0F6]/40 transition-colors"
+                                    className="p-2.5 rounded-xl border bg-card flex items-center justify-between text-xs hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                                   >
                                     <div className="min-w-0 flex-1">
                                       <div className="font-extrabold text-foreground truncate">
@@ -1014,7 +1016,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                         href={ex.file_url}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="px-2.5 py-1 rounded-lg bg-[#1CB0F6]/10 text-[#1CB0F6] font-bold text-[10px] hover:bg-[#1CB0F6]/20 transition-colors"
+                                        className="px-2.5 py-1 rounded-lg bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] font-bold text-[10px] hover:bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] transition-colors"
                                       >
                                         Visualizar
                                       </a>
@@ -1046,7 +1048,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                   return (
                                     <div
                                       key={m.id}
-                                      className="p-3 rounded-2xl border bg-card flex items-center justify-between text-xs gap-3 hover:border-[#1CB0F6]/40 transition-colors"
+                                      className="p-3 rounded-2xl border bg-card flex items-center justify-between text-xs gap-3 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                                     >
                                       <div className="min-w-0 flex-1">
                                         <div className="flex items-center gap-2">
@@ -1091,7 +1093,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                                 setEditingMetric(m)
                                                 setAnthropometryModalOpen(true)
                                               }}
-                                              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                              className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                               title="Editar avaliação"
                                             >
                                               <Pencil className="w-3.5 h-3.5" />
@@ -1152,7 +1154,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             setEditingTask(null)
                             setTaskModalOpen(true)
                           }}
-                          className="w-full py-3 px-4 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs sm:text-sm border-b-4 border-[#147eb0] active:translate-y-1 active:border-b-0 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full py-3 px-4 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs sm:text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Plus className="w-4 h-4 stroke-[3]" />
                           <span>Nova Tarefa para o Paciente</span>
@@ -1164,7 +1166,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             setEditingHabit(null)
                             setHabitModalOpen(true)
                           }}
-                          className="w-full py-3 px-4 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs sm:text-sm border-b-4 border-[#147eb0] active:translate-y-1 active:border-b-0 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
+                          className="w-full py-3 px-4 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs sm:text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer"
                         >
                           <Plus className="w-4 h-4 stroke-[3]" />
                           <span>Novo Hábito</span>
@@ -1186,7 +1188,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                         {/* Resumo de Aderência */}
                         <div className="grid grid-cols-2 gap-3">
                           <div className="p-3.5 rounded-2xl border-2 bg-card flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
                               <CheckCircle2 className="w-5 h-5" />
                             </div>
                             <div>
@@ -1200,7 +1202,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                           </div>
 
                           <div className="p-3.5 rounded-2xl border-2 bg-card flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center shrink-0">
+                            <div className="w-10 h-10 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center shrink-0">
                               <ListTodo className="w-5 h-5" />
                             </div>
                             <div>
@@ -1218,7 +1220,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
                             <h4 className="text-xs font-black uppercase text-muted-foreground flex items-center gap-2 tracking-wider">
-                              <Activity className="w-4 h-4 text-[#58CC02]" />
+                              <Activity className="w-4 h-4 text-[var(--brand-green)]" />
                               <span>Hábitos e Consistência ({tarefasData.habits.length})</span>
                             </h4>
                           </div>
@@ -1256,7 +1258,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                     <div className="flex items-center gap-2 shrink-0">
                                       <Badge
                                         variant="outline"
-                                        className="font-bold text-[10px] border-[#58CC02]/40 text-[#58CC02]"
+                                        className="font-bold text-[10px] border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] text-[var(--brand-green)]"
                                       >
                                         {hs.completion_rate_pct}% 7d
                                       </Badge>
@@ -1269,7 +1271,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                             setEditingHabit(fullHabit)
                                             setHabitModalOpen(true)
                                           }}
-                                          className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                          className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                           title="Editar hábito"
                                         >
                                           <Pencil className="w-3.5 h-3.5" />
@@ -1299,7 +1301,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                 return (
                                   <div
                                     key={task.id}
-                                    className="p-2.5 rounded-xl border bg-card flex items-center justify-between text-xs hover:border-[#1CB0F6]/50 transition-colors gap-2"
+                                    className="p-2.5 rounded-xl border bg-card flex items-center justify-between text-xs hover:border-[color-mix(in_srgb,var(--brand-blue)_50%,transparent)] transition-colors gap-2"
                                   >
                                     <div className="min-w-0 flex-1">
                                       <div className="flex items-center gap-1.5">
@@ -1359,7 +1361,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                               })
                                               setTaskModalOpen(true)
                                             }}
-                                            className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                            className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                             title="Editar tarefa"
                                           >
                                             <Pencil className="w-3.5 h-3.5" />
@@ -1431,7 +1433,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                               className={cn(
                                 'px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer border-b-2',
                                 isActive
-                                  ? 'bg-[#1CB0F6] text-white border-[#147eb0] shadow-xs'
+                                  ? 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] shadow-xs'
                                   : 'text-muted-foreground hover:bg-muted/80 border-transparent',
                               )}
                             >
@@ -1460,7 +1462,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
                               <div>
                                 <h4 className="text-xs font-black uppercase text-muted-foreground flex items-center gap-1.5 tracking-wider">
-                                  <Salad className="w-4 h-4 text-[#58CC02]" />
+                                  <Salad className="w-4 h-4 text-[var(--brand-green)]" />
                                   Plano Alimentar ({saudeData.diet_plans?.length || 0} refeições)
                                 </h4>
                                 <p className="text-[11px] text-muted-foreground">
@@ -1475,7 +1477,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                     setEditingDietPlan(null)
                                     setDietPlanModalOpen(true)
                                   }}
-                                  className="py-2.5 px-4 rounded-2xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs border-b-4 border-[#147eb0] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
+                                  className="py-2.5 px-4 rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
                                 >
                                   <Plus className="w-4 h-4 stroke-[3]" />
                                   <span>Nova Refeição</span>
@@ -1501,7 +1503,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                   return (
                                     <div
                                       key={plan.id}
-                                      className="p-4 rounded-2xl border-2 bg-card space-y-3 hover:border-[#1CB0F6]/40 transition-colors"
+                                      className="p-4 rounded-2xl border-2 bg-card space-y-3 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                                     >
                                       <div className="flex items-center justify-between gap-2">
                                         <div className="min-w-0">
@@ -1544,7 +1546,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                                   })
                                                   setAddDietItemModalOpen(true)
                                                 }}
-                                                className="h-8 rounded-xl text-xs font-bold text-[#1CB0F6] border-[#1CB0F6]/40 hover:bg-[#1CB0F6]/10"
+                                                className="h-8 rounded-xl text-xs font-bold text-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]"
                                               >
                                                 <Plus className="w-3.5 h-3.5 mr-1" />
                                                 Alimento
@@ -1557,7 +1559,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                                   setEditingDietPlan(plan)
                                                   setDietPlanModalOpen(true)
                                                 }}
-                                                className="h-8 w-8 rounded-xl text-muted-foreground hover:text-[#1CB0F6]"
+                                                className="h-8 w-8 rounded-xl text-muted-foreground hover:text-[var(--brand-blue)]"
                                                 title="Editar refeição"
                                               >
                                                 <Pencil className="w-3.5 h-3.5" />
@@ -1642,7 +1644,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                                         setEditingDietItem(it)
                                                         setEditDietItemModalOpen(true)
                                                       }}
-                                                      className="h-6 w-6 rounded-md text-muted-foreground hover:text-[#1CB0F6]"
+                                                      className="h-6 w-6 rounded-md text-muted-foreground hover:text-[var(--brand-blue)]"
                                                       title="Editar alimento"
                                                     >
                                                       <Pencil className="w-3 h-3" />
@@ -1706,7 +1708,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                     setEditingRecipe(null)
                                     setRecipeModalOpen(true)
                                   }}
-                                  className="py-2.5 px-4 rounded-2xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs border-b-4 border-[#147eb0] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
+                                  className="py-2.5 px-4 rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
                                 >
                                   <Plus className="w-4 h-4 stroke-[3]" />
                                   <span>Nova Receita</span>
@@ -1732,7 +1734,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                   return (
                                     <div
                                       key={recipe.id}
-                                      className="p-3.5 rounded-2xl border-2 bg-card space-y-2 hover:border-[#1CB0F6]/40 transition-colors"
+                                      className="p-3.5 rounded-2xl border-2 bg-card space-y-2 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                                     >
                                       <div className="flex items-center justify-between gap-2">
                                         <div className="min-w-0">
@@ -1766,7 +1768,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                                   setEditingRecipe(recipe)
                                                   setRecipeModalOpen(true)
                                                 }}
-                                                className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                                className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                                 title="Editar receita"
                                               >
                                                 <Pencil className="w-3.5 h-3.5" />
@@ -1849,7 +1851,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                     setEditingMetabolicLog(null)
                                     setMetabolicModalOpen(true)
                                   }}
-                                  className="py-2.5 px-4 rounded-2xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs border-b-4 border-[#147eb0] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
+                                  className="py-2.5 px-4 rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
                                 >
                                   <Plus className="w-4 h-4 stroke-[3]" />
                                   <span>Registrar Cálculo Energético</span>
@@ -1874,7 +1876,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                   return (
                                     <div
                                       key={log.id}
-                                      className="p-3.5 rounded-2xl border-2 bg-card space-y-2 hover:border-[#1CB0F6]/40 transition-colors"
+                                      className="p-3.5 rounded-2xl border-2 bg-card space-y-2 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                                     >
                                       <div className="flex items-center justify-between gap-2">
                                         <div className="min-w-0">
@@ -1923,7 +1925,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                                   setEditingMetabolicLog(log)
                                                   setMetabolicModalOpen(true)
                                                 }}
-                                                className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                                className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                                 title="Editar cálculo energético"
                                               >
                                                 <Pencil className="w-3.5 h-3.5" />
@@ -1994,7 +1996,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             setEditingWorkoutRoutine(null)
                             setWorkoutModalOpen(true)
                           }}
-                          className="py-2.5 px-4 rounded-2xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs border-b-4 border-[#147eb0] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
+                          className="py-2.5 px-4 rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
                         >
                           <Plus className="w-4 h-4 stroke-[3]" />
                           <span>Prescrever Ficha</span>
@@ -2031,7 +2033,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                           return (
                             <div
                               key={routine.id}
-                              className="p-4 rounded-2xl border-2 bg-card space-y-2.5 hover:border-[#1CB0F6]/40 transition-colors"
+                              className="p-4 rounded-2xl border-2 bg-card space-y-2.5 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                             >
                               <div className="flex items-center justify-between gap-2">
                                 <div className="min-w-0">
@@ -2065,7 +2067,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                           setEditingWorkoutRoutine(routine)
                                           setWorkoutModalOpen(true)
                                         }}
-                                        className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                        className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                         title="Editar ficha"
                                       >
                                         <Pencil className="w-3.5 h-3.5" />
@@ -2150,7 +2152,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             setEditingMetric(null)
                             setAnthropometryModalOpen(true)
                           }}
-                          className="py-2.5 px-4 rounded-2xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold text-xs border-b-4 border-[#147eb0] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
+                          className="py-2.5 px-4 rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-0.5 active:border-b-0 transition-all flex items-center justify-center gap-1.5 shrink-0"
                         >
                           <Plus className="w-4 h-4 stroke-[3]" />
                           <span>Registrar Avaliação</span>
@@ -2185,7 +2187,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             <div className="text-[10px] font-bold text-muted-foreground">
                               Meta de Peso
                             </div>
-                            <div className="text-base font-black text-[#1CB0F6] mt-0.5">
+                            <div className="text-base font-black text-[var(--brand-blue)] mt-0.5">
                               {saudeData.goals?.target_weight
                                 ? `${saudeData.goals.target_weight} kg`
                                 : '—'}
@@ -2205,7 +2207,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             <div className="text-[10px] font-bold text-muted-foreground">
                               Meta % Gordura
                             </div>
-                            <div className="text-base font-black text-[#1CB0F6] mt-0.5">
+                            <div className="text-base font-black text-[var(--brand-blue)] mt-0.5">
                               {saudeData.goals?.target_body_fat
                                 ? `${saudeData.goals.target_body_fat}%`
                                 : '—'}
@@ -2231,7 +2233,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                               return (
                                 <div
                                   key={m.id}
-                                  className="p-3 rounded-2xl border bg-card flex items-center justify-between text-xs gap-3 hover:border-[#1CB0F6]/40 transition-colors"
+                                  className="p-3 rounded-2xl border bg-card flex items-center justify-between text-xs gap-3 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                                 >
                                   <div className="min-w-0 flex-1">
                                     <div className="flex items-center gap-2">
@@ -2269,7 +2271,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                                             setEditingMetric(m)
                                             setAnthropometryModalOpen(true)
                                           }}
-                                          className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[#1CB0F6]"
+                                          className="h-7 w-7 rounded-lg text-muted-foreground hover:text-[var(--brand-blue)]"
                                           title="Editar avaliação"
                                         >
                                           <Pencil className="w-3.5 h-3.5" />
@@ -2369,7 +2371,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                         <div className="p-4 rounded-2xl border-2 bg-card space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                              <TrendingUp className="w-4 h-4 text-[#1CB0F6]" />
+                              <TrendingUp className="w-4 h-4 text-[var(--brand-blue)]" />
                               Investimentos Agregados
                             </span>
                             <span className="text-xs font-bold text-muted-foreground">
@@ -2387,7 +2389,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                             </div>
                             <div className="p-2.5 rounded-xl bg-muted/30">
                               <div className="text-[10px] text-muted-foreground">Valor Atual</div>
-                              <div className="text-sm font-black text-[#1CB0F6]">
+                              <div className="text-sm font-black text-[var(--brand-blue)]">
                                 {formatCurrency(financasData.total_current_invested)}
                               </div>
                             </div>
@@ -2488,7 +2490,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
 
                           <div className="p-3.5 rounded-2xl border-2 bg-card text-center">
                             <div className="text-[10px] font-bold text-muted-foreground">Notas</div>
-                            <div className="text-lg font-black text-[#1CB0F6] mt-0.5">
+                            <div className="text-lg font-black text-[var(--brand-blue)] mt-0.5">
                               {estudosData.notes.length}
                             </div>
                           </div>
@@ -2536,7 +2538,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                         {estudosData.notes.length > 0 && (
                           <div className="space-y-2">
                             <h4 className="text-xs font-black uppercase text-muted-foreground flex items-center gap-1.5 tracking-wider">
-                              <BookOpen className="w-4 h-4 text-[#1CB0F6]" />
+                              <BookOpen className="w-4 h-4 text-[var(--brand-blue)]" />
                               Anotações Recentes ({estudosData.notes.length})
                             </h4>
                             <div className="space-y-1 max-h-[160px] overflow-y-auto pr-1">
@@ -2594,7 +2596,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                   <Button
                     type="button"
                     onClick={() => setConfirmRestoreOpen(true)}
-                    className="rounded-2xl border-b-4 border-[#3c8c02] bg-[#58CC02] hover:bg-[#46a302] text-white font-black text-xs h-10 px-4 flex items-center gap-1.5 active:border-b-0 active:translate-y-1 transition-all shadow-sm"
+                    className="rounded-2xl border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-black text-xs h-10 px-4 flex items-center gap-1.5 active:border-b-0 active:translate-y-1 transition-all shadow-sm"
                   >
                     <RotateCcw className="w-4 h-4" />
                     <span>Restaurar vínculo</span>
@@ -2820,7 +2822,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
       <AlertDialog open={confirmConvertOpen} onOpenChange={setConfirmConvertOpen}>
         <AlertDialogContent className="max-w-md rounded-3xl border-2 p-6 shadow-2xl">
           <AlertDialogHeader>
-            <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mb-1">
+            <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mb-1">
               <Globe className="w-6 h-6" />
             </div>
             <AlertDialogTitle className="text-lg font-black text-foreground">
@@ -2851,7 +2853,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                   <Label className="text-xs font-bold text-foreground">E-mail do Paciente *</Label>
                   {checkingConvertEmail && (
                     <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-                      <Loader2 className="w-3 h-3 animate-spin text-[#1CB0F6]" />
+                      <Loader2 className="w-3 h-3 animate-spin text-[var(--brand-blue)]" />
                       Verificando...
                     </span>
                   )}
@@ -2935,7 +2937,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                 handleConvertPatient()
               }}
               disabled={converting || !isConvertEmailValid}
-              className="rounded-2xl font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3c8c02] active:border-b-0 active:translate-y-1 transition-all disabled:opacity-50"
+              className="rounded-2xl font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all disabled:opacity-50"
             >
               {converting ? 'Enviando...' : 'Sim, convidar paciente'}
             </AlertDialogAction>
@@ -2982,7 +2984,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
 
             {/* Link de ativação caso o Resend não esteja configurado */}
             {conversionResult.actionLink && (
-              <div className="space-y-2 p-3.5 rounded-2xl bg-[#1CB0F6]/10 border-2 border-[#1CB0F6]/30">
+              <div className="space-y-2 p-3.5 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
                 <div className="flex items-center justify-between">
                   <span className="font-extrabold text-[11px] text-foreground">
                     Link de Ativação Manual
@@ -3002,7 +3004,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                     type="button"
                     size="sm"
                     onClick={handleCopyActionLink}
-                    className="h-9 px-3 rounded-xl font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white shrink-0 border-b-2 border-[#147eb0]"
+                    className="h-9 px-3 rounded-xl font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white shrink-0 border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]"
                   >
                     {copiedLink ? (
                       <>
@@ -3029,7 +3031,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
             <Button
               type="button"
               onClick={() => setConversionResult({ open: false })}
-              className="w-full rounded-2xl h-11 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#147eb0]"
+              className="w-full rounded-2xl h-11 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]"
             >
               Concluir
             </Button>
@@ -3066,7 +3068,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
       <AlertDialog open={confirmRestoreOpen} onOpenChange={setConfirmRestoreOpen}>
         <AlertDialogContent className="rounded-3xl border-2 p-6 shadow-2xl max-w-md">
           <AlertDialogHeader>
-            <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mb-1">
+            <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mb-1">
               <RotateCcw className="w-6 h-6" />
             </div>
             <AlertDialogTitle className="text-lg font-black text-foreground">
@@ -3095,7 +3097,7 @@ export function PatientDetailsDrawer({ patient, open, onOpenChange }: PatientDet
                   setRestoring(false)
                 }
               }}
-              className="rounded-2xl font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3c8c02] active:border-b-0 active:translate-y-1 transition-all"
+              className="rounded-2xl font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all"
             >
               {restoring ? 'Restaurando...' : 'Restaurar'}
             </AlertDialogAction>

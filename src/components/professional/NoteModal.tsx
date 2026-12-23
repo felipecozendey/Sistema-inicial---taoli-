@@ -60,7 +60,7 @@ export function NoteModal({ open, onOpenChange, activePatients, appointments }: 
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="sm:max-w-lg rounded-3xl border-2 p-6 shadow-2xl">
         <DialogHeader>
-          <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center mb-1">
             <FileEdit className="w-6 h-6" />
           </div>
           <DialogTitle className="text-xl font-black text-foreground flex items-center gap-2">
@@ -84,7 +84,7 @@ export function NoteModal({ open, onOpenChange, activePatients, appointments }: 
                 setAppointmentId('')
               }}
               required
-              className="w-full rounded-2xl border-2 bg-card text-xs font-bold text-foreground h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[#1CB0F6]"
+              className="w-full rounded-2xl border-2 bg-card text-xs font-bold text-foreground h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             >
               <option value="">Selecione um paciente...</option>
               {activePatients.map((p) => {
@@ -110,7 +110,7 @@ export function NoteModal({ open, onOpenChange, activePatients, appointments }: 
               <select
                 value={appointmentId}
                 onChange={(e) => setAppointmentId(e.target.value)}
-                className="w-full rounded-2xl border-2 bg-card text-xs font-semibold text-foreground h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[#1CB0F6]"
+                className="w-full rounded-2xl border-2 bg-card text-xs font-semibold text-foreground h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               >
                 <option value="">Nenhuma consulta vinculada</option>
                 {patientAppts.map((a) => (
@@ -146,7 +146,7 @@ export function NoteModal({ open, onOpenChange, activePatients, appointments }: 
             <Button
               type="submit"
               disabled={saving || !patientId}
-              className="rounded-2xl h-11 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all"
+              className="rounded-2xl h-11 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all"
             >
               {saving ? 'Salvando...' : 'Salvar Anotação'}
             </Button>

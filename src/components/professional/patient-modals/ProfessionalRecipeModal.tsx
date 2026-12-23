@@ -225,7 +225,7 @@ export function ProfessionalRecipeModal({
       <DialogContent className="max-w-lg rounded-3xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[#1CB0F6]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[var(--brand-blue)]">
               <Stethoscope className="w-3 h-3" />
               Prescrição
             </span>
@@ -285,8 +285,8 @@ export function ProfessionalRecipeModal({
                   className={cn(
                     'px-3 py-1 rounded-full text-xs font-bold border-2 transition-all duration-150',
                     tags.includes(tag)
-                      ? 'bg-[#1CB0F6] text-white border-[#1CB0F6]'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground',
+                      ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)]'
+                      : 'border-border text-muted-foreground',
                   )}
                 >
                   {tag}
@@ -328,7 +328,7 @@ export function ProfessionalRecipeModal({
                         {f.baseUnit} · {f.calories} kcal
                       </p>
                     </div>
-                    <Plus className="w-4 h-4 text-[#1CB0F6]" />
+                    <Plus className="w-4 h-4 text-[var(--brand-blue)]" />
                   </button>
                 ))}
               </div>
@@ -380,12 +380,12 @@ export function ProfessionalRecipeModal({
           </div>
 
           {ingredients.length > 0 && (
-            <div className="grid grid-cols-4 gap-2 bg-[#1CB0F6]/10 rounded-2xl p-3">
+            <div className="grid grid-cols-4 gap-2 bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] rounded-2xl p-3">
               {[
-                { l: 'kcal', v: totals.calories, c: '#FF4B4B' },
-                { l: 'Carbo', v: `${totals.carbsG}g`, c: '#FFC800' },
-                { l: 'Prot', v: `${totals.proteinG}g`, c: '#58CC02' },
-                { l: 'Gord', v: `${totals.fatG}g`, c: '#1CB0F6' },
+                { l: 'kcal', v: totals.calories, c: 'var(--brand-red)' },
+                { l: 'Carbo', v: `${totals.carbsG}g`, c: 'var(--brand-amber)' },
+                { l: 'Prot', v: `${totals.proteinG}g`, c: 'var(--brand-green)' },
+                { l: 'Gord', v: `${totals.fatG}g`, c: 'var(--brand-blue)' },
               ].map((m) => (
                 <div key={m.l} className="text-center">
                   <p className="text-[10px] font-bold text-muted-foreground">{m.l}</p>
@@ -400,7 +400,7 @@ export function ProfessionalRecipeModal({
           <Button
             onClick={handleSubmit}
             disabled={saving}
-            className="w-full py-5 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold border-b-4 border-[#147eb0] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-5 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Check className="w-5 h-5 mr-2" strokeWidth={3} />
             {saving ? 'Salvando...' : editRecipe ? 'Salvar Receita' : 'Prescrever Receita'}

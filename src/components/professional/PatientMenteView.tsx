@@ -34,11 +34,11 @@ interface PatientMenteViewProps {
 }
 
 const SCORE_METRICS = [
-  { key: 'mood', label: 'Humor', color: '#58CC02' },
-  { key: 'stress', label: 'Estresse', color: '#FF9600' },
-  { key: 'anxiety', label: 'Ansiedade', color: '#FF4B4B' },
-  { key: 'sleep', label: 'Sono', color: '#1CB0F6' },
-  { key: 'sadness', label: 'Tristeza', color: '#CE82FF' },
+  { key: 'mood', label: 'Humor', color: 'var(--brand-green)' },
+  { key: 'stress', label: 'Estresse', color: 'var(--accent)' },
+  { key: 'anxiety', label: 'Ansiedade', color: 'var(--brand-red)' },
+  { key: 'sleep', label: 'Sono', color: 'var(--brand-blue)' },
+  { key: 'sadness', label: 'Tristeza', color: 'var(--brand-purple)' },
 ] as const
 
 const MOOD_EMOJIS: Record<number, string> = {
@@ -142,7 +142,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
             className={cn(
               'px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer border-b-2',
               subTab === 'evolution'
-                ? 'bg-[#CE82FF] text-white border-[#a552dc] shadow-xs'
+                ? 'bg-[var(--brand-purple)] text-white border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] shadow-xs'
                 : 'text-muted-foreground hover:bg-muted/80 border-transparent',
             )}
           >
@@ -156,7 +156,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
             className={cn(
               'px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer border-b-2',
               subTab === 'journal'
-                ? 'bg-[#CE82FF] text-white border-[#a552dc] shadow-xs'
+                ? 'bg-[var(--brand-purple)] text-white border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] shadow-xs'
                 : 'text-muted-foreground hover:bg-muted/80 border-transparent',
             )}
           >
@@ -170,7 +170,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
             className={cn(
               'px-3.5 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-1.5 shrink-0 whitespace-nowrap cursor-pointer border-b-2',
               subTab === 'events'
-                ? 'bg-[#CE82FF] text-white border-[#a552dc] shadow-xs'
+                ? 'bg-[var(--brand-purple)] text-white border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] shadow-xs'
                 : 'text-muted-foreground hover:bg-muted/80 border-transparent',
             )}
           >
@@ -185,14 +185,14 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
         <div className="space-y-4 animate-fade-in">
           {/* Card da Última Avaliação em Destaque */}
           {latest_evaluation ? (
-            <div className="p-4 rounded-3xl border-2 border-b-4 bg-card border-[#CE82FF]/30 space-y-3">
+            <div className="p-4 rounded-3xl border-2 border-b-4 bg-card border-[color-mix(in_srgb,var(--brand-purple)_30%,transparent)] space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-2xl bg-[#CE82FF]/15 text-[#CE82FF] flex items-center justify-center shrink-0 text-lg">
+                  <div className="w-9 h-9 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] text-[var(--brand-purple)] flex items-center justify-center shrink-0 text-lg">
                     {MOOD_EMOJIS[latest_evaluation.mood] || '🧠'}
                   </div>
                   <div>
-                    <div className="text-[10px] font-black uppercase text-[#CE82FF] tracking-wider">
+                    <div className="text-[10px] font-black uppercase text-[var(--brand-purple)] tracking-wider">
                       Última Avaliação Registrada
                     </div>
                     <div className="text-xs font-extrabold text-foreground">
@@ -208,32 +208,32 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
 
               {/* Grid 5 métricas da última avaliação */}
               <div className="grid grid-cols-5 gap-1.5 text-center">
-                <div className="p-2 rounded-xl bg-[#58CC02]/10 border border-[#58CC02]/20">
-                  <div className="text-[9px] font-bold text-[#58CC02]">Humor</div>
+                <div className="p-2 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
+                  <div className="text-[9px] font-bold text-[var(--brand-green)]">Humor</div>
                   <div className="text-xs font-black text-foreground">
                     {latest_evaluation.mood}/5
                   </div>
                 </div>
-                <div className="p-2 rounded-xl bg-[#FF9600]/10 border border-[#FF9600]/20">
-                  <div className="text-[9px] font-bold text-[#FF9600]">Estresse</div>
+                <div className="p-2 rounded-xl bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] border border-[color-mix(in_srgb,var(--accent)_20%,transparent)]">
+                  <div className="text-[9px] font-bold text-[var(--accent)]">Estresse</div>
                   <div className="text-xs font-black text-foreground">
                     {latest_evaluation.stress_level}/5
                   </div>
                 </div>
-                <div className="p-2 rounded-xl bg-[#FF4B4B]/10 border border-[#FF4B4B]/20">
-                  <div className="text-[9px] font-bold text-[#FF4B4B]">Ansiedade</div>
+                <div className="p-2 rounded-xl bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-red)_20%,transparent)]">
+                  <div className="text-[9px] font-bold text-[var(--brand-red)]">Ansiedade</div>
                   <div className="text-xs font-black text-foreground">
                     {latest_evaluation.anxiety_level}/5
                   </div>
                 </div>
-                <div className="p-2 rounded-xl bg-[#1CB0F6]/10 border border-[#1CB0F6]/20">
-                  <div className="text-[9px] font-bold text-[#1CB0F6]">Sono</div>
+                <div className="p-2 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)]">
+                  <div className="text-[9px] font-bold text-[var(--brand-blue)]">Sono</div>
                   <div className="text-xs font-black text-foreground">
                     {latest_evaluation.sleep_quality}/5
                   </div>
                 </div>
-                <div className="p-2 rounded-xl bg-[#CE82FF]/10 border border-[#CE82FF]/20">
-                  <div className="text-[9px] font-bold text-[#CE82FF]">Tristeza</div>
+                <div className="p-2 rounded-xl bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-purple)_20%,transparent)]">
+                  <div className="text-[9px] font-bold text-[var(--brand-purple)]">Tristeza</div>
                   <div className="text-xs font-black text-foreground">
                     {latest_evaluation.sadness_level}/5
                   </div>
@@ -269,10 +269,10 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
             <div className="p-3.5 rounded-3xl border-2 bg-card space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#CE82FF]" />
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--brand-purple)]" />
                   Médias (Últimos 7 dias)
                 </span>
-                <span className="text-[10px] font-bold text-[#CE82FF] bg-[#CE82FF]/10 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-[var(--brand-purple)] bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] px-2 py-0.5 rounded-full">
                   7d
                 </span>
               </div>
@@ -280,23 +280,33 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
                 <div className="grid grid-cols-5 gap-1 text-center">
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Humor</div>
-                    <div className="text-xs font-black text-[#58CC02]">{averages_7d.mood}</div>
+                    <div className="text-xs font-black text-[var(--brand-green)]">
+                      {averages_7d.mood}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Estresse</div>
-                    <div className="text-xs font-black text-[#FF9600]">{averages_7d.stress}</div>
+                    <div className="text-xs font-black text-[var(--accent)]">
+                      {averages_7d.stress}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Ansiedade</div>
-                    <div className="text-xs font-black text-[#FF4B4B]">{averages_7d.anxiety}</div>
+                    <div className="text-xs font-black text-[var(--brand-red)]">
+                      {averages_7d.anxiety}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Sono</div>
-                    <div className="text-xs font-black text-[#1CB0F6]">{averages_7d.sleep}</div>
+                    <div className="text-xs font-black text-[var(--brand-blue)]">
+                      {averages_7d.sleep}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Tristeza</div>
-                    <div className="text-xs font-black text-[#CE82FF]">{averages_7d.sadness}</div>
+                    <div className="text-xs font-black text-[var(--brand-purple)]">
+                      {averages_7d.sadness}
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -310,10 +320,10 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
             <div className="p-3.5 rounded-3xl border-2 bg-card space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                  <Activity className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                   Médias (Últimos 30 dias)
                 </span>
-                <span className="text-[10px] font-bold text-[#1CB0F6] bg-[#1CB0F6]/10 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold text-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] px-2 py-0.5 rounded-full">
                   30d
                 </span>
               </div>
@@ -321,23 +331,33 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
                 <div className="grid grid-cols-5 gap-1 text-center">
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Humor</div>
-                    <div className="text-xs font-black text-[#58CC02]">{averages_30d.mood}</div>
+                    <div className="text-xs font-black text-[var(--brand-green)]">
+                      {averages_30d.mood}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Estresse</div>
-                    <div className="text-xs font-black text-[#FF9600]">{averages_30d.stress}</div>
+                    <div className="text-xs font-black text-[var(--accent)]">
+                      {averages_30d.stress}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Ansiedade</div>
-                    <div className="text-xs font-black text-[#FF4B4B]">{averages_30d.anxiety}</div>
+                    <div className="text-xs font-black text-[var(--brand-red)]">
+                      {averages_30d.anxiety}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Sono</div>
-                    <div className="text-xs font-black text-[#1CB0F6]">{averages_30d.sleep}</div>
+                    <div className="text-xs font-black text-[var(--brand-blue)]">
+                      {averages_30d.sleep}
+                    </div>
                   </div>
                   <div className="p-1.5 rounded-lg bg-muted/40">
                     <div className="text-[9px] font-bold text-muted-foreground">Tristeza</div>
-                    <div className="text-xs font-black text-[#CE82FF]">{averages_30d.sadness}</div>
+                    <div className="text-xs font-black text-[var(--brand-purple)]">
+                      {averages_30d.sadness}
+                    </div>
                   </div>
                 </div>
               ) : (
@@ -353,7 +373,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h4 className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-[#CE82FF]" />
+                  <TrendingUp className="w-4 h-4 text-[var(--brand-purple)]" />
                   Gráfico de Linha ao Longo do Tempo
                 </h4>
                 <p className="text-[11px] text-muted-foreground">
@@ -453,7 +473,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
                 {evaluations.map((ev) => (
                   <div
                     key={ev.id}
-                    className="p-3 rounded-2xl border bg-card flex items-center justify-between text-xs gap-2 hover:border-[#CE82FF]/40 transition-colors"
+                    className="p-3 rounded-2xl border bg-card flex items-center justify-between text-xs gap-2 hover:border-[color-mix(in_srgb,var(--brand-purple)_40%,transparent)] transition-colors"
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-2">
@@ -482,7 +502,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
                             content: ev.mental_triggers,
                           })
                         }
-                        className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[#CE82FF]/10 text-[#CE82FF] hover:bg-[#CE82FF]/20 transition-colors shrink-0"
+                        className="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] text-[var(--brand-purple)] hover:bg-[color-mix(in_srgb,var(--brand-purple)_20%,transparent)] transition-colors shrink-0"
                       >
                         Ver Notas
                       </button>
@@ -501,7 +521,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                <BookOpen className="w-4 h-4 text-[#58CC02]" />
+                <BookOpen className="w-4 h-4 text-[var(--brand-green)]" />
                 Entradas do Diário Emocional ({journals.length})
               </h4>
               <p className="text-[11px] text-muted-foreground">
@@ -526,10 +546,10 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
               {journals.map((j) => (
                 <div
                   key={j.id}
-                  className="p-4 rounded-3xl border-2 bg-card space-y-2 hover:border-[#58CC02]/40 transition-colors"
+                  className="p-4 rounded-3xl border-2 bg-card space-y-2 hover:border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] transition-colors"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#58CC02]/10 text-[#58CC02] text-[10px] font-black">
+                    <span className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] text-[10px] font-black">
                       <BookOpen className="w-3 h-3" /> Diário
                     </span>
                     <span className="text-xs font-extrabold text-muted-foreground">
@@ -552,7 +572,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
                           isHtml: true,
                         })
                       }
-                      className="text-[11px] font-bold text-[#1CB0F6] hover:underline"
+                      className="text-[11px] font-bold text-[var(--brand-blue)] hover:underline"
                     >
                       Ler entrada completa →
                     </button>
@@ -570,7 +590,7 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
           <div className="flex items-center justify-between">
             <div>
               <h4 className="text-xs font-black uppercase text-muted-foreground tracking-wider flex items-center gap-1.5">
-                <Zap className="w-4 h-4 text-[#1CB0F6]" />
+                <Zap className="w-4 h-4 text-[var(--brand-blue)]" />
                 Linha do Tempo de Acontecimentos ({events.length})
               </h4>
               <p className="text-[11px] text-muted-foreground">
@@ -593,9 +613,9 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
               {events.map((e) => (
                 <div
                   key={e.id}
-                  className="p-3.5 rounded-2xl border bg-card flex items-start gap-3 hover:border-[#1CB0F6]/40 transition-colors"
+                  className="p-3.5 rounded-2xl border bg-card flex items-start gap-3 hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors"
                 >
-                  <div className="w-8 h-8 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center shrink-0 mt-0.5">
                     <Zap className="w-4 h-4" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -616,8 +636,8 @@ export function PatientMenteView({ data, loading }: PatientMenteViewProps) {
       )}
 
       {/* Nota de rodapé da Mente (conforme especificação da regra 2) */}
-      <div className="p-3 rounded-2xl bg-[#CE82FF]/10 border border-[#CE82FF]/30 text-[11px] text-[#8e3ec2] dark:text-[#CE82FF] font-semibold flex items-center gap-2">
-        <Lock className="w-4 h-4 shrink-0 text-[#CE82FF]" />
+      <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-purple)_30%,transparent)] text-[11px] text-[color-mix(in_srgb,var(--brand-purple)_75%,black)] dark:text-[var(--brand-purple)] font-semibold flex items-center gap-2">
+        <Lock className="w-4 h-4 shrink-0 text-[var(--brand-purple)]" />
         <span>Somente leitura — o paciente pode revogar este acesso a qualquer momento.</span>
       </div>
 

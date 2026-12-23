@@ -86,7 +86,7 @@ export const ProfessionalRouteGuard: React.FC<ProfessionalRouteGuardProps> = ({ 
   if (timedOut) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4 p-6 text-center max-w-md mx-auto animate-fade-in">
-        <div className="w-16 h-16 rounded-3xl bg-[#1CB0F6]/15 flex items-center justify-center text-[#1CB0F6] border-2 border-[#1CB0F6]/30 shadow-sm">
+        <div className="w-16 h-16 rounded-3xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] flex items-center justify-center text-[var(--brand-blue)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] shadow-sm">
           <AlertCircle className="w-8 h-8" strokeWidth={2.5} />
         </div>
         <h3 className="text-xl font-black text-foreground">Tempo de verificação esgotado</h3>
@@ -99,7 +99,7 @@ export const ProfessionalRouteGuard: React.FC<ProfessionalRouteGuardProps> = ({ 
             setLoading(true)
             setRetryCount((prev) => prev + 1)
           }}
-          className="bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 rounded-2xl font-black text-sm gap-2 mt-2 px-6 h-12 shadow-sm"
+          className="bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 rounded-2xl font-black text-sm gap-2 mt-2 px-6 h-12 shadow-sm"
         >
           <RefreshCw className="w-4 h-4" strokeWidth={2.5} />
           Tentar novamente
@@ -111,7 +111,7 @@ export const ProfessionalRouteGuard: React.FC<ProfessionalRouteGuardProps> = ({ 
   if (authLoading || loading) {
     return (
       <div className="flex flex-col items-center justify-center min-h-[60vh] gap-4">
-        <Loader2 className="w-10 h-10 animate-spin text-[#1CB0F6]" />
+        <Loader2 className="w-10 h-10 animate-spin text-[var(--brand-blue)]" />
         <p className="text-sm text-muted-foreground font-black animate-pulse">
           Verificando credenciais profissionais...
         </p>

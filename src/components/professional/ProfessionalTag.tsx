@@ -44,7 +44,7 @@ export function ProfessionalTag({ createdBy, className, fallbackName }: Professi
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-[#1CB0F6] border-b-2 border-[#147eb0] shadow-sm select-none shrink-0',
+        'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold text-white bg-[var(--brand-blue)] border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] shadow-sm select-none shrink-0',
         className,
       )}
       title={`Prescrito por ${name}`}

@@ -53,13 +53,13 @@ interface ConsentScopeModalProps {
 
 const SCOPE_ICONS: Record<string, React.ReactNode> = {
   prontuario_geral: <HeartPulse className="w-4 h-4 text-emerald-500" />,
-  tarefas: <Activity className="w-4 h-4 text-[#58CC02]" />,
-  mente: <Brain className="w-4 h-4 text-[#CE82FF]" />,
+  tarefas: <Activity className="w-4 h-4 text-[var(--brand-green)]" />,
+  mente: <Brain className="w-4 h-4 text-[var(--brand-purple)]" />,
   nutricao: <Utensils className="w-4 h-4 text-orange-500" />,
   exercicios: <Dumbbell className="w-4 h-4 text-blue-500" />,
   raio_x: <Scan className="w-4 h-4 text-cyan-500" />,
   financas: <DollarSign className="w-4 h-4 text-amber-500" />,
-  estudos: <GraduationCap className="w-4 h-4 text-[#1CB0F6]" />,
+  estudos: <GraduationCap className="w-4 h-4 text-[var(--brand-blue)]" />,
   historico_social: <FileText className="w-4 h-4 text-rose-500" />,
 }
 
@@ -121,9 +121,9 @@ export function ConsentScopeModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg rounded-3xl border-2 p-0 gap-0 overflow-hidden shadow-2xl">
         {/* Cabeçalho Pro Azul */}
-        <DialogHeader className="p-5 sm:p-6 pb-4 bg-[#1CB0F6]/10 border-b">
+        <DialogHeader className="p-5 sm:p-6 pb-4 bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-b">
           <div className="flex items-start gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6] text-white flex items-center justify-center font-black text-lg shadow-sm shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[var(--brand-blue)] text-white flex items-center justify-center font-black text-lg shadow-sm shrink-0">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
@@ -131,7 +131,7 @@ export function ConsentScopeModal({
                 <DialogTitle className="text-lg font-black text-foreground">
                   {mode === 'accept' ? 'Aceitar Convite Profissional' : 'Gerenciar Consentimento'}
                 </DialogTitle>
-                <Badge className="bg-[#1CB0F6] text-white text-[10px] font-extrabold uppercase">
+                <Badge className="bg-[var(--brand-blue)] text-white text-[10px] font-extrabold uppercase">
                   {mode === 'accept' ? 'Convite' : 'Vínculo Ativo'}
                 </Badge>
               </div>
@@ -152,7 +152,7 @@ export function ConsentScopeModal({
                 Profissional Solicitante
               </span>
               <div className="flex items-center gap-1 text-[11px] text-muted-foreground font-semibold">
-                <Calendar className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <Calendar className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 <span>
                   {mode === 'accept' ? 'Enviado em ' : 'Conectado desde '}
                   {safeFormatDate(link.created_at)}
@@ -172,7 +172,7 @@ export function ConsentScopeModal({
 
             <div className="pt-2 border-t grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               <div className="flex items-center gap-1.5">
-                <Stethoscope className="w-3.5 h-3.5 text-[#1CB0F6] shrink-0" />
+                <Stethoscope className="w-3.5 h-3.5 text-[var(--brand-blue)] shrink-0" />
                 <span className="font-bold text-foreground">
                   {link.professional_profession || 'Profissional da Saúde'}
                 </span>
@@ -180,7 +180,7 @@ export function ConsentScopeModal({
 
               {link.professional_register && (
                 <div className="flex items-center gap-1.5 text-muted-foreground">
-                  <Award className="w-3.5 h-3.5 text-[#58CC02] shrink-0" />
+                  <Award className="w-3.5 h-3.5 text-[var(--brand-green)] shrink-0" />
                   <span>
                     Reg: <strong className="text-foreground">{link.professional_register}</strong>
                   </span>
@@ -207,10 +207,10 @@ export function ConsentScopeModal({
           </div>
 
           {/* Atendimento Multidisciplinar (Opt-in do Paciente) */}
-          <div className="p-4 rounded-2xl border-2 border-[#CE82FF]/40 bg-[#CE82FF]/5 space-y-2.5">
+          <div className="p-4 rounded-2xl border-2 border-[color-mix(in_srgb,var(--brand-purple)_40%,transparent)] bg-[color-mix(in_srgb,var(--brand-purple)_5%,transparent)] space-y-2.5">
             <div className="flex items-start justify-between gap-3">
               <div className="flex items-start gap-2.5">
-                <div className="w-9 h-9 rounded-xl bg-[#CE82FF] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
+                <div className="w-9 h-9 rounded-xl bg-[var(--brand-purple)] text-white flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
                   <Users2 className="w-4 h-4" />
                 </div>
                 <div className="min-w-0">
@@ -220,7 +220,7 @@ export function ConsentScopeModal({
                     </span>
                     <Badge
                       variant="outline"
-                      className="text-[9px] font-black border-[#CE82FF]/40 text-[#CE82FF] uppercase"
+                      className="text-[9px] font-black border-[color-mix(in_srgb,var(--brand-purple)_40%,transparent)] text-[var(--brand-purple)] uppercase"
                     >
                       Opt-in
                     </Badge>
@@ -242,7 +242,7 @@ export function ConsentScopeModal({
             </div>
 
             {allowMultidisciplinary && (
-              <div className="pt-2 border-t border-[#CE82FF]/20 flex items-center gap-2 text-[11px] font-bold text-[#CE82FF]">
+              <div className="pt-2 border-t border-[color-mix(in_srgb,var(--brand-purple)_20%,transparent)] flex items-center gap-2 text-[11px] font-bold text-[var(--brand-purple)]">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>
                   Visibilidade cruzada ativada para toda a sua equipe de profissionais vinculados!
@@ -255,14 +255,14 @@ export function ConsentScopeModal({
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-xs font-black uppercase text-foreground tracking-wider">
-                <ShieldCheck className="w-4 h-4 text-[#58CC02]" />
+                <ShieldCheck className="w-4 h-4 text-[var(--brand-green)]" />
                 <span>Áreas Compartilhadas com este Profissional</span>
               </div>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   onClick={selectAll}
-                  className="text-[11px] font-bold text-[#1CB0F6] hover:underline"
+                  className="text-[11px] font-bold text-[var(--brand-blue)] hover:underline"
                 >
                   Todas
                 </button>
@@ -310,7 +310,7 @@ export function ConsentScopeModal({
                             className={cn(
                               'p-3 sm:p-3.5 rounded-2xl border-2 transition-all cursor-pointer flex items-start justify-between gap-3',
                               isSelected
-                                ? 'border-[#1CB0F6] bg-[#1CB0F6]/5 shadow-xs'
+                                ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] shadow-xs'
                                 : 'border-border bg-card hover:bg-muted/30',
                             )}
                           >
@@ -426,8 +426,8 @@ export function ConsentScopeModal({
             disabled={!hasAnySelected || isSubmitting}
             className={`rounded-2xl font-black text-xs h-11 px-6 text-white border-b-4 active:border-b-0 active:translate-y-1 transition-all flex-1 sm:flex-initial ${
               mode === 'accept'
-                ? 'bg-[#58CC02] hover:bg-[#46a302] border-[#46a302]'
-                : 'bg-[#1CB0F6] hover:bg-[#1899d6] border-[#147eb0]'
+                ? 'bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                : 'bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
             } disabled:opacity-50 disabled:pointer-events-none`}
           >
             {isSubmitting

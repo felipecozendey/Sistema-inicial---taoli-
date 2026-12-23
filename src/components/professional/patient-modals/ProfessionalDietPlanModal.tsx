@@ -98,7 +98,7 @@ export function ProfessionalDietPlanModal({
       <DialogContent className="max-w-md rounded-3xl">
         <DialogHeader>
           <div className="flex items-center gap-2 mb-1">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[#1CB0F6]">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black text-white bg-[var(--brand-blue)]">
               <Stethoscope className="w-3 h-3" />
               Prescrição
             </span>
@@ -141,7 +141,7 @@ export function ProfessionalDietPlanModal({
           <Button
             onClick={handleSubmit}
             disabled={saving}
-            className="w-full py-6 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white font-extrabold border-b-4 border-[#147eb0] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-5 h-5 mr-2" strokeWidth={3} />
             {saving ? 'Salvando...' : editPlan ? 'Salvar Refeição' : 'Prescrever Refeição'}

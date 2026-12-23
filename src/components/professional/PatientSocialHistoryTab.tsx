@@ -28,7 +28,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
   if (loading) {
     return (
       <div className="py-12 text-center space-y-2">
-        <div className="w-8 h-8 rounded-full border-2 border-[#58CC02] border-t-transparent animate-spin mx-auto" />
+        <div className="w-8 h-8 rounded-full border-2 border-[var(--brand-green)] border-t-transparent animate-spin mx-auto" />
         <p className="text-xs font-bold text-muted-foreground">
           Carregando histórico do paciente nos seus grupos...
         </p>
@@ -52,7 +52,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
   if (!hasAnyActivity) {
     return (
       <div className="p-8 rounded-3xl border-2 bg-card text-center space-y-2">
-        <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mx-auto text-xl">
+        <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mx-auto text-xl">
           🌱
         </div>
         <h4 className="text-sm font-black text-foreground">Sem histórico nos seus grupos</h4>
@@ -69,10 +69,10 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
         <div className="p-3 rounded-2xl border-2 bg-card">
           <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-            <Users className="w-3.5 h-3.5 text-[#58CC02]" />
+            <Users className="w-3.5 h-3.5 text-[var(--brand-green)]" />
             Seus Grupos
           </div>
-          <div className="text-lg font-black text-[#58CC02] mt-0.5">{groups.length}</div>
+          <div className="text-lg font-black text-[var(--brand-green)] mt-0.5">{groups.length}</div>
           <span className="text-[10px] text-muted-foreground font-semibold">
             {groups.filter((g) => g.membership_status === 'member').length} ativo(s)
           </span>
@@ -80,10 +80,10 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
 
         <div className="p-3 rounded-2xl border-2 bg-card">
           <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-            <Tag className="w-3.5 h-3.5 text-[#CE82FF]" />
+            <Tag className="w-3.5 h-3.5 text-[var(--brand-purple)]" />
             Tags Recebidas
           </div>
-          <div className="text-lg font-black text-[#CE82FF] mt-0.5">{tags.length}</div>
+          <div className="text-lg font-black text-[var(--brand-purple)] mt-0.5">{tags.length}</div>
           <span className="text-[10px] text-muted-foreground font-semibold">
             {tags.filter((t) => !t.is_expired).length} vigente(s)
           </span>
@@ -91,10 +91,10 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
 
         <div className="p-3 rounded-2xl border-2 bg-card">
           <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-            <MessageSquare className="w-3.5 h-3.5 text-[#1CB0F6]" />
+            <MessageSquare className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
             Posts Realizados
           </div>
-          <div className="text-lg font-black text-[#1CB0F6] mt-0.5">{posts.length}</div>
+          <div className="text-lg font-black text-[var(--brand-blue)] mt-0.5">{posts.length}</div>
           <span className="text-[10px] text-muted-foreground font-semibold">
             {posts.filter((p) => p.is_deleted).length} apagado(s)
           </span>
@@ -119,7 +119,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
           onClick={() => setSection('all')}
           className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
             section === 'all'
-              ? 'bg-[#58CC02] text-white border-[#58CC02] font-black'
+              ? 'bg-[var(--brand-green)] text-white border-[var(--brand-green)] font-black'
               : 'bg-card text-muted-foreground hover:bg-muted'
           }`}
         >
@@ -130,7 +130,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
           onClick={() => setSection('groups')}
           className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
             section === 'groups'
-              ? 'bg-[#58CC02] text-white border-[#58CC02] font-black'
+              ? 'bg-[var(--brand-green)] text-white border-[var(--brand-green)] font-black'
               : 'bg-card text-muted-foreground hover:bg-muted'
           }`}
         >
@@ -141,7 +141,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
           onClick={() => setSection('tags')}
           className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
             section === 'tags'
-              ? 'bg-[#58CC02] text-white border-[#58CC02] font-black'
+              ? 'bg-[var(--brand-green)] text-white border-[var(--brand-green)] font-black'
               : 'bg-card text-muted-foreground hover:bg-muted'
           }`}
         >
@@ -152,7 +152,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
           onClick={() => setSection('posts')}
           className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
             section === 'posts'
-              ? 'bg-[#58CC02] text-white border-[#58CC02] font-black'
+              ? 'bg-[var(--brand-green)] text-white border-[var(--brand-green)] font-black'
               : 'bg-card text-muted-foreground hover:bg-muted'
           }`}
         >
@@ -163,7 +163,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
           onClick={() => setSection('moderation')}
           className={`px-3 py-1.5 rounded-xl border transition-all cursor-pointer ${
             section === 'moderation'
-              ? 'bg-[#58CC02] text-white border-[#58CC02] font-black'
+              ? 'bg-[var(--brand-green)] text-white border-[var(--brand-green)] font-black'
               : 'bg-card text-muted-foreground hover:bg-muted'
           }`}
         >
@@ -175,7 +175,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
       {(section === 'all' || section === 'groups') && (
         <div className="space-y-3">
           <h4 className="text-xs font-black uppercase text-muted-foreground flex items-center gap-1.5 tracking-wider">
-            <Users className="w-4 h-4 text-[#58CC02]" />
+            <Users className="w-4 h-4 text-[var(--brand-green)]" />
             Grupos do Profissional ({groups.length})
           </h4>
 
@@ -196,12 +196,12 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
                         {group.name}
                       </h5>
                       {membership_status === 'member' && (
-                        <Badge className="bg-[#58CC02] text-white text-[10px] font-black uppercase px-2 py-0.2 rounded-full">
+                        <Badge className="bg-[var(--brand-green)] text-white text-[10px] font-black uppercase px-2 py-0.2 rounded-full">
                           Ativo
                         </Badge>
                       )}
                       {membership_status === 'pending' && (
-                        <Badge className="bg-[#FFC800] text-black text-[10px] font-black uppercase px-2 py-0.2 rounded-full">
+                        <Badge className="bg-[var(--brand-amber)] text-black text-[10px] font-black uppercase px-2 py-0.2 rounded-full">
                           Pendente
                         </Badge>
                       )}
@@ -235,7 +235,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
                         <Lock className="w-3 h-3" /> Grupo Fechado
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1 text-[#1CB0F6]">
+                      <span className="flex items-center gap-1 text-[var(--brand-blue)]">
                         <Globe className="w-3 h-3" /> Grupo Aberto
                       </span>
                     )}
@@ -251,7 +251,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
       {(section === 'all' || section === 'tags') && (
         <div className="space-y-3">
           <h4 className="text-xs font-black uppercase text-muted-foreground flex items-center gap-1.5 tracking-wider">
-            <Tag className="w-4 h-4 text-[#CE82FF]" />
+            <Tag className="w-4 h-4 text-[var(--brand-purple)]" />
             Tags Concedidas ao Paciente ({tags.length})
           </h4>
 
@@ -296,7 +296,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
                         Expira em {safeFormatDate(tag.expires_at)}
                       </span>
                     ) : (
-                      <span className="text-[10px] font-black text-[#58CC02]">
+                      <span className="text-[10px] font-black text-[var(--brand-green)]">
                         Vigente permanente
                       </span>
                     )}
@@ -312,7 +312,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
       {(section === 'all' || section === 'posts') && (
         <div className="space-y-3">
           <h4 className="text-xs font-black uppercase text-muted-foreground flex items-center gap-1.5 tracking-wider">
-            <MessageSquare className="w-4 h-4 text-[#1CB0F6]" />
+            <MessageSquare className="w-4 h-4 text-[var(--brand-blue)]" />
             Publicações do Paciente nos Seus Grupos ({posts.length})
           </h4>
 
@@ -330,7 +330,7 @@ export function PatientSocialHistoryTab({ data, loading }: PatientSocialHistoryT
                   }`}
                 >
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-extrabold text-[#1CB0F6]">
+                    <span className="font-extrabold text-[var(--brand-blue)]">
                       {post.group?.name || 'Seu grupo'}
                     </span>
                     <div className="flex items-center gap-1.5">

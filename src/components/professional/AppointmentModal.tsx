@@ -179,7 +179,7 @@ export function AppointmentModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-full sm:max-w-md rounded-3xl border-2 p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
         <DialogHeader>
-          <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center mb-1">
             <Calendar className="w-6 h-6" />
           </div>
           <DialogTitle className="text-xl font-black text-foreground">
@@ -222,7 +222,7 @@ export function AppointmentModal({
                 className="pl-9 pr-9 rounded-2xl border-2 h-11 text-xs font-bold"
               />
               {selectedPatient && (
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[#58CC02] text-white flex items-center justify-center">
+                <div className="absolute right-3 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-[var(--brand-green)] text-white flex items-center justify-center">
                   <Check className="w-3 h-3 stroke-[3]" />
                 </div>
               )}
@@ -251,7 +251,7 @@ export function AppointmentModal({
                         onClick={() => handleSelectPatient(p)}
                         className="w-full text-left p-2.5 rounded-xl hover:bg-muted/80 transition-colors flex items-center gap-2.5 cursor-pointer"
                       >
-                        <div className="w-8 h-8 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] font-black text-xs flex items-center justify-center shrink-0">
+                        <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] font-black text-xs flex items-center justify-center shrink-0">
                           {initial}
                         </div>
                         <div className="min-w-0 flex-1">
@@ -262,7 +262,7 @@ export function AppointmentModal({
                                 Offline
                               </span>
                             ) : (
-                              <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase bg-[#58CC02]/15 text-[#58CC02] border border-[#58CC02]/30">
+                              <span className="px-1.5 py-0.2 rounded-full text-[8px] font-black uppercase bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
                                 Online
                               </span>
                             )}
@@ -282,7 +282,7 @@ export function AppointmentModal({
             {selectedPatient && (
               <div className="p-2.5 rounded-2xl bg-muted/30 border flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2 min-w-0">
-                  <div className="w-6 h-6 rounded-lg bg-[#1CB0F6] text-white flex items-center justify-center text-[10px] font-black">
+                  <div className="w-6 h-6 rounded-lg bg-[var(--brand-blue)] text-white flex items-center justify-center text-[10px] font-black">
                     {(selectedPatient.patient_name || 'P')[0].toUpperCase()}
                   </div>
                   <span className="font-black text-foreground truncate">
@@ -298,7 +298,7 @@ export function AppointmentModal({
                   ) : (
                     <Badge
                       variant="outline"
-                      className="text-[9px] border-[#58CC02]/40 text-[#58CC02]"
+                      className="text-[9px] border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] text-[var(--brand-green)]"
                     >
                       Online
                     </Badge>
@@ -355,7 +355,7 @@ export function AppointmentModal({
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <Label className="text-xs font-bold text-foreground flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 Local de Atendimento
               </Label>
               {professionalLocations.length === 0 && (
@@ -367,7 +367,7 @@ export function AppointmentModal({
             <select
               value={locationName}
               onChange={(e) => setLocationName(e.target.value)}
-              className="w-full rounded-2xl border-2 bg-card text-xs font-bold text-foreground h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[#1CB0F6]"
+              className="w-full rounded-2xl border-2 bg-card text-xs font-bold text-foreground h-11 px-3 focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
             >
               <option value="none">Sem local definido (Online / Geral)</option>
               {professionalLocations.map((loc) => (
@@ -382,7 +382,7 @@ export function AppointmentModal({
           <div className="p-3 rounded-2xl border-2 bg-muted/20 flex items-center justify-between gap-3">
             <div className="space-y-0.5 min-w-0">
               <div className="text-xs font-black text-foreground flex items-center gap-1.5">
-                <Bell className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <Bell className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 <span>Lembrete na sua Agenda</span>
               </div>
               <p className="text-[11px] text-muted-foreground leading-tight">
@@ -420,7 +420,7 @@ export function AppointmentModal({
             <Button
               type="submit"
               disabled={saving || !selectedPatient}
-              className="rounded-2xl h-11 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all disabled:opacity-50"
+              className="rounded-2xl h-11 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all disabled:opacity-50"
             >
               {saving
                 ? 'Salvando...'

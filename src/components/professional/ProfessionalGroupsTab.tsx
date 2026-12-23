@@ -55,10 +55,10 @@ export function ProfessionalGroupsTab() {
         <div>
           <div className="flex items-center gap-2">
             <h3 className="font-black text-lg text-foreground flex items-center gap-2">
-              <Users className="w-5 h-5 text-[#58CC02]" />
+              <Users className="w-5 h-5 text-[var(--brand-green)]" />
               Grupos Pro do Consultório
             </h3>
-            <Badge className="bg-[#58CC02] text-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
+            <Badge className="bg-[var(--brand-green)] text-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
               Exclusivo Pro
             </Badge>
           </div>
@@ -70,7 +70,7 @@ export function ProfessionalGroupsTab() {
 
         <Button
           onClick={() => setCreateGroupOpen(true)}
-          className="rounded-2xl h-11 px-5 font-black bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white shadow-sm flex items-center gap-2 cursor-pointer active:translate-y-0.5 shrink-0"
+          className="rounded-2xl h-11 px-5 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white shadow-sm flex items-center gap-2 cursor-pointer active:translate-y-0.5 shrink-0"
         >
           <Plus className="w-4 h-4" />
           <span>Novo Grupo</span>
@@ -91,12 +91,12 @@ export function ProfessionalGroupsTab() {
       {/* Groups Grid */}
       {loadingGroups ? (
         <div className="py-14 text-center space-y-2">
-          <Loader2 className="w-8 h-8 text-[#58CC02] animate-spin mx-auto" />
+          <Loader2 className="w-8 h-8 text-[var(--brand-green)] animate-spin mx-auto" />
           <p className="text-xs font-bold text-muted-foreground">Carregando seus grupos Pro...</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="p-8 sm:p-12 rounded-3xl border-2 bg-card text-center space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mx-auto text-2xl">
+          <div className="w-14 h-14 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mx-auto text-2xl">
             🌱
           </div>
           <div className="space-y-1">
@@ -111,7 +111,7 @@ export function ProfessionalGroupsTab() {
           {!searchQuery && (
             <Button
               onClick={() => setCreateGroupOpen(true)}
-              className="rounded-2xl h-10 px-5 font-black bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white text-xs cursor-pointer active:translate-y-0.5 mx-auto"
+              className="rounded-2xl h-10 px-5 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white text-xs cursor-pointer active:translate-y-0.5 mx-auto"
             >
               Criar meu primeiro grupo
             </Button>
@@ -123,10 +123,10 @@ export function ProfessionalGroupsTab() {
             <div
               key={group.id}
               onClick={() => setSelectedGroupId(group.id)}
-              className="bg-card rounded-3xl border-2 overflow-hidden shadow-xs hover:border-[#58CC02] hover:shadow-md transition-all cursor-pointer flex flex-col group"
+              className="bg-card rounded-3xl border-2 overflow-hidden shadow-xs hover:border-[var(--brand-green)] hover:shadow-md transition-all cursor-pointer flex flex-col group"
             >
               {/* Cover */}
-              <div className="h-28 w-full bg-gradient-to-r from-[#58CC02]/20 via-[#1CB0F6]/20 to-[#CE82FF]/20 relative">
+              <div className="h-28 w-full bg-gradient-to-r from-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] via-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] to-[color-mix(in_srgb,var(--brand-purple)_20%,transparent)] relative">
                 {group.cover_url ? (
                   <img
                     src={group.cover_url}
@@ -134,7 +134,7 @@ export function ProfessionalGroupsTab() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                   />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center text-[#58CC02]">
+                  <div className="w-full h-full flex items-center justify-center text-[var(--brand-green)]">
                     <Users className="w-10 h-10 opacity-70" />
                   </div>
                 )}
@@ -152,7 +152,7 @@ export function ProfessionalGroupsTab() {
                       </>
                     ) : (
                       <>
-                        <Globe className="w-3 h-3 text-[#1CB0F6]" />
+                        <Globe className="w-3 h-3 text-[var(--brand-blue)]" />
                         <span>Aberto</span>
                       </>
                     )}
@@ -164,10 +164,10 @@ export function ProfessionalGroupsTab() {
               <div className="p-4 flex-1 flex flex-col justify-between space-y-3">
                 <div className="space-y-1">
                   <div className="flex items-center gap-1.5 flex-wrap">
-                    <h4 className="font-extrabold text-sm sm:text-base text-foreground group-hover:text-[#58CC02] transition-colors line-clamp-1">
+                    <h4 className="font-extrabold text-sm sm:text-base text-foreground group-hover:text-[var(--brand-green)] transition-colors line-clamp-1">
                       {group.name}
                     </h4>
-                    <Badge className="bg-[#CE82FF] text-white text-[9px] font-black uppercase px-1.5 py-0.2 rounded-md flex items-center gap-0.5 shrink-0">
+                    <Badge className="bg-[var(--brand-purple)] text-white text-[9px] font-black uppercase px-1.5 py-0.2 rounded-md flex items-center gap-0.5 shrink-0">
                       <Crown className="w-2.5 h-2.5" /> Dono
                     </Badge>
                   </div>
@@ -181,10 +181,10 @@ export function ProfessionalGroupsTab() {
 
                 <div className="pt-2 border-t flex items-center justify-between text-[11px] font-bold text-muted-foreground">
                   <span className="flex items-center gap-1">
-                    <Users className="w-3.5 h-3.5 text-[#58CC02]" />
+                    <Users className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                     {group.members_count || 1} membro(s)
                   </span>
-                  <span className="text-[#1CB0F6] flex items-center gap-0.5 group-hover:underline">
+                  <span className="text-[var(--brand-blue)] flex items-center gap-0.5 group-hover:underline">
                     <Sparkles className="w-3 h-3" /> Abrir painel
                   </span>
                 </div>

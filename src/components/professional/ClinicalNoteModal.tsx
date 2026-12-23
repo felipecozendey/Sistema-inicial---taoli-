@@ -94,7 +94,7 @@ export function ClinicalNoteModal({
       <DialogContent className="w-[95vw] max-w-lg rounded-3xl border-2 p-5 sm:p-6 shadow-2xl overflow-y-auto max-h-[92vh]">
         <DialogHeader className="text-left space-y-1.5">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
               <FileText className="w-6 h-6" />
             </div>
             <div className="min-w-0 flex-1">
@@ -134,7 +134,7 @@ export function ClinicalNoteModal({
               placeholder="Registro de prontuário: queixas, evolução, conduta, observações..."
               rows={7}
               required
-              className="rounded-2xl border-2 text-xs font-mono sm:font-sans leading-relaxed resize-y min-h-[140px] focus:ring-2 focus:ring-[#58CC02]"
+              className="rounded-2xl border-2 text-xs font-mono sm:font-sans leading-relaxed resize-y min-h-[140px] focus:ring-2 focus:ring-[var(--brand-green)]"
               disabled={saving}
             />
           </div>
@@ -146,7 +146,7 @@ export function ClinicalNoteModal({
               checked={isMultidisciplinary}
               onCheckedChange={(c) => setIsMultidisciplinary(Boolean(c))}
               disabled={saving}
-              className="mt-0.5 data-[state=checked]:bg-[#58CC02] data-[state=checked]:border-[#58CC02]"
+              className="mt-0.5 data-[state=checked]:bg-[var(--brand-green)] data-[state=checked]:border-[var(--brand-green)]"
             />
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -163,7 +163,7 @@ export function ClinicalNoteModal({
                     <button
                       type="button"
                       aria-label="Ajuda sobre entrada multidisciplinar"
-                      className="p-0.5 rounded-full text-muted-foreground hover:text-[#1CB0F6] hover:bg-muted focus:outline-none focus:ring-2 focus:ring-[#1CB0F6] transition-colors inline-flex items-center justify-center cursor-pointer"
+                      className="p-0.5 rounded-full text-muted-foreground hover:text-[var(--brand-blue)] hover:bg-muted focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)] transition-colors inline-flex items-center justify-center cursor-pointer"
                     >
                       <HelpCircle className="w-3.5 h-3.5" />
                     </button>
@@ -186,7 +186,7 @@ export function ClinicalNoteModal({
 
               <div className="text-[11px] text-muted-foreground mt-0.5 flex items-center gap-1">
                 {isMultidisciplinary ? (
-                  <span className="text-[#58CC02] font-bold flex items-center gap-1">
+                  <span className="text-[var(--brand-green)] font-bold flex items-center gap-1">
                     <Users2 className="w-3 h-3" /> Visível para a equipe multidisciplinar
                   </span>
                 ) : (
@@ -211,7 +211,7 @@ export function ClinicalNoteModal({
             <Button
               type="submit"
               disabled={saving || !content.trim()}
-              className="rounded-2xl h-11 px-5 font-black text-xs bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3c8c02] active:border-b-0 active:translate-y-1 transition-all shadow-md w-full sm:w-auto flex items-center justify-center gap-2"
+              className="rounded-2xl h-11 px-5 font-black text-xs bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all shadow-md w-full sm:w-auto flex items-center justify-center gap-2"
             >
               {saving ? (
                 <>

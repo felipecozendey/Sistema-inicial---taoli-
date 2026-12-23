@@ -156,7 +156,7 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="w-full max-w-lg rounded-3xl border-2 p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
         <DialogHeader>
-          <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center mb-1">
             <UserPlus className="w-6 h-6" />
           </div>
           <DialogTitle className="text-xl font-black text-foreground">
@@ -193,7 +193,7 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
               </Label>
               {checkingEmail && (
                 <span className="text-[10px] text-muted-foreground flex items-center gap-1">
-                  <Loader2 className="w-3 h-3 animate-spin text-[#1CB0F6]" />
+                  <Loader2 className="w-3 h-3 animate-spin text-[var(--brand-blue)]" />
                   Verificando...
                 </span>
               )}
@@ -348,14 +348,14 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
           <div className="space-y-2 pt-1 border-t">
             <div className="flex items-center justify-between">
               <Label className="text-xs font-bold text-foreground flex items-center gap-1.5">
-                <MapPin className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 Locais de Atendimento (Opcional)
               </Label>
               {professionalLocations.length > 0 && (
                 <button
                   type="button"
                   onClick={() => setClinicConfigModalOpen(true)}
-                  className="text-[11px] font-bold text-[#1CB0F6] hover:underline"
+                  className="text-[11px] font-bold text-[var(--brand-blue)] hover:underline"
                 >
                   Gerenciar locais
                 </button>
@@ -372,9 +372,9 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
                   size="sm"
                   variant="outline"
                   onClick={() => setClinicConfigModalOpen(true)}
-                  className="rounded-xl h-8 px-3 text-xs font-bold border-2 text-[#1CB0F6] hover:bg-[#1CB0F6]/10"
+                  className="rounded-xl h-8 px-3 text-xs font-bold border-2 text-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]"
                 >
-                  <Sparkles className="w-3.5 h-3.5 mr-1 text-[#1CB0F6]" />
+                  <Sparkles className="w-3.5 h-3.5 mr-1 text-[var(--brand-blue)]" />
                   Cadastrar locais de atendimento
                 </Button>
               </div>
@@ -398,7 +398,7 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
                       className={cn(
                         'px-2.5 py-1 rounded-xl text-[11px] font-bold border-2 transition-all flex items-center gap-1.5 active:scale-95 cursor-pointer',
                         isSelected
-                          ? 'bg-[#1CB0F6]/15 border-[#1CB0F6] text-foreground font-black shadow-xs'
+                          ? 'bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] border-[var(--brand-blue)] text-foreground font-black shadow-xs'
                           : 'bg-card border-border/80 text-muted-foreground hover:bg-muted',
                       )}
                     >
@@ -407,7 +407,9 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
                         style={{ backgroundColor: loc.color || '#1CB0F6' }}
                       />
                       <span>{loc.name}</span>
-                      {isSelected && <Check className="w-3 h-3 text-[#1CB0F6] stroke-[3]" />}
+                      {isSelected && (
+                        <Check className="w-3 h-3 text-[var(--brand-blue)] stroke-[3]" />
+                      )}
                     </button>
                   )
                 })}
@@ -442,7 +444,7 @@ export function CreateOfflinePatientModal({ open, onOpenChange }: CreateOfflineP
             <Button
               type="submit"
               disabled={!isFormValid || saving}
-              className="rounded-2xl h-11 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all w-full sm:w-auto cursor-pointer disabled:opacity-50"
+              className="rounded-2xl h-11 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all w-full sm:w-auto cursor-pointer disabled:opacity-50"
             >
               {saving ? 'Cadastrando...' : 'Cadastrar Paciente Offline'}
             </Button>
