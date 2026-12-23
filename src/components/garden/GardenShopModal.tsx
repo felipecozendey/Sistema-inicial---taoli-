@@ -39,12 +39,12 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl rounded-3xl p-0 overflow-hidden border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+      <DialogContent className="max-w-2xl rounded-3xl p-0 overflow-hidden border-2 border-b-4 border-border">
         {/* Header da Lojinha */}
-        <div className="bg-gradient-to-r from-[#58CC02]/20 via-emerald-500/15 to-[#1CB0F6]/20 p-6 border-b-2 border-border/80">
+        <div className="bg-gradient-to-r from-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] via-emerald-500/15 to-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] p-6 border-b-2 border-border/80">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <div className="w-12 h-12 rounded-2xl bg-[#58CC02] text-white flex items-center justify-center shadow-md border-b-4 border-[#46a302]">
+              <div className="w-12 h-12 rounded-2xl bg-[var(--brand-green)] text-white flex items-center justify-center shadow-md border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)]">
                 <ShoppingBag className="w-6 h-6" />
               </div>
               <div>
@@ -62,7 +62,7 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
               <Sparkles className="w-5 h-5 text-amber-500 animate-pulse" />
               <div>
                 <p className="text-[10px] uppercase font-bold text-muted-foreground">Seu Saldo</p>
-                <p className="text-lg font-black text-[#58CC02] leading-none">
+                <p className="text-lg font-black text-[var(--brand-green)] leading-none">
                   {state.points} <span className="text-xs text-muted-foreground">pts</span>
                 </p>
               </div>
@@ -80,7 +80,7 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
                   onClick={() => setActiveCategory(cat)}
                   className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl font-extrabold text-xs transition-all whitespace-nowrap border-b-2 ${
                     isActive
-                      ? 'bg-[#58CC02] text-white border-[#46a302] shadow-sm'
+                      ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)] shadow-sm'
                       : 'bg-white/80 dark:bg-card/80 text-muted-foreground hover:text-foreground border-transparent hover:bg-white dark:hover:bg-card'
                   }`}
                 >
@@ -103,7 +103,7 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
               return (
                 <div
                   key={item.key}
-                  className="group relative flex flex-col justify-between p-4 rounded-3xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] hover:border-[#58CC02]/80 transition-all shadow-sm hover:shadow"
+                  className="group relative flex flex-col justify-between p-4 rounded-3xl bg-card border-2 border-b-4 border-border hover:border-[color-mix(in_srgb,var(--brand-green)_80%,transparent)] transition-all shadow-sm hover:shadow"
                 >
                   <div className="flex items-start gap-3.5">
                     {/* Sprite Pixel Art */}
@@ -119,7 +119,7 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
                         {ownedCount > 0 && (
                           <Badge
                             variant="secondary"
-                            className="text-[10px] px-1.5 py-0 rounded-md font-extrabold bg-[#58CC02]/15 text-[#58CC02] border-0 shrink-0"
+                            className="text-[10px] px-1.5 py-0 rounded-md font-extrabold bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border-0 shrink-0"
                           >
                             Mochila: {ownedCount}
                           </Badge>
@@ -144,7 +144,7 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
                       disabled={!canAfford || isBuying}
                       className={`h-9 px-4 rounded-2xl font-black text-xs gap-1.5 transition-all shadow-sm ${
                         canAfford
-                          ? 'bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1'
+                          ? 'bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1'
                           : 'bg-muted text-muted-foreground border-b-2 border-transparent cursor-not-allowed'
                       }`}
                     >
@@ -169,7 +169,7 @@ export const GardenShopModal: React.FC<GardenShopModalProps> = ({ open, onOpenCh
         {/* Rodapé informativo */}
         <div className="p-4 bg-muted/40 border-t border-border flex items-center justify-between text-xs text-muted-foreground font-semibold">
           <span className="flex items-center gap-1.5">
-            <Check className="w-4 h-4 text-[#58CC02]" />
+            <Check className="w-4 h-4 text-[var(--brand-green)]" />
             Itens comprados vão para sua mochila e podem ser colocados e movidos quando quiser!
           </span>
           <Button

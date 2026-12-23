@@ -84,7 +84,7 @@ export function TagManager() {
               </button>
               <button
                 onClick={() => setDeleteId(tag.id)}
-                className="p-1.5 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors"
+                className="p-1.5 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
               </button>
@@ -152,7 +152,7 @@ export function TagManager() {
           <AlertDialogFooter>
             <AlertDialogCancel className="rounded-2xl font-bold">Cancelar</AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-2xl bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 font-bold"
+              className="rounded-2xl bg-[var(--brand-red)] text-white hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,transparent)] font-bold"
               onClick={() => {
                 if (deleteId) deleteTag(deleteId)
                 setDeleteId(null)

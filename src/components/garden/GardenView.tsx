@@ -53,11 +53,11 @@ export const GardenView: React.FC = () => {
   return (
     <div className="space-y-6 animate-in fade-in-50 duration-300">
       {/* Top Banner Gamification Card - Duolingo Design System */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#58CC02]/20 via-emerald-500/15 to-[#1CB0F6]/20 border-2 border-b-4 border-[#58CC02]/40 p-6 shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] via-emerald-500/15 to-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] p-6 shadow-sm">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             {/* Ícone Pixel Art da Fazendinha */}
-            <div className="w-16 h-16 rounded-3xl bg-[#58CC02] text-white flex items-center justify-center text-3xl shadow-md border-b-4 border-[#46a302] shrink-0">
+            <div className="w-16 h-16 rounded-3xl bg-[var(--brand-green)] text-white flex items-center justify-center text-3xl shadow-md border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] shrink-0">
               <svg
                 viewBox="0 0 24 24"
                 className="w-10 h-10"
@@ -77,7 +77,7 @@ export const GardenView: React.FC = () => {
                 <h2 className="text-2xl font-black tracking-tight text-foreground">
                   Fazendinha Pixel
                 </h2>
-                <Badge className="bg-[#58CC02] text-white hover:bg-[#58CC02] border-0 font-black px-2.5 py-0.5 rounded-full text-xs">
+                <Badge className="bg-[var(--brand-green)] text-white hover:bg-[var(--brand-green)] border-0 font-black px-2.5 py-0.5 rounded-full text-xs">
                   Nível {state.level}
                 </Badge>
               </div>
@@ -93,7 +93,9 @@ export const GardenView: React.FC = () => {
               <Sparkles className="w-5 h-5 text-amber-500 animate-pulse" />
               <div>
                 <p className="text-[10px] uppercase font-bold text-muted-foreground">Pontos</p>
-                <p className="text-lg font-black text-[#58CC02] leading-none">{state.points}</p>
+                <p className="text-lg font-black text-[var(--brand-green)] leading-none">
+                  {state.points}
+                </p>
               </div>
             </div>
 
@@ -110,7 +112,7 @@ export const GardenView: React.FC = () => {
 
             {/* Itens Colocados pill */}
             <div className="flex items-center gap-2 px-4 py-2 bg-white dark:bg-card rounded-2xl border-2 border-b-4 border-border shadow-sm">
-              <Package className="w-5 h-5 text-[#1CB0F6]" />
+              <Package className="w-5 h-5 text-[var(--brand-blue)]" />
               <div>
                 <p className="text-[10px] uppercase font-bold text-muted-foreground">Ornamentos</p>
                 <p className="text-lg font-black text-foreground leading-none">
@@ -123,7 +125,7 @@ export const GardenView: React.FC = () => {
             <Button
               type="button"
               onClick={() => setShopOpen(true)}
-              className="rounded-2xl bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 font-black text-xs h-11 px-4 shadow-sm gap-2 transition-all ml-auto md:ml-0"
+              className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 font-black text-xs h-11 px-4 shadow-sm gap-2 transition-all ml-auto md:ml-0"
             >
               <ShoppingBag className="w-4 h-4" />
               <span>Loja Pixel</span>
@@ -138,13 +140,13 @@ export const GardenView: React.FC = () => {
               <Trophy className="w-3.5 h-3.5 text-amber-500" />
               Progresso para o Nível {state.level + 1}
             </span>
-            <span className="text-[#58CC02] font-black">
+            <span className="text-[var(--brand-green)] font-black">
               {Math.max(0, nextLevelPoints)} pts restantes
             </span>
           </div>
           <Progress
             value={currentLevelProgress}
-            className="h-3 rounded-full bg-muted/60 [&>div]:bg-[#58CC02]"
+            className="h-3 rounded-full bg-muted/60 [&>div]:bg-[var(--brand-green)]"
           />
         </div>
       </div>
@@ -198,7 +200,7 @@ export const GardenView: React.FC = () => {
               onClick={dismissTutorial}
               className="shrink-0 rounded-2xl border-2 border-amber-400 bg-white hover:bg-amber-100 font-extrabold text-xs text-amber-900 dark:bg-card dark:text-amber-100"
             >
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#58CC02] mr-1" />
+              <CheckCircle2 className="w-3.5 h-3.5 text-[var(--brand-green)] mr-1" />
               Entendi!
             </Button>
           </div>

@@ -26,9 +26,9 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
 
   if (!isEditing) {
     return (
-      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-3xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-3xl bg-card border-2 border-b-4 border-border shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center font-bold">
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center font-bold">
             <Package className="w-5 h-5" />
           </div>
           <div>
@@ -46,14 +46,14 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
             variant="outline"
             className="rounded-2xl border-2 border-b-4 font-black text-xs h-10 px-4 hover:bg-muted active:border-b-2 active:translate-y-0.5 gap-2"
           >
-            <ShoppingBag className="w-4 h-4 text-[#58CC02]" />
+            <ShoppingBag className="w-4 h-4 text-[var(--brand-green)]" />
             <span>Lojinha</span>
           </Button>
 
           <Button
             type="button"
             onClick={startEditing}
-            className="rounded-2xl bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 font-black text-xs h-10 px-5 shadow-sm gap-2 transition-all"
+            className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 font-black text-xs h-10 px-5 shadow-sm gap-2 transition-all"
           >
             <span>Editar Jardim</span>
           </Button>
@@ -111,7 +111,7 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
           <Button
             type="button"
             onClick={saveEditing}
-            className="rounded-2xl bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#46a302] active:border-b-0 active:translate-y-1 font-black text-xs h-10 px-5 shadow-sm gap-1.5 transition-all"
+            className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 font-black text-xs h-10 px-5 shadow-sm gap-1.5 transition-all"
           >
             <Check className="w-4 h-4" />
             <span>Salvar Jardim</span>
@@ -123,7 +123,7 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
       <div className="pt-3 border-t border-border/80">
         <div className="flex items-center justify-between mb-2.5">
           <span className="text-xs font-black uppercase text-foreground flex items-center gap-1.5">
-            <Package className="w-3.5 h-3.5 text-[#58CC02]" />
+            <Package className="w-3.5 h-3.5 text-[var(--brand-green)]" />
             Mochila: Meus Itens ({totalItemsInBackpack})
           </span>
           <Button
@@ -133,7 +133,7 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
             onClick={onOpenShop}
             className="h-7 text-[11px] rounded-xl font-extrabold border-2 gap-1 px-2.5"
           >
-            <ShoppingBag className="w-3 h-3 text-[#58CC02]" />
+            <ShoppingBag className="w-3 h-3 text-[var(--brand-green)]" />
             Comprar mais
           </Button>
         </div>
@@ -158,8 +158,8 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
                   onClick={() => selectItemToPlace(isSelected ? null : itemKey)}
                   className={`group relative flex items-center gap-2.5 p-2 rounded-2xl border-2 transition-all shrink-0 ${
                     isSelected
-                      ? 'bg-white dark:bg-card border-[#58CC02] shadow-md ring-2 ring-[#58CC02]/40 -translate-y-0.5'
-                      : 'bg-white/80 dark:bg-card/80 border-border hover:border-[#58CC02]/60 hover:bg-white dark:hover:bg-card'
+                      ? 'bg-white dark:bg-card border-[var(--brand-green)] shadow-md ring-2 ring-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] -translate-y-0.5'
+                      : 'bg-white/80 dark:bg-card/80 border-border hover:border-[color-mix(in_srgb,var(--brand-green)_60%,transparent)] hover:bg-white dark:hover:bg-card'
                   }`}
                 >
                   <div className="w-10 h-10 rounded-xl bg-muted/60 flex items-center justify-center shrink-0">
@@ -169,12 +169,12 @@ export const GardenEditToolbar: React.FC<GardenEditToolbarProps> = ({ onOpenShop
                     <p className="text-xs font-black text-foreground leading-tight line-clamp-1">
                       {shopItem.name}
                     </p>
-                    <span className="text-[10px] font-extrabold text-[#58CC02]">
+                    <span className="text-[10px] font-extrabold text-[var(--brand-green)]">
                       x{count} disp.
                     </span>
                   </div>
                   {isSelected && (
-                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[#58CC02] text-white flex items-center justify-center text-[10px] font-black shadow">
+                    <span className="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-[var(--brand-green)] text-white flex items-center justify-center text-[10px] font-black shadow">
                       ✓
                     </span>
                   )}
