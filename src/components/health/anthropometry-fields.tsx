@@ -43,7 +43,8 @@ export function MeasurementInput({
         placeholder={placeholder || label}
         className={cn(
           'rounded-xl border-2 text-sm font-semibold',
-          highlight && 'border-[#1CB0F6] bg-[#1CB0F6]/10 text-foreground',
+          highlight &&
+            'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-foreground',
           required && 'ring-2 ring-green-400/50 border-green-400/50',
         )}
       />
@@ -98,7 +99,7 @@ export function PhotoSlot({
         <button
           onClick={() => fileRef.current?.click()}
           disabled={uploading}
-          className="w-full aspect-[3/4] rounded-xl border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] flex flex-col items-center justify-center gap-1 hover:bg-muted/50 transition-colors disabled:opacity-50"
+          className="w-full aspect-[3/4] rounded-xl border-2 border-dashed border-border flex flex-col items-center justify-center gap-1 hover:bg-muted/50 transition-colors disabled:opacity-50"
         >
           <Camera className="w-5 h-5 text-muted-foreground" />
           <span className="text-xs font-bold text-muted-foreground">

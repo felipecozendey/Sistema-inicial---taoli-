@@ -444,10 +444,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
         </div>
 
         <Accordion type="multiple" defaultValue={['basic']} className="space-y-2">
-          <AccordionItem
-            value="basic"
-            className="border-2 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl px-4"
-          >
+          <AccordionItem value="basic" className="border-2 border-border rounded-2xl px-4">
             <AccordionTrigger className="font-bold text-sm">
               📏 Antropometria Básica
             </AccordionTrigger>
@@ -479,10 +476,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem
-            value="circ"
-            className="border-2 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl px-4"
-          >
+          <AccordionItem value="circ" className="border-2 border-border rounded-2xl px-4">
             <AccordionTrigger className="font-bold text-sm">
               📐 Circunferências (cm)
             </AccordionTrigger>
@@ -617,10 +611,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem
-            value="bones"
-            className="border-2 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl px-4"
-          >
+          <AccordionItem value="bones" className="border-2 border-border rounded-2xl px-4">
             <AccordionTrigger className="font-bold text-sm">
               🦴 Diâmetros Ósseos (cm)
             </AccordionTrigger>
@@ -645,10 +636,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem
-            value="comp"
-            className="border-2 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl px-4"
-          >
+          <AccordionItem value="comp" className="border-2 border-border rounded-2xl px-4">
             <AccordionTrigger className="font-bold text-sm">
               🧬 Composição Corporal
             </AccordionTrigger>
@@ -748,7 +736,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
                     />
                   </div>
                   {form.bodyFatPercentage && parseFloat(form.bodyFatPercentage) > 0 && (
-                    <p className="text-xs font-bold text-[#58CC02]">
+                    <p className="text-xs font-bold text-[var(--brand-green)]">
                       % Gordura calculada: {form.bodyFatPercentage}%
                       {allRequiredFilled && form.leanMass && ` | Massa Magra: ${form.leanMass} kg`}
                     </p>
@@ -786,10 +774,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
             </AccordionContent>
           </AccordionItem>
 
-          <AccordionItem
-            value="gallery"
-            className="border-2 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl px-4"
-          >
+          <AccordionItem value="gallery" className="border-2 border-border rounded-2xl px-4">
             <AccordionTrigger className="font-bold text-sm">📸 Galeria e Anexos</AccordionTrigger>
             <AccordionContent>
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
@@ -842,7 +827,7 @@ export function AnthropometryModal({ open, onOpenChange, editMetric }: Props) {
           <Button
             onClick={handleSave}
             disabled={!hasData}
-            className="w-full bg-[#58CC02] hover:bg-[#58CC02]/90 text-white border-b-4 border-[#58A300] rounded-2xl font-bold disabled:opacity-50"
+            className="w-full bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] rounded-2xl font-bold disabled:opacity-50"
           >
             {editMetric ? 'Atualizar Avaliação' : 'Salvar Avaliação'}
           </Button>
