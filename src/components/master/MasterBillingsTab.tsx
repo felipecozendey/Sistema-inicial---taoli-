@@ -151,17 +151,17 @@ export function MasterBillingsTab() {
           </div>
         </Card>
 
-        <Card className="rounded-3xl border-2 border-b-4 border-b-[#58CC02]/40 p-5 bg-card shadow-sm flex items-center justify-between">
+        <Card className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] p-5 bg-card shadow-sm flex items-center justify-between">
           <div>
             <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
               Recebido
             </span>
-            <div className="text-2xl font-black text-[#58CC02] mt-1">
+            <div className="text-2xl font-black text-[var(--brand-green)] mt-1">
               {formatCurrency(summary.paidTotal)}
             </div>
             <span className="text-[11px] font-bold text-muted-foreground">Cobranças quitadas</span>
           </div>
-          <div className="p-3 rounded-2xl bg-[#58CC02]/10 text-[#58CC02]">
+          <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)]">
             <CheckCircle2 className="w-6 h-6" />
           </div>
         </Card>
@@ -209,7 +209,7 @@ export function MasterBillingsTab() {
 
         <Button
           onClick={handleOpenCreateModal}
-          className="rounded-2xl h-11 px-5 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all shadow-sm flex items-center gap-2"
+          className="rounded-2xl h-11 px-5 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-b-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all shadow-sm flex items-center gap-2"
         >
           <Plus className="w-4 h-4" />
           <span>Nova Cobrança</span>
@@ -289,7 +289,7 @@ export function MasterBillingsTab() {
                         <Button
                           size="sm"
                           onClick={() => markBillingPaid(b.id)}
-                          className="rounded-xl h-8 text-xs font-bold bg-[#58CC02] hover:bg-[#46a302] text-white border-b-2 border-[#46a302] active:border-b-0 active:translate-y-0.5"
+                          className="rounded-xl h-8 text-xs font-bold bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-2 border-b-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-0.5"
                         >
                           Marcar como Paga
                         </Button>
@@ -312,7 +312,7 @@ export function MasterBillingsTab() {
         <DialogContent className="sm:max-w-md rounded-3xl border-2 p-6 shadow-2xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-black text-foreground flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-[#1CB0F6]" />
+              <CreditCard className="w-5 h-5 text-[var(--brand-blue)]" />
               Emitir Nova Cobrança
             </DialogTitle>
             <DialogDescription className="text-xs text-muted-foreground">
@@ -396,7 +396,7 @@ export function MasterBillingsTab() {
               <Button
                 type="submit"
                 disabled={creating}
-                className="rounded-2xl h-11 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all"
+                className="rounded-2xl h-11 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-b-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all"
               >
                 {creating ? 'Gerando...' : 'Gerar Cobrança'}
               </Button>

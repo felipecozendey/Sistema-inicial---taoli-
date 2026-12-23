@@ -68,7 +68,7 @@ export default function Master() {
           <TabsList className="flex w-max min-w-full sm:w-auto p-1.5 rounded-2xl bg-muted/60 border-2 gap-1">
             <TabsTrigger
               value="overview"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Activity className="w-4 h-4" />
               Visão Geral
@@ -76,7 +76,7 @@ export default function Master() {
 
             <TabsTrigger
               value="users"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Users className="w-4 h-4" />
               Usuários
@@ -84,7 +84,7 @@ export default function Master() {
 
             <TabsTrigger
               value="billings"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#FFC800] data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-amber)] data-[state=active]:text-neutral-900 data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <CreditCard className="w-4 h-4" />
               Cobranças
@@ -92,7 +92,7 @@ export default function Master() {
 
             <TabsTrigger
               value="features"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#CE82FF] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-purple)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Sliders className="w-4 h-4" />
               Features
@@ -100,7 +100,7 @@ export default function Master() {
 
             <TabsTrigger
               value="site"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <ShieldCheck className="w-4 h-4" />
               Site & Login
@@ -108,7 +108,7 @@ export default function Master() {
 
             <TabsTrigger
               value="system"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#FF9600] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[hsl(var(--accent))] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Server className="w-4 h-4" />
               Sistema
@@ -124,7 +124,7 @@ export default function Master() {
 
             <TabsTrigger
               value="social"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Share2 className="w-4 h-4" />
               Social
@@ -132,7 +132,7 @@ export default function Master() {
 
             <TabsTrigger
               value="ai"
-              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
             >
               <Sparkles className="w-4 h-4" />
               IA

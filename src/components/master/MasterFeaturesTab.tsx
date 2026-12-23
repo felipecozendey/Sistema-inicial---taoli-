@@ -37,15 +37,15 @@ export function MasterFeaturesTab() {
   const getModuleAccent = (key: string) => {
     switch (key) {
       case 'tasks':
-        return 'text-[#1CB0F6] bg-[#1CB0F6]/10 border-[#1CB0F6]/30'
+        return 'text-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]'
       case 'health':
-        return 'text-[#FF4B4B] bg-[#FF4B4B]/10 border-[#FF4B4B]/30'
+        return 'text-[var(--brand-red)] bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)]'
       case 'studies':
-        return 'text-[#FFC800] bg-[#FFC800]/10 border-[#FFC800]/30'
+        return 'text-[var(--brand-amber)] bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)] border-[color-mix(in_srgb,var(--brand-amber)_30%,transparent)]'
       case 'finance':
-        return 'text-[#58CC02] bg-[#58CC02]/10 border-[#58CC02]/30'
+        return 'text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]'
       case 'analytics':
-        return 'text-[#CE82FF] bg-[#CE82FF]/10 border-[#CE82FF]/30'
+        return 'text-[var(--brand-purple)] bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] border-[color-mix(in_srgb,var(--brand-purple)_30%,transparent)]'
       default:
         return 'text-primary bg-primary/10 border-primary/30'
     }
@@ -116,7 +116,7 @@ export function MasterFeaturesTab() {
                   <Switch
                     checked={flag.enabled}
                     onCheckedChange={() => handleToggle(flag.key, flag.enabled)}
-                    className="data-[state=checked]:bg-[#58CC02]"
+                    className="data-[state=checked]:bg-[var(--brand-green)]"
                   />
                 </div>
               </div>
@@ -124,8 +124,8 @@ export function MasterFeaturesTab() {
               <div className="pt-2 border-t flex items-center justify-between text-xs font-bold">
                 <span className="text-muted-foreground text-[11px]">Status para usuários:</span>
                 {flag.enabled ? (
-                  <span className="text-[#58CC02] flex items-center gap-1 text-[11px] font-black">
-                    <span className="w-2 h-2 rounded-full bg-[#58CC02]" /> Ativo no Menu
+                  <span className="text-[var(--brand-green)] flex items-center gap-1 text-[11px] font-black">
+                    <span className="w-2 h-2 rounded-full bg-[var(--brand-green)]" /> Ativo no Menu
                   </span>
                 ) : (
                   <span className="text-muted-foreground flex items-center gap-1 text-[11px]">
