@@ -96,9 +96,9 @@ export function HistoryList({ entries }: HistoryListProps) {
                   <span
                     className="text-xs font-black px-2.5 py-0.5 rounded-full border"
                     style={{
-                      backgroundColor: entry.color + '18',
+                      backgroundColor: `color-mix(in srgb, ${entry.color} 9%, transparent)`,
                       color: entry.color,
-                      borderColor: entry.color + '40',
+                      borderColor: `color-mix(in srgb, ${entry.color} 25%, transparent)`,
                     }}
                   >
                     {entry.badge}

@@ -90,7 +90,7 @@ export function HealthHistory() {
           numericValue: log.amount,
           unit: 'ml',
           badge: 'Água',
-          color: '#1CB0F6',
+          color: 'var(--brand-blue)',
           details: 'Registro de água ingerida',
         })
       })
@@ -111,7 +111,7 @@ export function HealthHistory() {
           value: scaleItem?.label || `Tipo ${log.colorType}`,
           numericValue: log.colorType,
           badge: 'Urina',
-          color: '#FFC800',
+          color: 'var(--brand-amber)',
           details: scaleItem?.description || log.note || 'Escala de coloração',
         })
       })
@@ -132,7 +132,7 @@ export function HealthHistory() {
           value: scaleItem?.label || `Tipo ${log.bristolType}`,
           numericValue: Number(log.bristolType),
           badge: 'Bristol',
-          color: '#FF9600',
+          color: 'var(--accent)',
           details: scaleItem?.description || log.note || 'Escala de Bristol',
         })
       })
@@ -166,7 +166,7 @@ export function HealthHistory() {
             numericValue: Number(bm.weight),
             unit: 'kg',
             badge: 'Peso',
-            color: '#58CC02',
+            color: 'var(--brand-green)',
             details: 'Avaliação de peso',
           })
         }
@@ -183,7 +183,7 @@ export function HealthHistory() {
             numericValue: Number(bm.height),
             unit: 'cm',
             badge: 'Altura',
-            color: '#1CB0F6',
+            color: 'var(--brand-blue)',
             details: 'Estatura aferida',
           })
         }
@@ -201,7 +201,7 @@ export function HealthHistory() {
             numericValue: Number(hr),
             unit: 'bpm',
             badge: 'Cardíaco',
-            color: '#FF4B4B',
+            color: 'var(--brand-red)',
             details: 'FC em repouso',
           })
         }
@@ -218,7 +218,7 @@ export function HealthHistory() {
             value: `${bp} mmHg`,
             unit: 'mmHg',
             badge: 'Pressão',
-            color: '#0E8FCC',
+            color: 'var(--brand-blue)',
             details: 'Aferição sistólica/diastólica',
           })
         }
@@ -235,7 +235,7 @@ export function HealthHistory() {
             numericValue: Number(bm.glucose),
             unit: 'mg/dL',
             badge: 'Glicose',
-            color: '#CE82FF',
+            color: 'var(--brand-purple)',
             details: 'Glicemia capilar',
           })
         }
@@ -368,9 +368,9 @@ export function HealthHistory() {
   return (
     <div className="space-y-6">
       {/* Bloco de Controles e Filtros */}
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-5 shadow-sm space-y-4">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-5 shadow-sm space-y-4">
         {/* Topo do Painel de Filtros */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5E5E5] dark:border-[#3B4A55]/60">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/60">
           <div>
             <h3 className="text-xl font-black tracking-tight flex items-center gap-2">
               <span>📊</span> Painel de Histórico

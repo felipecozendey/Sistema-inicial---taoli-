@@ -24,27 +24,28 @@ export const FASTING_PROTOCOLS: FastingProtocol[] = [
   { hours: 20, label: 'Guerreiro', description: '20h' },
 ]
 
+// Cores de apresentação em tokens do tema (--brand-* guardam valores CSS completos)
 export function getMetabolicStage(elapsedHours: number): { text: string; color: string } {
   if (elapsedHours < 4) {
     return {
       text: 'Digestão ativa. Seu corpo está quebrando a última refeição. 🍏',
-      color: '#58CC02',
+      color: 'var(--brand-green)',
     }
   }
   if (elapsedHours < 12) {
     return {
       text: 'Níveis de insulina caindo. Seu corpo começa a se preparar para usar gordura como energia. ⚡',
-      color: '#FFC800',
+      color: 'var(--brand-amber)',
     }
   }
   if (elapsedHours < 16) {
     return {
       text: 'Lipólise ativa! Seu corpo entrou em estado de queima de gordura otimizada. 🔥',
-      color: '#FF9600',
+      color: 'var(--accent)',
     }
   }
   return {
     text: 'Autofagia iniciada. Suas células começaram um processo de auto-limpeza e renovação celular. 🧠',
-    color: '#CE82FF',
+    color: 'var(--brand-purple)',
   }
 }

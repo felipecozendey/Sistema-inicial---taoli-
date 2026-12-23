@@ -56,10 +56,10 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-6">
-          <div className="w-10 h-10 rounded-2xl bg-[#FF9600]/15 flex items-center justify-center">
-            <Flame className="w-5 h-5 text-[#FF9600]" strokeWidth={2.5} />
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] flex items-center justify-center">
+            <Flame className="w-5 h-5 text-[var(--accent)]" strokeWidth={2.5} />
           </div>
           <h3 className="text-lg font-extrabold">Jejum Intermitente</h3>
         </div>
@@ -81,10 +81,10 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
                     isDisabled && isActive && 'cursor-not-allowed',
                     !isDisabled && 'active:translate-y-1 active:border-b-2 hover:bg-muted/30',
                     isActive
-                      ? 'bg-[#FF9600]/10 border-[#FF9600]'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                      ? 'bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] border-[var(--accent)]'
+                      : 'border-border',
                   )}
-                  style={isActive ? { borderBottomColor: '#FF9600' } : undefined}
+                  style={isActive ? { borderBottomColor: 'var(--accent)' } : undefined}
                 >
                   <span className="text-base font-extrabold">{p.description}</span>
                   <span className="text-[10px] font-bold text-muted-foreground">{p.label}</span>
@@ -111,7 +111,7 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
                 r={radius}
                 fill="none"
                 strokeWidth="14"
-                stroke="#FF9600"
+                stroke="var(--accent)"
                 strokeLinecap="round"
                 strokeDasharray={circumference}
                 strokeDashoffset={strokeDashoffset}
@@ -130,7 +130,7 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
                 </>
               ) : (
                 <>
-                  <span className="text-4xl font-extrabold text-[#FF9600]">
+                  <span className="text-4xl font-extrabold text-[var(--accent)]">
                     {selectedProtocol}h
                   </span>
                   <span className="text-xs font-bold text-muted-foreground mt-1">
@@ -146,11 +146,13 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
           <div className="mb-6">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-muted-foreground">Progresso do Jejum</span>
-              <span className="text-xs font-extrabold text-[#FF9600]">{progress.toFixed(0)}%</span>
+              <span className="text-xs font-extrabold text-[var(--accent)]">
+                {progress.toFixed(0)}%
+              </span>
             </div>
-            <div className="h-4 rounded-full bg-muted/50 border-2 border-[#E5E5E5] dark:border-[#3B4A55] overflow-hidden">
+            <div className="h-4 rounded-full bg-muted/50 border-2 border-border overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#FF9600] transition-all duration-1000 ease-linear"
+                className="h-full rounded-full bg-[var(--accent)] transition-all duration-1000 ease-linear"
                 style={{ width: `${progress}%` }}
               />
             </div>
@@ -177,7 +179,10 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
         {activeFastingStart && (
           <div
             className="rounded-2xl p-4 mb-6 text-center text-sm font-bold"
-            style={{ backgroundColor: stage.color + '15', color: stage.color }}
+            style={{
+              backgroundColor: `color-mix(in srgb, ${stage.color} 8%, transparent)`,
+              color: stage.color,
+            }}
           >
             {stage.text}
           </div>
@@ -186,14 +191,14 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
         {!activeFastingStart ? (
           <button
             onClick={() => startFastingTimer()}
-            className="w-full py-4 rounded-2xl bg-[#58CC02] text-white font-extrabold text-lg border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-[var(--brand-green)] text-white font-extrabold text-lg border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
           >
             <Play className="w-5 h-5" strokeWidth={2.5} fill="white" />🚀 Iniciar Jejum
           </button>
         ) : (
           <button
             onClick={onEndFasting}
-            className="w-full py-4 rounded-2xl bg-[#FF4B4B] text-white font-extrabold text-lg border-b-4 border-[#CC3B3B] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
+            className="w-full py-4 rounded-2xl bg-[var(--brand-red)] text-white font-extrabold text-lg border-b-4 border-[color-mix(in_srgb,var(--brand-red)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
           >
             <Square className="w-5 h-5" strokeWidth={2.5} fill="white" />
             🍽️ Encerrar Jejum
@@ -202,7 +207,7 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
       </div>
 
       {recentLogs.length > 0 && (
-        <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+        <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
           <h4 className="text-sm font-extrabold mb-4">Histórico de Jejuns</h4>
           <div className="space-y-2">
             {recentLogs.map((log) => (
@@ -228,8 +233,8 @@ export function FastingWidget({ onEndFasting }: FastingWidgetProps) {
                   className={cn(
                     'px-2.5 py-1 rounded-lg text-[10px] font-extrabold text-white border-b-2',
                     log.completed
-                      ? 'bg-[#58CC02] border-[#46A302]'
-                      : 'bg-[#FFC800] border-[#CCA200]',
+                      ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                      : 'bg-[var(--brand-amber)] border-[color-mix(in_srgb,var(--brand-amber)_75%,black)]',
                   )}
                 >
                   {log.completed ? '✅ Meta' : '⏹ Interrompido'}

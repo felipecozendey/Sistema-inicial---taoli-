@@ -38,7 +38,7 @@ export function MetricToggleGroup({ selectedMetrics, onChange }: MetricToggleGro
             'text-[11px] font-extrabold transition-colors',
             isAllSelected
               ? 'text-muted-foreground/50 cursor-default'
-              : 'text-[#1CB0F6] hover:underline',
+              : 'text-[var(--brand-blue)] hover:underline',
           )}
         >
           {isAllSelected ? 'Todas ativas' : 'Selecionar todas'}
@@ -59,14 +59,14 @@ export function MetricToggleGroup({ selectedMetrics, onChange }: MetricToggleGro
                 'px-4 py-2 rounded-3xl font-black text-xs transition-all duration-150 flex items-center gap-2 select-none border-2 border-b-4',
                 isActive
                   ? 'text-white shadow-sm active:translate-y-1 active:border-b-0'
-                  : 'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+                  : 'bg-card border-border text-muted-foreground hover:border-muted-foreground/40 hover:text-foreground active:translate-y-0.5 active:border-b-2',
               )}
               style={
                 isActive
                   ? {
                       backgroundColor: option.color,
                       borderColor: option.color,
-                      borderBottomColor: getDarkerShade(option.color),
+                      borderBottomColor: 'color-mix(in srgb, ' + option.color + ' 75%, black)',
                     }
                   : undefined
               }
@@ -81,24 +81,6 @@ export function MetricToggleGroup({ selectedMetrics, onChange }: MetricToggleGro
   )
 }
 
-function getDarkerShade(hex: string): string {
-  // Cores Duolingo personalizadas com borda 3D
-  switch (hex) {
-    case '#1CB0F6':
-      return '#0E8FCC'
-    case '#FFC800':
-      return '#CC9E00'
-    case '#FF9600':
-      return '#CC7A00'
-    case '#58CC02':
-      return '#46A302'
-    case '#CE82FF':
-      return '#9B54BA'
-    case '#FF4B4B':
-      return '#CC3838'
-    case '#0E8FCC':
-      return '#0A6A99'
-    default:
-      return '#3B4A55'
-  }
-}
+// Aresta 3D da borda inferior: mesma cor de marca 25% mais escura.
+// Comparação por valor de cor não é mais possível (as cores agora são tokens),
+// então a sombra é derivada diretamente do token com color-mix.
