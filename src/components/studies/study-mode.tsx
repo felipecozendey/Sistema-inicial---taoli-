@@ -122,10 +122,10 @@ export function StudyMode({ deckId, onExit }: StudyModeProps) {
   if (!hasDueCards && studyModeChoice === null) {
     return (
       <div className="text-center p-10 bg-card rounded-3xl border-2 border-b-4 border-border animate-fade-in-up max-w-lg mx-auto">
-        <div className="w-20 h-20 rounded-full bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mb-4 mx-auto border-2 border-[#58CC02]/30">
+        <div className="w-20 h-20 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mb-4 mx-auto border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
           <Check className="w-10 h-10" />
         </div>
-        <span className="inline-block px-3 py-1 rounded-full bg-[#58CC02]/15 text-[#58CC02] text-xs font-bold mb-3">
+        <span className="inline-block px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] text-xs font-bold mb-3">
           Baralho em dia
         </span>
         <h3 className="text-2xl font-extrabold mb-2">Nada para revisar hoje! 🎉</h3>
@@ -156,8 +156,8 @@ export function StudyMode({ deckId, onExit }: StudyModeProps) {
     const totalReviewed = feedbackStats.AGAIN + feedbackStats.HARD + feedbackStats.GOOD
     return (
       <div className="text-center p-10 bg-card rounded-3xl border-2 border-b-4 border-border animate-fade-in-up max-w-lg mx-auto space-y-6">
-        <div className="w-20 h-20 rounded-full bg-[#58CC02]/15 flex items-center justify-center mx-auto border-2 border-[#58CC02]/30">
-          <Check className="w-10 h-10 text-[#58CC02]" />
+        <div className="w-20 h-20 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] flex items-center justify-center mx-auto border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
+          <Check className="w-10 h-10 text-[var(--brand-green)]" />
         </div>
         <div>
           <h3 className="text-2xl font-extrabold mb-1">Sessão Concluída! 🎉</h3>
@@ -168,17 +168,23 @@ export function StudyMode({ deckId, onExit }: StudyModeProps) {
 
         {/* Feedback Breakdown Badges */}
         <div className="grid grid-cols-3 gap-3">
-          <div className="p-3 rounded-2xl bg-[#FF4B4B]/10 border-2 border-b-4 border-[#FF4B4B]/30 flex flex-col items-center">
-            <span className="text-xs font-bold text-[#FF4B4B] uppercase">Errei</span>
-            <span className="text-2xl font-black text-[#FF4B4B]">{feedbackStats.AGAIN}</span>
+          <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)] flex flex-col items-center">
+            <span className="text-xs font-bold text-[var(--brand-red)] uppercase">Errei</span>
+            <span className="text-2xl font-black text-[var(--brand-red)]">
+              {feedbackStats.AGAIN}
+            </span>
           </div>
-          <div className="p-3 rounded-2xl bg-[#FFC800]/10 border-2 border-b-4 border-[#FFC800]/30 flex flex-col items-center">
-            <span className="text-xs font-bold text-[#D99B00] uppercase">Difícil</span>
-            <span className="text-2xl font-black text-[#D99B00]">{feedbackStats.HARD}</span>
+          <div className="p-3 rounded-2xl bg-[hsl(var(--accent)/0.10)] border-2 border-b-4 border-[hsl(var(--accent)/0.30)] flex flex-col items-center">
+            <span className="text-xs font-bold text-[hsl(var(--accent))] uppercase">Difícil</span>
+            <span className="text-2xl font-black text-[hsl(var(--accent))]">
+              {feedbackStats.HARD}
+            </span>
           </div>
-          <div className="p-3 rounded-2xl bg-[#58CC02]/10 border-2 border-b-4 border-[#58CC02]/30 flex flex-col items-center">
-            <span className="text-xs font-bold text-[#58CC02] uppercase">Fácil</span>
-            <span className="text-2xl font-black text-[#58CC02]">{feedbackStats.GOOD}</span>
+          <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex flex-col items-center">
+            <span className="text-xs font-bold text-[var(--brand-green)] uppercase">Fácil</span>
+            <span className="text-2xl font-black text-[var(--brand-green)]">
+              {feedbackStats.GOOD}
+            </span>
           </div>
         </div>
 
@@ -281,19 +287,19 @@ export function StudyMode({ deckId, onExit }: StudyModeProps) {
         <div className="grid grid-cols-3 gap-3 animate-fade-in-up">
           <button
             onClick={() => handleReview('AGAIN')}
-            className="py-3.5 rounded-2xl bg-[#FF4B4B] text-white font-bold text-sm border-2 border-b-4 border-[#FF4B4B]/80 active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-1.5 hover:brightness-105"
+            className="py-3.5 rounded-2xl bg-[var(--brand-red)] text-white font-bold text-sm border-2 border-b-4 edge-destructive active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-1.5 hover:brightness-105"
           >
             <X className="w-4 h-4" /> Errei
           </button>
           <button
             onClick={() => handleReview('HARD')}
-            className="py-3.5 rounded-2xl bg-[#FFC800] text-black font-bold text-sm border-2 border-b-4 border-[#FFC800]/80 active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-1.5 hover:brightness-105"
+            className="py-3.5 rounded-2xl bg-[hsl(var(--accent))] text-accent-foreground font-bold text-sm border-2 border-b-4 edge-accent active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-1.5 hover:brightness-105"
           >
             <TrendingUp className="w-4 h-4" /> Difícil
           </button>
           <button
             onClick={() => handleReview('GOOD')}
-            className="py-3.5 rounded-2xl bg-[#58CC02] text-white font-bold text-sm border-2 border-b-4 border-[#58CC02]/80 active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-1.5 hover:brightness-105"
+            className="py-3.5 rounded-2xl bg-[var(--brand-green)] text-white font-bold text-sm border-2 border-b-4 edge-primary active:translate-y-0.5 active:border-b-2 transition-all flex items-center justify-center gap-1.5 hover:brightness-105"
           >
             <Check className="w-4 h-4" /> Fácil
           </button>

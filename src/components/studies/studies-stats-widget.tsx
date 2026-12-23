@@ -94,7 +94,7 @@ export function StudiesStatsWidget() {
       <div className="bg-card rounded-3xl border-2 border-b-4 border-border p-3.5 flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-muted-foreground">Hoje</span>
-          <div className="w-7 h-7 rounded-xl bg-[#1CB0F6]/15 flex items-center justify-center text-[#1CB0F6]">
+          <div className="w-7 h-7 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] flex items-center justify-center text-[var(--brand-blue)]">
             <CheckCircle2 className="w-4 h-4" />
           </div>
         </div>
@@ -108,7 +108,7 @@ export function StudiesStatsWidget() {
       <div className="bg-card rounded-3xl border-2 border-b-4 border-border p-3.5 flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-muted-foreground">Streak</span>
-          <div className="w-7 h-7 rounded-xl bg-[#FF9600]/15 flex items-center justify-center text-[#FF9600]">
+          <div className="w-7 h-7 rounded-xl bg-[hsl(var(--accent)/0.15)] flex items-center justify-center text-[hsl(var(--accent))]">
             <Flame className="w-4 h-4" />
           </div>
         </div>
@@ -124,7 +124,7 @@ export function StudiesStatsWidget() {
       <div className="bg-card rounded-3xl border-2 border-b-4 border-border p-3.5 flex flex-col justify-between">
         <div className="flex items-center justify-between">
           <span className="text-xs font-bold text-muted-foreground">Acerto (7d)</span>
-          <div className="w-7 h-7 rounded-xl bg-[#58CC02]/15 flex items-center justify-center text-[#58CC02]">
+          <div className="w-7 h-7 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] flex items-center justify-center text-[var(--brand-green)]">
             <Target className="w-4 h-4" />
           </div>
         </div>

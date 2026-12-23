@@ -80,24 +80,24 @@ export function StudiesPanel({
             className="w-full"
           >
             <div className="flex justify-center">
-              <TabsList className="grid grid-cols-3 w-full max-w-md mx-auto h-12 p-1.5 rounded-2xl bg-muted/60 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+              <TabsList className="grid grid-cols-3 w-full max-w-md mx-auto h-12 p-1.5 rounded-2xl bg-muted/60 border-2 border-b-4 border-border">
                 <TabsTrigger
                   value="notebooks"
-                  className="rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#1899D6] data-[state=active]:shadow-sm"
+                  className="rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] data-[state=active]:shadow-sm"
                 >
                   <BookOpen className="w-4 h-4 shrink-0" strokeWidth={2.5} />
                   <span>Cadernos</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="notes"
-                  className="rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#1899D6] data-[state=active]:shadow-sm"
+                  className="rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] data-[state=active]:shadow-sm"
                 >
                   <FileText className="w-4 h-4 shrink-0" strokeWidth={2.5} />
                   <span>Notas</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="revision"
-                  className="rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[#46A302] data-[state=active]:shadow-sm"
+                  className="rounded-xl font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all duration-200 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:border-b-4 data-[state=active]:border-[color-mix(in_srgb,var(--brand-green)_75%,black)] data-[state=active]:shadow-sm"
                 >
                   <Sparkles className="w-4 h-4 shrink-0" strokeWidth={2.5} />
                   <span>Revisão</span>
