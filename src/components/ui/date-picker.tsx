@@ -22,11 +22,11 @@ export function DatePicker({ date, onDateChange, className }: DatePickerProps) {
         <Button
           variant="outline"
           className={cn(
-            'rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] font-bold justify-start text-left h-10',
+            'rounded-2xl border-2 border-b-4 border-border font-bold justify-start text-left h-10',
             className,
           )}
         >
-          <CalendarIcon className="w-4 h-4 mr-2 text-[#1CB0F6]" />
+          <CalendarIcon className="w-4 h-4 mr-2 text-[var(--brand-blue)]" />
           {format(date, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
         </Button>
       </PopoverTrigger>

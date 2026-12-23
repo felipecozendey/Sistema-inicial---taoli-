@@ -156,9 +156,9 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
             type="button"
             onClick={() => setShowHelpMenu((v) => !v)}
             title="Tutoriais desta página"
-            className="h-9 w-9 rounded-2xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:text-[#1CB0F6] hover:border-[#1CB0F6] hover:bg-[#1CB0F6]/5 active:border-b-2 active:translate-y-0.5 transition-all flex items-center justify-center font-black cursor-pointer shadow-sm"
+            className="h-9 w-9 rounded-2xl bg-card border-2 border-b-4 border-border text-muted-foreground hover:text-[var(--brand-blue)] hover:border-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] active:border-b-2 active:translate-y-0.5 transition-all flex items-center justify-center font-black cursor-pointer shadow-sm"
           >
-            <CircleHelp className="w-5 h-5 text-[#1CB0F6]" strokeWidth={2.5} />
+            <CircleHelp className="w-5 h-5 text-[var(--brand-blue)]" strokeWidth={2.5} />
             <span className="sr-only">Tutoriais</span>
           </button>
         </div>
@@ -169,7 +169,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
         <div className="fixed top-14 right-3 md:top-16 md:right-4 z-50 w-72 max-w-[calc(100vw-24px)] rounded-3xl bg-card border-2 shadow-2xl p-3 space-y-2 animate-in fade-in zoom-in-95">
           <div className="flex items-center justify-between px-1 pb-1 border-b">
             <span className="font-black text-xs text-foreground flex items-center gap-1.5">
-              <CircleHelp className="w-3.5 h-3.5 text-[#1CB0F6]" />
+              <CircleHelp className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
               Tutoriais desta página
             </span>
             <button
@@ -216,7 +216,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
             {activeOverlay.type === 'tour' ? (
               <>
                 <div className="flex items-center justify-between gap-2">
-                  <Badge className="bg-[#58CC02] text-white font-black text-[10px] px-2.5 py-0.5 rounded-full border-b-2 border-[#46A302]">
+                  <Badge className="bg-[var(--brand-green)] text-white font-black text-[10px] px-2.5 py-0.5 rounded-full border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)]">
                     passo {stepIndex + 1} de {activeOverlay.steps?.length || 1}
                   </Badge>
                   <button
@@ -236,7 +236,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
                     {activeOverlay.steps?.[stepIndex]?.content || activeOverlay.content}
                   </p>
                   {activeOverlay.steps?.[stepIndex]?.target && (
-                    <div className="mt-2 text-[10px] font-bold text-[#1CB0F6] bg-[#1CB0F6]/10 px-2 py-0.5 rounded-lg inline-block">
+                    <div className="mt-2 text-[10px] font-bold text-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] px-2 py-0.5 rounded-lg inline-block">
                       🎯 {activeOverlay.steps[stepIndex].target}
                     </div>
                   )}
@@ -249,7 +249,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
                       key={i}
                       className={cn(
                         'h-1.5 flex-1 rounded-full transition-all',
-                        i <= stepIndex ? 'bg-[#58CC02]' : 'bg-muted',
+                        i <= stepIndex ? 'bg-[var(--brand-green)]' : 'bg-muted',
                       )}
                     />
                   ))}
@@ -284,7 +284,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
                           dismissTutorial(activeOverlay)
                         }
                       }}
-                      className="rounded-2xl font-black text-xs h-9 px-3.5 bg-[#58CC02] border-b-4 border-[#46A302] text-white active:translate-y-0.5 active:border-b-0 cursor-pointer"
+                      className="rounded-2xl font-black text-xs h-9 px-3.5 bg-[var(--brand-green)] border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white active:translate-y-0.5 active:border-b-0 cursor-pointer"
                     >
                       {stepIndex < (activeOverlay.steps?.length || 1) - 1 ? 'Próximo' : 'Concluir'}
                       <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
@@ -295,7 +295,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
             ) : (
               /* Popup Duolingo */
               <>
-                <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center mx-auto border-2 border-[#1CB0F6]/30">
+                <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center mx-auto border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <div className="text-center space-y-1.5">
@@ -307,7 +307,7 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
                 <Button
                   type="button"
                   onClick={() => dismissTutorial(activeOverlay)}
-                  className="w-full h-11 rounded-2xl font-black text-sm bg-[#1CB0F6] border-b-4 border-[#1899D6] text-white active:translate-y-0.5 active:border-b-0 cursor-pointer"
+                  className="w-full h-11 rounded-2xl font-black text-sm bg-[var(--brand-blue)] border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white active:translate-y-0.5 active:border-b-0 cursor-pointer"
                 >
                   Entendi
                 </Button>
@@ -320,9 +320,9 @@ export function TourManager({ context = 'user' }: { context?: 'user' | 'professi
       {/* Dica discreta no canto */}
       {visibleTip && (
         <div className="fixed bottom-20 right-3 md:bottom-6 md:right-6 z-[65] w-72 max-w-[calc(100vw-24px)] animate-in fade-in slide-in-from-bottom-2">
-          <div className="p-3.5 rounded-3xl bg-card border-2 border-[#FFC800] shadow-xl space-y-1.5">
+          <div className="p-3.5 rounded-3xl bg-card border-2 border-[var(--brand-amber)] shadow-xl space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-black uppercase text-[#FFC800] flex items-center gap-1">
+              <span className="text-[10px] font-black uppercase text-[var(--brand-amber)] flex items-center gap-1">
                 <Lightbulb className="w-3.5 h-3.5" /> Dica rápida
               </span>
               <button

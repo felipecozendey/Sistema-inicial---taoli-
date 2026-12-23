@@ -10,11 +10,13 @@ interface GameButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> 
 }
 
 const variantStyles: Record<Variant, string> = {
-  primary: 'bg-[#58CC02] text-white border-[#46A302]',
-  secondary: 'bg-[#1CB0F6] text-white border-[#1899D6]',
-  gold: 'bg-[#FFC800] text-[#374151] border-[#CCA000]',
-  danger: 'bg-[#FF4B4B] text-white border-[#CC3C3C]',
-  outline: 'bg-card text-[#1CB0F6] border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/50',
+  primary:
+    'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)]',
+  secondary:
+    'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]',
+  gold: 'bg-[var(--brand-amber)] text-[#374151] border-[color-mix(in_srgb,var(--brand-amber)_75%,black)]',
+  danger: 'bg-[var(--brand-red)] text-white border-[color-mix(in_srgb,var(--brand-red)_75%,black)]',
+  outline: 'bg-card text-[var(--brand-blue)] border-border hover:bg-muted/50',
 }
 
 const sizeStyles: Record<Size, string> = {

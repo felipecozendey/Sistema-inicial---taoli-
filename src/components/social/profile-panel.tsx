@@ -187,7 +187,7 @@ export function ProfilePanel({
         </p>
         <Link
           to="/social"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#58CC02] text-white font-bold border-b-4 border-[#46A302]"
+          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[var(--brand-green)] text-white font-bold border-b-4 edge-primary"
         >
           Voltar ao Social
         </Link>
@@ -260,7 +260,7 @@ export function ProfilePanel({
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
             />
           ) : (
-            <div className="w-full h-full bg-gradient-to-r from-[#58CC02] via-[#1CB0F6] to-[#CE82FF] flex items-center justify-center">
+            <div className="w-full h-full bg-gradient-to-r from-[var(--brand-green)] via-[var(--brand-blue)] to-[var(--brand-purple)] flex items-center justify-center">
               <svg
                 className="w-full h-full opacity-15"
                 viewBox="0 0 400 120"
@@ -294,7 +294,7 @@ export function ProfilePanel({
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                 />
               ) : (
-                <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-3xl">
+                <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-3xl">
                   {(profile.display_name || profile.username).charAt(0).toUpperCase()}
                 </div>
               )}
@@ -322,7 +322,7 @@ export function ProfilePanel({
                   className={`px-5 py-2.5 rounded-2xl font-black text-xs transition-all active:translate-y-0.5 cursor-pointer ${
                     profile.is_following
                       ? 'bg-transparent text-foreground border-2 hover:bg-muted'
-                      : 'bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white'
+                      : 'bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 edge-primary text-white'
                   }`}
                 >
                   {profile.is_following ? 'Seguindo' : 'Seguir'}
@@ -342,7 +342,7 @@ export function ProfilePanel({
                 </Badge>
               )}
               {isOwnProfile && isProfessional && (
-                <Badge className="bg-[#1CB0F6] text-white font-black text-[10px] px-2.5 py-0.5 rounded-full border-b-2 border-[#1899d6]">
+                <Badge className="bg-[var(--brand-blue)] text-white font-black text-[10px] px-2.5 py-0.5 rounded-full border-b-2 edge-secondary">
                   🩺 Pro
                 </Badge>
               )}
@@ -353,7 +353,7 @@ export function ProfilePanel({
               )}
             </div>
 
-            <p className="text-[#1CB0F6] font-extrabold text-sm">@{profile.username}</p>
+            <p className="text-[var(--brand-blue)] font-extrabold text-sm">@{profile.username}</p>
 
             <p className="text-xs sm:text-sm font-semibold italic text-muted-foreground pt-0.5">
               {profile.motivational_phrase ||
@@ -409,7 +409,7 @@ export function ProfilePanel({
       <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
           <h2 className="text-base sm:text-lg font-black tracking-tight flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#58CC02]" />
+            <Sparkles className="w-5 h-5 text-[var(--brand-green)]" />
             Publicações
           </h2>
           <span className="text-xs font-bold text-muted-foreground">
@@ -438,7 +438,7 @@ export function ProfilePanel({
                     navigate('/social')
                   }
                 }}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white font-black text-xs active:translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 edge-primary text-white font-black text-xs active:translate-y-0.5 cursor-pointer"
               >
                 Ir para o Feed
               </button>
@@ -461,7 +461,7 @@ export function ProfilePanel({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-xs">
+                        <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs">
                           {(profile.display_name || profile.username).charAt(0).toUpperCase()}
                         </div>
                       )}
@@ -523,7 +523,7 @@ export function ProfilePanel({
           <button
             type="button"
             onClick={() => setLogoutDialogOpen(true)}
-            className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-[#FF4B4B] hover:bg-[#FF4B4B]/90 active:translate-y-1 active:border-b-0 border-b-4 border-[#CC3C3C] text-white font-black text-xs transition-all shadow-sm cursor-pointer select-none"
+            className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-2xl bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] active:translate-y-1 active:border-b-0 border-b-4 edge-destructive text-white font-black text-xs transition-all shadow-sm cursor-pointer select-none"
           >
             <LogOut className="w-4 h-4" />
             <span>Deslogar do Sistema</span>
@@ -605,7 +605,7 @@ export function ProfilePanel({
       <AlertDialog open={logoutDialogOpen} onOpenChange={setLogoutDialogOpen}>
         <AlertDialogContent className="rounded-3xl border-2 max-w-sm">
           <AlertDialogHeader>
-            <div className="w-12 h-12 rounded-2xl bg-[#FF4B4B]/15 text-[#FF4B4B] flex items-center justify-center mx-auto mb-2">
+            <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] text-[var(--brand-red)] flex items-center justify-center mx-auto mb-2">
               <LogOut className="w-6 h-6" />
             </div>
             <AlertDialogTitle className="text-center font-black text-xl">
@@ -622,7 +622,7 @@ export function ProfilePanel({
             <AlertDialogAction
               onClick={handleLogout}
               disabled={isLoggingOut}
-              className="rounded-2xl font-black bg-[#FF4B4B] hover:bg-[#FF4B4B]/90 border-b-4 border-[#CC3C3C] text-white flex-1"
+              className="rounded-2xl font-black bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] border-b-4 edge-destructive text-white flex-1"
             >
               {isLoggingOut ? 'Saindo...' : 'Sim, deslogar'}
             </AlertDialogAction>

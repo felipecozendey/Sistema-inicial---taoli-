@@ -9,9 +9,9 @@ interface EnergyIconProps {
 
 export function EnergyIcon({ level, size = 'sm', showLabel = false }: EnergyIconProps) {
   const colors: Record<number, string> = {
-    1: 'text-[#58CC02]',
-    2: 'text-[#FFC800]',
-    3: 'text-[#FF4B4B]',
+    1: 'text-[var(--brand-green)]',
+    2: 'text-[var(--brand-amber)]',
+    3: 'text-[var(--brand-red)]',
   }
   const iconSize = size === 'sm' ? 'w-3.5 h-3.5' : 'w-5 h-5'
 

@@ -20,7 +20,7 @@ export function WorkoutHistoryView() {
 
   if (workoutHistory.length === 0) {
     return (
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-8 text-center">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-8 text-center">
         <Dumbbell className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" strokeWidth={2} />
         <p className="text-sm font-bold text-muted-foreground">
           Nenhum treino registrado ainda. Complete sua primeira ficha!
@@ -42,7 +42,7 @@ export function WorkoutHistoryView() {
         return (
           <div
             key={h.id}
-            className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-5 shadow-sm"
+            className="bg-card border-2 border-b-4 border-border rounded-3xl p-5 shadow-sm"
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
@@ -56,15 +56,15 @@ export function WorkoutHistoryView() {
               </div>
             </div>
             <div className="flex gap-3">
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1CB0F6]/10">
-                <Clock className="w-4 h-4 text-[#1CB0F6]" strokeWidth={2.5} />
-                <span className="text-sm font-extrabold text-[#1CB0F6]">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]">
+                <Clock className="w-4 h-4 text-[var(--brand-blue)]" strokeWidth={2.5} />
+                <span className="text-sm font-extrabold text-[var(--brand-blue)]">
                   {h.durationMinutes || 0} min
                 </span>
               </div>
-              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FF9600]/10">
-                <Weight className="w-4 h-4 text-[#FF9600]" strokeWidth={2.5} />
-                <span className="text-sm font-extrabold text-[#FF9600]">
+              <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--accent)_10%,transparent)]">
+                <Weight className="w-4 h-4 text-[var(--accent)]" strokeWidth={2.5} />
+                <span className="text-sm font-extrabold text-[var(--accent)]">
                   {((h.totalVolumeKg || 0) / 1000).toFixed(2)} Ton
                 </span>
               </div>

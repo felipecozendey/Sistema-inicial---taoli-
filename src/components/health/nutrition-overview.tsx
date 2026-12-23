@@ -260,15 +260,15 @@ export function NutritionOverview() {
                 Consumido Hoje
               </h4>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFC800]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-amber)]" />
                 <span className="font-bold">Carbo: {consumedPct.carbs}%</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF4B4B]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-red)]" />
                 <span className="font-bold">Prot: {consumedPct.protein}%</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1CB0F6]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-blue)]" />
                 <span className="font-bold">Gord: {consumedPct.fat}%</span>
               </div>
             </div>

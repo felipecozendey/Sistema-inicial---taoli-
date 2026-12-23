@@ -12,10 +12,10 @@ interface GameProgressProps {
 }
 
 const variantFill: Record<ProgressVariant, string> = {
-  success: 'bg-[#58CC02]',
-  blue: 'bg-[#1CB0F6]',
-  gold: 'bg-[#FFC800]',
-  danger: 'bg-[#FF4B4B]',
+  success: 'bg-[var(--brand-green)]',
+  blue: 'bg-[var(--brand-blue)]',
+  gold: 'bg-[var(--brand-amber)]',
+  danger: 'bg-[var(--brand-red)]',
 }
 
 const heightMap: Record<ProgressHeight, string> = {

@@ -32,13 +32,13 @@ export function WorkoutPlans() {
     <div className="space-y-4">
       <button
         onClick={() => setModalOpen(true)}
-        className="w-full py-4 rounded-2xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
+        className="w-full py-4 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
       >
         <Plus className="w-5 h-5" strokeWidth={3} /> Nova Ficha
       </button>
 
       {workoutRoutines.length === 0 ? (
-        <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-8 text-center">
+        <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-8 text-center">
           <Dumbbell className="w-12 h-12 text-muted-foreground/30 mx-auto mb-3" strokeWidth={2} />
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma ficha criada. Crie sua primeira!
@@ -52,7 +52,7 @@ export function WorkoutPlans() {
               <AccordionItem
                 key={r.id}
                 value={r.id}
-                className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl px-5 shadow-sm overflow-hidden border-t-2"
+                className="bg-card border-2 border-b-4 border-border rounded-3xl px-5 shadow-sm overflow-hidden border-t-2"
               >
                 <AccordionTrigger className="font-extrabold text-base hover:no-underline py-5">
                   <div className="flex items-center gap-2 text-left">
@@ -83,13 +83,13 @@ export function WorkoutPlans() {
                   <div className="flex gap-2 pt-2">
                     <button
                       onClick={() => setActiveRoutineId(r.id)}
-                      className="flex-1 py-3 rounded-2xl bg-[#58CC02] text-white font-extrabold text-sm border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-1"
+                      className="flex-1 py-3 rounded-2xl bg-[var(--brand-green)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-1"
                     >
                       <Play className="w-4 h-4" strokeWidth={2.5} /> Iniciar Ficha
                     </button>
                     <button
                       onClick={() => deleteWorkoutRoutine(r.id)}
-                      className="p-3 rounded-2xl bg-[#FF4B4B]/10 text-[#FF4B4B] border-b-4 border-[#FF4B4B]/20 active:translate-y-1 active:border-b-0 transition-all"
+                      className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] text-[var(--brand-red)] border-b-4 border-[color-mix(in_srgb,var(--brand-red)_20%,transparent)] active:translate-y-1 active:border-b-0 transition-all"
                     >
                       <Trash2 className="w-4 h-4" strokeWidth={2.5} />
                     </button>

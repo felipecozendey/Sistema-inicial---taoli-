@@ -126,7 +126,7 @@ export function WorkoutPlanModal({
                 />
                 <button
                   onClick={() => removeExercise(ex.id)}
-                  className="p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] transition-colors shrink-0"
+                  className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] transition-colors shrink-0"
                 >
                   <Trash2 className="w-4 h-4" strokeWidth={2.5} />
                 </button>
@@ -136,7 +136,7 @@ export function WorkoutPlanModal({
 
           <button
             onClick={addExercise}
-            className="w-full py-2.5 rounded-2xl border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] font-bold text-sm hover:bg-muted/30 transition-colors flex items-center justify-center gap-1"
+            className="w-full py-2.5 rounded-2xl border-2 border-dashed border-border font-bold text-sm hover:bg-muted/30 transition-colors flex items-center justify-center gap-1"
           >
             <Plus className="w-4 h-4" strokeWidth={2.5} /> Adicionar Exercício
           </button>
@@ -160,7 +160,7 @@ export function WorkoutPlanModal({
 
           <Button
             onClick={handleSave}
-            className="w-full py-3 rounded-2xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all"
+            className="w-full py-3 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all"
           >
             <Check className="w-5 h-5 mr-1" strokeWidth={2.5} /> Criar Ficha
           </Button>

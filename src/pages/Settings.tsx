@@ -164,7 +164,7 @@ export default function Settings() {
           <TabsList className="inline-flex w-auto min-w-full sm:min-w-0 p-1.5 rounded-2xl bg-muted/60 border-2 gap-1.5">
             <TabsTrigger
               value="general"
-              className="rounded-xl px-4 py-2 text-xs sm:text-sm font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
+              className="rounded-xl px-4 py-2 text-xs sm:text-sm font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
             >
               <Sliders className="w-4 h-4" />
               <span>Geral</span>
@@ -172,7 +172,7 @@ export default function Settings() {
 
             <TabsTrigger
               value="professionals"
-              className="rounded-xl px-4 py-2 text-xs sm:text-sm font-black transition-all data-[state=active]:bg-[#1CB0F6] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
+              className="rounded-xl px-4 py-2 text-xs sm:text-sm font-black transition-all data-[state=active]:bg-[var(--brand-blue)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-2"
             >
               <StethoscopeIcon size={16} />
               <span>Profissionais</span>
@@ -181,8 +181,8 @@ export default function Settings() {
                   className={cn(
                     'px-1.5 py-0.5 rounded-full text-[10px] font-black border leading-none transition-colors',
                     activeTab === 'professionals'
-                      ? 'bg-white text-[#1CB0F6] border-white'
-                      : 'bg-[#1CB0F6] text-white border-[#1CB0F6]',
+                      ? 'bg-white text-[var(--brand-blue)] border-white'
+                      : 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)]',
                   )}
                 >
                   {pendingInvitesCount}
@@ -205,7 +205,7 @@ export default function Settings() {
                     'flex flex-col items-center justify-center p-3.5 sm:p-4 rounded-2xl border-2 border-b-4 font-bold transition-all active:translate-y-1 active:border-b-0 cursor-pointer',
                     theme === opt.value
                       ? 'border-primary bg-primary/10 text-primary'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50 text-muted-foreground hover:bg-muted',
+                      : 'border-border bg-muted/50 text-muted-foreground hover:bg-muted',
                   )}
                 >
                   <opt.icon className="w-6 h-6 mb-2" strokeWidth={2.5} />
@@ -226,7 +226,7 @@ export default function Settings() {
                     'relative flex flex-col items-center gap-3 p-4 sm:p-5 rounded-2xl border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0 cursor-pointer',
                     colorTheme === ct.value
                       ? 'border-primary bg-primary/10'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/50',
+                      : 'border-border hover:bg-muted/50',
                   )}
                 >
                   {colorTheme === ct.value && (
@@ -238,7 +238,7 @@ export default function Settings() {
                     {ct.colors.map((c) => (
                       <span
                         key={c}
-                        className="w-7 h-7 rounded-full border-2 border-white dark:border-[#3B4A55] shadow-sm"
+                        className="w-7 h-7 rounded-full border-2 border-white dark:border-border shadow-sm"
                         style={{ backgroundColor: c }}
                       />
                     ))}
@@ -253,8 +253,8 @@ export default function Settings() {
             to="/profile"
             className="flex items-center gap-3 bg-card rounded-3xl p-5 sm:p-6 shadow-sm border border-b-4 hover:shadow-md transition-all active:translate-y-1"
           >
-            <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 flex items-center justify-center shrink-0">
-              <UserCircle className="w-6 h-6 text-[#1CB0F6]" strokeWidth={2} />
+            <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] flex items-center justify-center shrink-0">
+              <UserCircle className="w-6 h-6 text-[var(--brand-blue)]" strokeWidth={2} />
             </div>
             <div className="flex-1 min-w-0">
               <div className="font-extrabold text-foreground">Gerenciar Perfil</div>
@@ -264,17 +264,17 @@ export default function Settings() {
             </div>
           </Link>
 
-          <section className="bg-card rounded-3xl p-6 md:p-8 shadow-sm border-2 border-[#FF4B4B]/30 space-y-6">
+          <section className="bg-card rounded-3xl p-6 md:p-8 shadow-sm border-2 border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)] space-y-6">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-[#FF4B4B]/15 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-6 h-6 text-[#FF4B4B]" strokeWidth={2.5} />
+              <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-6 h-6 text-[var(--brand-red)]" strokeWidth={2.5} />
               </div>
-              <h3 className="text-xl font-extrabold text-[#FF4B4B]">Zona de Perigo</h3>
+              <h3 className="text-xl font-extrabold text-[var(--brand-red)]">Zona de Perigo</h3>
             </div>
 
             <AlertDialog open={resetOpen} onOpenChange={setResetOpen}>
               <AlertDialogTrigger asChild>
-                <button className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[#FF4B4B] text-white font-extrabold border-2 border-b-4 border-[#DC2626] active:translate-y-1 active:border-b-0 transition-all cursor-pointer">
+                <button className="w-full flex items-center justify-center gap-2 px-6 py-4 rounded-2xl bg-[var(--brand-red)] text-white font-extrabold border-2 border-b-4 edge-destructive active:translate-y-1 active:border-b-0 transition-all cursor-pointer">
                   <AlertTriangle className="w-5 h-5" strokeWidth={2.5} />
                   Apagar Todos os Meus Dados
                 </button>
@@ -295,7 +295,7 @@ export default function Settings() {
                   </AlertDialogCancel>
                   <AlertDialogAction
                     onClick={() => hardReset()}
-                    className="rounded-2xl bg-[#FF4B4B] text-white font-extrabold hover:bg-[#DC2626] border-b-4 border-[#CC3C3C]"
+                    className="rounded-2xl bg-[var(--brand-red)] text-white font-extrabold hover:bg-[color-mix(in_srgb,var(--brand-red)_85%,black)] border-b-4 edge-destructive"
                   >
                     Sim, apagar tudo
                   </AlertDialogAction>
@@ -312,7 +312,7 @@ export default function Settings() {
             {/* Cabeçalho */}
             <div className="flex items-start sm:items-center justify-between gap-3 border-b pb-5">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center shrink-0 border border-[#1CB0F6]/30">
+                <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
                   <StethoscopeIcon size={24} />
                 </div>
                 <div>
@@ -325,7 +325,7 @@ export default function Settings() {
               </div>
 
               {pendingInvitesCount > 0 && (
-                <Badge className="bg-[#1CB0F6] hover:bg-[#1CB0F6] text-white font-black text-xs rounded-full px-2.5 py-1 shrink-0 border-b-2 border-[#1899d6]">
+                <Badge className="bg-[var(--brand-blue)] hover:bg-[var(--brand-blue)] text-white font-black text-xs rounded-full px-2.5 py-1 shrink-0 border-b-2 edge-secondary">
                   {pendingInvitesCount} pendente(s)
                 </Badge>
               )}
@@ -333,9 +333,9 @@ export default function Settings() {
 
             {/* Banner Discreto para Usuário Profissional */}
             {isProfessional && (
-              <div className="p-4 rounded-2xl bg-[#1CB0F6]/10 border-2 border-[#1CB0F6]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="p-4 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#1CB0F6] text-white flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[var(--brand-blue)] text-white flex items-center justify-center shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
@@ -350,7 +350,7 @@ export default function Settings() {
 
                 <Link
                   to="/professional"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#1CB0F6] hover:bg-[#1899d6] text-white text-xs font-black border-b-2 border-[#147eb0] active:border-b-0 active:translate-y-0.5 transition-all shrink-0"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white text-xs font-black border-b-2 edge-secondary active:border-b-0 active:translate-y-0.5 transition-all shrink-0"
                 >
                   <span>Abrir Painel Pro</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -362,7 +362,7 @@ export default function Settings() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Inbox className="w-4 h-4 text-[#1CB0F6]" />
+                  <Inbox className="w-4 h-4 text-[var(--brand-blue)]" />
                   <h4 className="text-sm font-black uppercase tracking-wider text-foreground">
                     Convites Recebidos
                   </h4>
@@ -392,7 +392,7 @@ export default function Settings() {
                         className="p-4 rounded-2xl border-2 bg-card hover:bg-muted/10 transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-xs"
                       >
                         <div className="flex items-start gap-3 min-w-0 flex-1">
-                          <div className="w-11 h-11 rounded-2xl bg-[#1CB0F6] text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs mt-0.5">
+                          <div className="w-11 h-11 rounded-2xl bg-[var(--brand-blue)] text-white flex items-center justify-center font-black text-sm shrink-0 shadow-xs mt-0.5">
                             {initials}
                           </div>
                           <div className="space-y-1 min-w-0 flex-1">
@@ -402,7 +402,7 @@ export default function Settings() {
                               </span>
                               <Badge
                                 variant="outline"
-                                className="text-[10px] font-bold text-[#1CB0F6] border-[#1CB0F6]/40 bg-[#1CB0F6]/5"
+                                className="text-[10px] font-bold text-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)]"
                               >
                                 {invite.professional_profession || 'Profissional da Saúde'}
                               </Badge>
@@ -447,7 +447,7 @@ export default function Settings() {
                             size="sm"
                             onClick={() => handleOpenAcceptModal(invite)}
                             disabled={isSubmittingConsent}
-                            className="rounded-xl h-9 px-4 text-xs font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-2 border-[#46a302] active:border-b-0 active:translate-y-0.5 flex-1 sm:flex-initial"
+                            className="rounded-xl h-9 px-4 text-xs font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] text-white border-b-2 edge-primary active:border-b-0 active:translate-y-0.5 flex-1 sm:flex-initial"
                           >
                             Aceitar Convite
                           </Button>
@@ -463,7 +463,7 @@ export default function Settings() {
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <UserCheck2 className="w-4 h-4 text-[#58CC02]" />
+                  <UserCheck2 className="w-4 h-4 text-[var(--brand-green)]" />
                   <h4 className="text-sm font-black uppercase tracking-wider text-foreground">
                     Profissionais Vinculados
                   </h4>
@@ -496,7 +496,7 @@ export default function Settings() {
                         className="p-4 rounded-2xl border-2 bg-card flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs shadow-xs"
                       >
                         <div className="flex items-start gap-3 min-w-0 flex-1">
-                          <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs mt-0.5">
+                          <div className="w-10 h-10 rounded-2xl bg-[var(--brand-blue)] text-white flex items-center justify-center font-black text-xs shrink-0 shadow-xs mt-0.5">
                             {initials}
                           </div>
                           <div className="space-y-1.5 min-w-0 flex-1">
@@ -533,7 +533,7 @@ export default function Settings() {
                                   Áreas liberadas:
                                 </span>
                                 {link.allow_multidisciplinary && (
-                                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full border bg-[#CE82FF]/10 text-[#CE82FF] border-[#CE82FF]/30">
+                                  <span className="text-[10px] font-black px-2 py-0.5 rounded-full border bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] text-[var(--brand-purple)] border-[color-mix(in_srgb,var(--brand-purple)_30%,transparent)]">
                                     ✦ Multidisciplinar
                                   </span>
                                 )}
@@ -572,7 +572,7 @@ export default function Settings() {
                                 size="sm"
                                 variant="outline"
                                 onClick={() => setManagingLink(link)}
-                                className="h-9 text-xs font-bold border-2 rounded-xl border-[#1CB0F6]/40 text-[#1CB0F6] hover:bg-[#1CB0F6]/10"
+                                className="h-9 text-xs font-bold border-2 rounded-xl border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] text-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]"
                               >
                                 Gerenciar Acesso
                               </Button>
@@ -654,7 +654,7 @@ export default function Settings() {
             <AlertDialogAction
               onClick={handleEndLinkConfirm}
               disabled={isEnding}
-              className="rounded-2xl font-black bg-[#FF4B4B] hover:bg-[#FF4B4B]/90 border-b-4 border-[#CC3C3C] text-white flex-1"
+              className="rounded-2xl font-black bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] border-b-4 edge-destructive text-white flex-1"
             >
               {isEnding ? 'Encerrando...' : 'Sim, encerrar vínculo'}
             </AlertDialogAction>

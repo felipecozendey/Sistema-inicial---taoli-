@@ -23,7 +23,7 @@ export default function Studies() {
     <div className="max-w-4xl mx-auto space-y-6 animate-fade-in-up pb-10">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6]/15 flex items-center justify-center text-[#1CB0F6] shrink-0">
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] flex items-center justify-center text-[var(--brand-blue)] shrink-0">
             <GraduationCap className="w-6 h-6" strokeWidth={2.5} />
           </div>
           <div className="min-w-0">

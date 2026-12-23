@@ -102,23 +102,23 @@ export function WorkoutDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#FF9600]/15 flex items-center justify-center">
-            <Weight className="w-6 h-6 text-[#FF9600]" strokeWidth={2.5} />
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--accent)_15%,transparent)] flex items-center justify-center">
+            <Weight className="w-6 h-6 text-[var(--accent)]" strokeWidth={2.5} />
           </div>
           <div>
             <p className="text-sm font-bold text-muted-foreground">Volume Semanal</p>
-            <p className="text-3xl font-extrabold text-[#FF9600]">
+            <p className="text-3xl font-extrabold text-[var(--accent)]">
               {(weeklyVolume / 1000).toFixed(2)} <span className="text-lg">Ton</span>
             </p>
           </div>
         </div>
       </div>
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
-          <Dumbbell className="w-5 h-5 text-[#58CC02]" strokeWidth={2.5} />
+          <Dumbbell className="w-5 h-5 text-[var(--brand-green)]" strokeWidth={2.5} />
           <h3 className="text-lg font-extrabold">Constância de Treinos</h3>
         </div>
         <div className="h-48">
@@ -136,17 +136,22 @@ export function WorkoutDashboard() {
                 <Tooltip
                   contentStyle={{ borderRadius: '12px', border: '1px solid hsl(var(--border))' }}
                 />
-                <Bar dataKey="treinos" name="Treinos" fill="#58CC02" radius={[8, 8, 0, 0]} />
+                <Bar
+                  dataKey="treinos"
+                  name="Treinos"
+                  fill="var(--brand-green)"
+                  radius={[8, 8, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </ChartContainer>
         </div>
       </div>
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4 gap-2 flex-wrap">
           <div className="flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#1CB0F6]" strokeWidth={2.5} />
+            <TrendingUp className="w-5 h-5 text-[var(--brand-blue)]" strokeWidth={2.5} />
             <h3 className="text-lg font-extrabold">Sobrecarga Progressiva</h3>
           </div>
           <Select value={selectedExercise} onValueChange={setSelectedExercise}>
@@ -187,9 +192,9 @@ export function WorkoutDashboard() {
                     type="monotone"
                     dataKey="weight"
                     name="Carga (kg)"
-                    stroke="#1CB0F6"
+                    stroke="var(--brand-blue)"
                     strokeWidth={3}
-                    dot={{ fill: '#1CB0F6', r: 4 }}
+                    dot={{ fill: 'var(--brand-blue)', r: 4 }}
                   />
                 </LineChart>
               </ResponsiveContainer>
