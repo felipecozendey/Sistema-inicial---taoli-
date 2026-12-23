@@ -15,7 +15,7 @@ export default function Landing() {
   }, [loadSiteData])
 
   return (
-    <div className="min-h-screen bg-background flex flex-col text-foreground selection:bg-[#58CC02]/20">
+    <div className="min-h-screen bg-background flex flex-col text-foreground selection:bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
       <LandingNavbar />
 
       <main className="flex-1">

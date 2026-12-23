@@ -11,11 +11,11 @@ export function LandingHero() {
   return (
     <section className="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 border-b">
       {/* Background decoration dots/gradient */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#58CC02]/5 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[color-mix(in_srgb,var(--brand-green)_5%,transparent)] via-transparent to-transparent pointer-events-none" />
 
       <div className="max-w-4xl mx-auto px-4 text-center relative z-10 space-y-6 sm:space-y-8 animate-fade-in-up">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#58CC02]/15 border-2 border-[#58CC02]/30 text-[#58CC02] text-xs sm:text-sm font-black shadow-sm">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] text-[var(--brand-green)] text-xs sm:text-sm font-black shadow-sm">
           <Sparkles className="w-4 h-4" />
           <span>Produtividade Gamificada com Filosofia Duolingo</span>
         </div>
@@ -75,15 +75,15 @@ export function LandingHero() {
         {/* Quick Highlights Duolingo Chips */}
         <div className="pt-6 flex flex-wrap items-center justify-center gap-4 text-xs font-black text-muted-foreground">
           <div className="flex items-center gap-1.5 bg-card border-2 rounded-2xl px-3 py-1.5 shadow-sm">
-            <Zap className="w-4 h-4 text-[#FFC800]" />
+            <Zap className="w-4 h-4 text-[var(--brand-amber)]" />
             <span>Zero Lag & Offline-Ready</span>
           </div>
           <div className="flex items-center gap-1.5 bg-card border-2 rounded-2xl px-3 py-1.5 shadow-sm">
-            <Flame className="w-4 h-4 text-[#FF4B4B]" />
+            <Flame className="w-4 h-4 text-[var(--brand-red)]" />
             <span>Streaks Diários</span>
           </div>
           <div className="flex items-center gap-1.5 bg-card border-2 rounded-2xl px-3 py-1.5 shadow-sm">
-            <ShieldCheck className="w-4 h-4 text-[#58CC02]" />
+            <ShieldCheck className="w-4 h-4 text-[var(--brand-green)]" />
             <span>Privacidade Total</span>
           </div>
         </div>

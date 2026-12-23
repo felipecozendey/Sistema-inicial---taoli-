@@ -9,10 +9,10 @@ export function LandingFinalCta() {
   const { settings, flags } = useSiteSettingsStore()
 
   return (
-    <section className="py-16 sm:py-24 border-b bg-gradient-to-br from-[#58CC02]/10 via-background to-[#1CB0F6]/10 relative overflow-hidden">
+    <section className="py-16 sm:py-24 border-b bg-gradient-to-br from-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] via-background to-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] relative overflow-hidden">
       <div className="max-w-4xl mx-auto px-4 text-center space-y-6 sm:space-y-8 relative z-10">
-        <div className="w-16 h-16 rounded-3xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center mx-auto shadow-sm">
-          <Sparkles className="w-8 h-8 text-[#58CC02]" />
+        <div className="w-16 h-16 rounded-3xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center mx-auto shadow-sm">
+          <Sparkles className="w-8 h-8 text-[var(--brand-green)]" />
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground">

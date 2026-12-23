@@ -13,8 +13,8 @@ export function LandingNavbar() {
     <header className="sticky top-0 z-50 backdrop-blur-md bg-background/85 border-b">
       <div className="max-w-6xl mx-auto px-4 h-16 sm:h-20 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center transition-transform group-hover:scale-105">
-            <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-[#58CC02]" />
+          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center transition-transform group-hover:scale-105">
+            <Sparkles className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--brand-green)]" />
           </div>
           <span className="font-black text-lg sm:text-xl tracking-tight text-foreground">
             {brandName}

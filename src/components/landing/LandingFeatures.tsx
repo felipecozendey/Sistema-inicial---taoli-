@@ -32,7 +32,7 @@ export function LandingFeatures() {
     <section className="py-16 sm:py-24 border-b bg-muted/20">
       <div className="max-w-6xl mx-auto px-4 space-y-12">
         <div className="text-center space-y-3 max-w-2xl mx-auto">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1CB0F6]/15 text-[#1CB0F6] text-xs font-black">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] text-xs font-black">
             <span>Funcionalidades Integradas</span>
           </div>
           <h2 className="text-2xl sm:text-4xl font-black tracking-tight text-foreground">
