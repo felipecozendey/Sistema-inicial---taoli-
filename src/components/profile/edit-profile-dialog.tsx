@@ -136,7 +136,7 @@ export function EditProfileDialog() {
                 <button
                   type="button"
                   onClick={() => removeLink(link.id)}
-                  className="text-muted-foreground hover:text-[#FF4B4B] transition-colors"
+                  className="text-muted-foreground hover:text-[var(--brand-red)] transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -170,7 +170,7 @@ export function EditProfileDialog() {
               <button
                 type="button"
                 onClick={addLink}
-                className="shrink-0 w-10 h-10 rounded-2xl bg-[#1CB0F6] text-white flex items-center justify-center border-2 border-b-4 border-[#0E8FCF] active:translate-y-1 active:border-b-0 transition-all"
+                className="shrink-0 w-10 h-10 rounded-2xl bg-[var(--brand-blue)] text-white flex items-center justify-center border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_80%,black)] active:translate-y-1 active:border-b-0 transition-all"
               >
                 <Plus className="w-5 h-5" strokeWidth={2.5} />
               </button>

@@ -241,8 +241,8 @@ export default function ProfessionalPage() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6 pb-16 animate-fade-in px-2 sm:px-4">
-      {/* Header com identidade azul #1CB0F6 */}
-      <div className="bg-gradient-to-r from-[#1CB0F6] to-[#0284c7] rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
+      {/* Header com identidade azul var(--brand-blue) */}
+      <div className="bg-gradient-to-r from-[var(--brand-blue)] to-[color-mix(in_srgb,var(--brand-blue)_75%,black)] rounded-3xl p-6 text-white shadow-md relative overflow-hidden">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 relative z-10">
           <div className="flex items-center gap-3.5">
             <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm border-2 border-white/30 flex items-center justify-center shrink-0">
@@ -251,7 +251,7 @@ export default function ProfessionalPage() {
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-2xl font-black tracking-tight">{proBrandName}</h1>
-                <Badge className="bg-white text-[#1CB0F6] hover:bg-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
+                <Badge className="bg-white text-[var(--brand-blue)] hover:bg-white text-[10px] font-black uppercase px-2 py-0.5 rounded-full">
                   Consultório Pro
                 </Badge>
               </div>
@@ -266,7 +266,7 @@ export default function ProfessionalPage() {
           <Button
             type="button"
             onClick={() => setClinicModalOpen(true)}
-            className="rounded-2xl h-10 px-4 font-black bg-white text-[#1CB0F6] hover:bg-white/90 border-b-4 border-slate-300 active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-2 shadow-sm"
+            className="rounded-2xl h-10 px-4 font-black bg-white text-[var(--brand-blue)] hover:bg-white/90 border-b-4 border-slate-300 active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-2 shadow-sm"
           >
             <Settings className="w-4 h-4" />
             <span>Configurar Consultório</span>
@@ -289,8 +289,8 @@ export default function ProfessionalPage() {
               className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-black transition-all shrink-0 border-2 ${
                 isSelected
                   ? isGroupsPro
-                    ? 'bg-[#58CC02] text-white border-[#58CC02] border-b-4 shadow-sm'
-                    : 'bg-[#1CB0F6] text-white border-[#1CB0F6] border-b-4'
+                    ? 'bg-[var(--brand-green)] text-white border-[var(--brand-green)] border-b-4 shadow-sm'
+                    : 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)] border-b-4'
                   : 'bg-card text-muted-foreground border-transparent hover:bg-muted'
               }`}
             >
@@ -307,7 +307,7 @@ export default function ProfessionalPage() {
                 </span>
               )}
               {isGroupsPro && (
-                <Badge className="bg-[#CE82FF] text-white text-[9px] font-black uppercase px-1.5 py-0.2 rounded-md ml-0.5">
+                <Badge className="bg-[var(--brand-purple)] text-white text-[9px] font-black uppercase px-1.5 py-0.2 rounded-md ml-0.5">
                   Pro
                 </Badge>
               )}
@@ -326,7 +326,7 @@ export default function ProfessionalPage() {
                 <span className="text-[11px] font-bold uppercase tracking-wider">
                   Pacientes Ativos
                 </span>
-                <Users className="w-4 h-4 text-[#1CB0F6]" />
+                <Users className="w-4 h-4 text-[var(--brand-blue)]" />
               </div>
               <div className="text-2xl font-black text-foreground">{activePatients.length}</div>
               <div className="text-[10px] text-muted-foreground font-semibold">
@@ -339,7 +339,7 @@ export default function ProfessionalPage() {
                 <span className="text-[11px] font-bold uppercase tracking-wider">
                   Consultas Hoje
                 </span>
-                <Calendar className="w-4 h-4 text-[#58CC02]" />
+                <Calendar className="w-4 h-4 text-[var(--brand-green)]" />
               </div>
               <div className="text-2xl font-black text-foreground">{appointmentsToday.length}</div>
               <div className="text-[10px] text-muted-foreground font-semibold">
@@ -364,19 +364,21 @@ export default function ProfessionalPage() {
 
             <div
               onClick={() => setActiveTab('patients')}
-              className="p-4 rounded-3xl border-2 bg-card shadow-sm space-y-1 cursor-pointer hover:border-[#1CB0F6]/50 transition-all"
+              className="p-4 rounded-3xl border-2 bg-card shadow-sm space-y-1 cursor-pointer hover:border-[color-mix(in_srgb,var(--brand-blue)_50%,transparent)] transition-all"
               title="Ir para a lista de pacientes"
             >
               <div className="flex items-center justify-between text-muted-foreground">
                 <span className="text-[11px] font-bold uppercase tracking-wider">
                   Anotações Clínicas
                 </span>
-                <FileText className="w-4 h-4 text-[#FFC800]" />
+                <FileText className="w-4 h-4 text-[var(--brand-amber)]" />
               </div>
               <div className="text-2xl font-black text-foreground">{notes.length}</div>
               <div className="text-[10px] text-muted-foreground font-semibold flex items-center justify-between">
                 <span>Evoluções salvas</span>
-                <span className="text-[9px] text-[#1CB0F6] font-bold">Ver pacientes →</span>
+                <span className="text-[9px] text-[var(--brand-blue)] font-bold">
+                  Ver pacientes →
+                </span>
               </div>
             </div>
           </div>
@@ -386,7 +388,7 @@ export default function ProfessionalPage() {
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-black text-base text-foreground flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-[#1CB0F6]" />
+                  <Calendar className="w-4 h-4 text-[var(--brand-blue)]" />
                   Próximas Consultas
                 </h3>
                 <p className="text-xs text-muted-foreground">
@@ -396,7 +398,7 @@ export default function ProfessionalPage() {
 
               <Button
                 onClick={() => setAppointmentModalOpen(true)}
-                className="rounded-2xl h-9 px-3.5 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-1.5"
+                className="rounded-2xl h-9 px-3.5 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-1.5"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Nova Consulta</span>
@@ -426,7 +428,7 @@ export default function ProfessionalPage() {
                       <div className="text-xs text-muted-foreground font-semibold">
                         {appt.title || 'Consulta'}
                       </div>
-                      <div className="text-[11px] font-bold text-[#1CB0F6] flex items-center gap-1 flex-wrap">
+                      <div className="text-[11px] font-bold text-[var(--brand-blue)] flex items-center gap-1 flex-wrap">
                         <Clock className="w-3.5 h-3.5" />
                         <span>
                           {new Date(appt.scheduled_at).toLocaleString('pt-BR', {
@@ -437,7 +439,7 @@ export default function ProfessionalPage() {
                         </span>
                         {appt.location_name && (
                           <span className="px-2 py-0.5 rounded-full text-[9px] font-bold border flex items-center gap-1 bg-muted/60 text-foreground ml-1">
-                            <MapPin className="w-2.5 h-2.5 text-[#1CB0F6]" />
+                            <MapPin className="w-2.5 h-2.5 text-[var(--brand-blue)]" />
                             <span className="truncate max-w-[110px]">{appt.location_name}</span>
                           </span>
                         )}
@@ -486,7 +488,7 @@ export default function ProfessionalPage() {
               <select
                 value={patientStatusFilter}
                 onChange={(e) => setPatientStatusFilter(e.target.value as any)}
-                className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#1CB0F6]"
+                className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               >
                 <option value="all">Todos os Status</option>
                 <option value="active">🟢 Ativos</option>
@@ -497,7 +499,7 @@ export default function ProfessionalPage() {
               <select
                 value={patientLocationFilter}
                 onChange={(e) => setPatientLocationFilter(e.target.value)}
-                className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#1CB0F6]"
+                className="h-11 px-3 rounded-2xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               >
                 <option value="all">Todos os locais</option>
                 <option value="none">Sem local</option>
@@ -555,7 +557,7 @@ export default function ProfessionalPage() {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center font-black text-sm shrink-0">
+                      <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center font-black text-sm shrink-0">
                         {(p.patient_name || p.patient_email || 'P')[0].toUpperCase()}
                       </div>
                       <div className="min-w-0">
@@ -567,7 +569,7 @@ export default function ProfessionalPage() {
                               Offline
                             </span>
                           ) : p.status === 'active' ? (
-                            <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[#58CC02]/15 text-[#58CC02] border border-[#58CC02]/30 shrink-0">
+                            <span className="px-2 py-0.5 rounded-full text-[9px] font-black uppercase tracking-wider bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] shrink-0">
                               Online
                             </span>
                           ) : null}
@@ -606,7 +608,9 @@ export default function ProfessionalPage() {
                                     >
                                       <span
                                         className="w-1.5 h-1.5 rounded-full shrink-0"
-                                        style={{ backgroundColor: matched?.color || '#1CB0F6' }}
+                                        style={{
+                                          backgroundColor: matched?.color || 'var(--brand-blue)',
+                                        }}
                                       />
                                       <span className="truncate max-w-[90px]">{locName}</span>
                                     </span>
@@ -627,7 +631,7 @@ export default function ProfessionalPage() {
                                 <PopoverTrigger asChild>
                                   <button
                                     type="button"
-                                    className="p-1 rounded-lg border hover:bg-muted text-muted-foreground hover:text-[#1CB0F6] transition-colors"
+                                    className="p-1 rounded-lg border hover:bg-muted text-muted-foreground hover:text-[var(--brand-blue)] transition-colors"
                                     title="Editar locais de atendimento"
                                   >
                                     <MapPin className="w-3 h-3" />
@@ -641,7 +645,7 @@ export default function ProfessionalPage() {
                                   <div className="space-y-2">
                                     <div className="flex items-center justify-between pb-1 border-b">
                                       <span className="text-[11px] font-black text-foreground flex items-center gap-1">
-                                        <MapPin className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                                        <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                                         Locais de Atendimento
                                       </span>
                                       <span className="text-[9px] text-muted-foreground font-semibold">
@@ -678,7 +682,9 @@ export default function ProfessionalPage() {
                                             />
                                             <span
                                               className="w-2 h-2 rounded-full shrink-0"
-                                              style={{ backgroundColor: loc.color || '#1CB0F6' }}
+                                              style={{
+                                                backgroundColor: loc.color || 'var(--brand-blue)',
+                                              }}
                                             />
                                             <span className="truncate font-bold text-foreground">
                                               {loc.name}
@@ -729,7 +735,7 @@ export default function ProfessionalPage() {
                               setPatientToRestore(p)
                             }}
                             title="Restaurar vínculo"
-                            className="h-8 px-2.5 rounded-xl border-2 border-[#58CC02]/40 text-[#58CC02] hover:bg-[#58CC02]/10 hover:border-[#58CC02] font-black text-xs flex items-center gap-1 transition-all"
+                            className="h-8 px-2.5 rounded-xl border-2 border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] text-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] hover:border-[var(--brand-green)] font-black text-xs flex items-center gap-1 transition-all"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Restaurar</span>
@@ -770,7 +776,7 @@ export default function ProfessionalPage() {
             </div>
             <Button
               onClick={() => setAppointmentModalOpen(true)}
-              className="rounded-2xl h-11 px-5 font-black bg-[#1CB0F6] hover:bg-[#1899d6] text-white border-b-4 border-[#1899d6] active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-2 shadow-sm shrink-0"
+              className="rounded-2xl h-11 px-5 font-black bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:border-b-0 active:translate-y-1 transition-all text-xs flex items-center gap-2 shadow-sm shrink-0"
             >
               <Plus className="w-4 h-4" />
               <span>Agendar Consulta</span>
@@ -781,7 +787,7 @@ export default function ProfessionalPage() {
           <div className="p-3 rounded-3xl border-2 bg-card flex flex-wrap items-center justify-between gap-2.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="text-[11px] font-black text-foreground mr-1 flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <Calendar className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 Período:
               </span>
               <button
@@ -792,7 +798,7 @@ export default function ProfessionalPage() {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all border-2 ${
                   appointmentDatePreset === 'all'
-                    ? 'bg-[#1CB0F6] text-white border-[#1CB0F6] border-b-3'
+                    ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)] border-b-3'
                     : 'bg-muted/40 border-transparent text-muted-foreground hover:bg-muted'
                 }`}
               >
@@ -806,7 +812,7 @@ export default function ProfessionalPage() {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all border-2 ${
                   appointmentDatePreset === 'today'
-                    ? 'bg-[#1CB0F6] text-white border-[#1CB0F6] border-b-3'
+                    ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)] border-b-3'
                     : 'bg-muted/40 border-transparent text-muted-foreground hover:bg-muted'
                 }`}
               >
@@ -820,7 +826,7 @@ export default function ProfessionalPage() {
                 }}
                 className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all border-2 ${
                   appointmentDatePreset === 'this_week'
-                    ? 'bg-[#1CB0F6] text-white border-[#1CB0F6] border-b-3'
+                    ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)] border-b-3'
                     : 'bg-muted/40 border-transparent text-muted-foreground hover:bg-muted'
                 }`}
               >
@@ -843,13 +849,13 @@ export default function ProfessionalPage() {
 
             <div className="flex items-center gap-2">
               <span className="text-[11px] font-black text-foreground flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 Local:
               </span>
               <select
                 value={appointmentLocationFilter}
                 onChange={(e) => setAppointmentLocationFilter(e.target.value)}
-                className="h-8 px-2.5 rounded-xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[#1CB0F6]"
+                className="h-8 px-2.5 rounded-xl border-2 bg-card text-xs font-bold text-foreground focus:outline-none focus:ring-2 focus:ring-[var(--brand-blue)]"
               >
                 <option value="all">Todos os locais</option>
                 <option value="none">Sem local</option>
@@ -884,7 +890,7 @@ export default function ProfessionalPage() {
                       <div className="font-black text-sm text-foreground flex items-center gap-2 flex-wrap">
                         <span>{appt.patient_name}</span>
                         {appt.status === 'scheduled' && (
-                          <Badge className="bg-[#1CB0F6] text-white text-[9px] font-black uppercase">
+                          <Badge className="bg-[var(--brand-blue)] text-white text-[9px] font-black uppercase">
                             Agendada
                           </Badge>
                         )}
@@ -910,7 +916,7 @@ export default function ProfessionalPage() {
                         {/* Mini-chip de local da consulta */}
                         {appt.location_name && (
                           <span className="px-2 py-0.5 rounded-full text-[9px] font-bold border flex items-center gap-1 bg-muted/60 text-foreground">
-                            <MapPin className="w-2.5 h-2.5 text-[#1CB0F6]" />
+                            <MapPin className="w-2.5 h-2.5 text-[var(--brand-blue)]" />
                             <span className="truncate max-w-[120px]">{appt.location_name}</span>
                           </span>
                         )}
@@ -919,7 +925,7 @@ export default function ProfessionalPage() {
                         {appt.title || 'Consulta'}
                       </div>
                       <div className="text-xs text-foreground font-bold flex items-center gap-1.5 flex-wrap">
-                        <Clock className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                        <Clock className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                         <span>
                           {new Date(appt.scheduled_at).toLocaleString('pt-BR', {
                             dateStyle: 'long',
@@ -1007,7 +1013,7 @@ export default function ProfessionalPage() {
       >
         <AlertDialogContent className="max-w-md rounded-3xl border-2 p-6 shadow-2xl">
           <AlertDialogHeader>
-            <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mb-1">
+            <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mb-1">
               <RotateCcw className="w-6 h-6" />
             </div>
             <AlertDialogTitle className="text-lg font-black text-foreground">
@@ -1035,7 +1041,7 @@ export default function ProfessionalPage() {
                   setRestoring(false)
                 }
               }}
-              className="rounded-2xl font-black bg-[#58CC02] hover:bg-[#46a302] text-white border-b-4 border-[#3c8c02] active:border-b-0 active:translate-y-1 transition-all"
+              className="rounded-2xl font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:border-b-0 active:translate-y-1 transition-all"
             >
               {restoring ? 'Restaurando...' : 'Restaurar'}
             </AlertDialogAction>

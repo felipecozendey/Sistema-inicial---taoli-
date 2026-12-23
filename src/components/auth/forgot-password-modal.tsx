@@ -74,8 +74,8 @@ export function ForgotPasswordModal({
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-[calc(100vw-2rem)] w-full sm:max-w-sm rounded-3xl border-2 p-6 gap-4">
         <DialogHeader className="space-y-1.5 text-center sm:text-center">
-          <div className="w-14 h-14 rounded-3xl bg-[#FFC800]/15 border-2 border-[#FFC800]/30 flex items-center justify-center mx-auto">
-            <Mail className="w-7 h-7 text-[#FFC800] dark:text-[#FFC800]" aria-hidden="true" />
+          <div className="w-14 h-14 rounded-3xl bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-amber)_30%,transparent)] flex items-center justify-center mx-auto">
+            <Mail className="w-7 h-7 text-[var(--brand-amber)]" aria-hidden="true" />
           </div>
           <DialogTitle className="text-xl font-black tracking-tight text-foreground">
             Recuperar senha

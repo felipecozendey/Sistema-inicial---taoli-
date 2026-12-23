@@ -87,11 +87,11 @@ export function AuthScreen() {
 
       <div className="w-full max-w-sm space-y-6 animate-fade-in-up my-auto">
         <div className="text-center space-y-2">
-          <div className="w-16 h-16 rounded-3xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center mx-auto shadow-sm">
-            <Sparkles className="w-8 h-8 text-[#58CC02]" />
+          <div className="w-16 h-16 rounded-3xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center mx-auto shadow-sm">
+            <Sparkles className="w-8 h-8 text-[var(--brand-green)]" />
           </div>
           <div className="space-y-0.5">
-            <span className="text-[11px] font-black uppercase tracking-wider text-[#58CC02]">
+            <span className="text-[11px] font-black uppercase tracking-wider text-[var(--brand-green)]">
               {brandName}
             </span>
             <h1 className="text-2xl font-black tracking-tight text-foreground">
@@ -143,7 +143,7 @@ export function AuthScreen() {
           )}
 
           {successMsg && (
-            <div className="p-3 rounded-2xl bg-[#58CC02]/10 border border-[#58CC02]/20 text-xs text-[#58CC02] font-bold flex items-center gap-2">
+            <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-xs text-[var(--brand-green)] font-bold flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>{successMsg}</span>
             </div>
@@ -167,7 +167,7 @@ export function AuthScreen() {
             <button
               type="button"
               onClick={() => setForgotOpen(true)}
-              className="mx-auto block text-xs font-bold text-[#1CB0F6] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
+              className="mx-auto block text-xs font-bold text-[var(--brand-blue)] hover:underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
             >
               Esqueci minha senha?
             </button>
@@ -196,7 +196,7 @@ export function AuthScreen() {
                 setError(null)
                 setSuccessMsg(null)
               }}
-              className="text-[#1CB0F6] font-black hover:underline cursor-pointer"
+              className="text-[var(--brand-blue)] font-black hover:underline cursor-pointer"
             >
               {isSignUp ? 'Entrar' : 'Criar conta'}
             </button>
