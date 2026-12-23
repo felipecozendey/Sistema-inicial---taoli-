@@ -70,7 +70,7 @@ export function ManageGroupModal({
       <DialogContent className="rounded-3xl border-2 sm:max-w-md max-h-[85vh] flex flex-col p-5">
         <DialogHeader className="text-left space-y-1">
           <div className="flex items-center gap-2">
-            <span className="p-2 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] border-2 border-[#58CC02]/30">
+            <span className="p-2 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
               <Users className="w-5 h-5" />
             </span>
             <div>
@@ -92,14 +92,14 @@ export function ManageGroupModal({
           <TabsList className="grid grid-cols-2 p-1 rounded-2xl bg-muted/60 border-2">
             <TabsTrigger
               value="pending"
-              className="rounded-xl text-xs font-black transition-all data-[state=active]:bg-[#FFC800] data-[state=active]:text-neutral-900 gap-1.5"
+              className="rounded-xl text-xs font-black transition-all data-[state=active]:bg-[var(--brand-amber)] data-[state=active]:text-neutral-900 gap-1.5"
             >
               <Clock className="w-3.5 h-3.5" />
               <span>Pendentes ({pendingMembers.length})</span>
             </TabsTrigger>
             <TabsTrigger
               value="members"
-              className="rounded-xl text-xs font-black transition-all data-[state=active]:bg-[#58CC02] data-[state=active]:text-white gap-1.5"
+              className="rounded-xl text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white gap-1.5"
             >
               <Users className="w-3.5 h-3.5" />
               <span>Membros ({activeMembers.length})</span>
@@ -110,7 +110,7 @@ export function ManageGroupModal({
           <TabsContent value="pending" className="flex-1 overflow-y-auto mt-3 pr-1 space-y-2">
             {pendingMembers.length === 0 ? (
               <div className="py-8 text-center space-y-1">
-                <Check className="w-8 h-8 text-[#58CC02] mx-auto mb-2" />
+                <Check className="w-8 h-8 text-[var(--brand-green)] mx-auto mb-2" />
                 <p className="text-xs font-extrabold text-foreground">
                   Nenhuma solicitação pendente
                 </p>
@@ -138,7 +138,7 @@ export function ManageGroupModal({
                             className="w-full h-full object-cover"
                           />
                         ) : (
-                          <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-xs">
+                          <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs">
                             {displayName.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -150,7 +150,7 @@ export function ManageGroupModal({
                         >
                           {displayName}
                         </Link>
-                        <span className="text-[11px] text-[#1CB0F6] font-bold block">
+                        <span className="text-[11px] text-[var(--brand-blue)] font-bold block">
                           @{user?.username || 'user'}
                         </span>
                       </div>
@@ -161,7 +161,7 @@ export function ManageGroupModal({
                         size="sm"
                         onClick={() => handleRespond(member.user_id, 'member')}
                         disabled={isProcessing}
-                        className="rounded-xl h-8 px-2.5 font-bold text-xs bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-2 border-[#46A302] text-white cursor-pointer"
+                        className="rounded-xl h-8 px-2.5 font-bold text-xs bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,transparent)] border-b-2 edge-primary text-white cursor-pointer"
                       >
                         {isProcessing ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -209,7 +209,7 @@ export function ManageGroupModal({
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-xs">
+                        <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs">
                           {displayName.charAt(0).toUpperCase()}
                         </div>
                       )}
@@ -223,12 +223,12 @@ export function ManageGroupModal({
                           {displayName}
                         </Link>
                         {isOwner && (
-                          <Badge className="bg-[#CE82FF] text-white text-[9px] font-black uppercase px-1.5 py-0.2 rounded-md flex items-center gap-0.5">
+                          <Badge className="bg-[var(--brand-purple)] text-white text-[9px] font-black uppercase px-1.5 py-0.2 rounded-md flex items-center gap-0.5">
                             <Crown className="w-2.5 h-2.5" /> Dono
                           </Badge>
                         )}
                       </div>
-                      <span className="text-[11px] text-[#1CB0F6] font-bold block">
+                      <span className="text-[11px] text-[var(--brand-blue)] font-bold block">
                         @{user?.username || 'user'}
                       </span>
                     </div>
@@ -242,7 +242,7 @@ export function ManageGroupModal({
                         variant="ghost"
                         onClick={() => handleOpenTag(member.user_id, user?.username || displayName)}
                         title="Conceder Tag neste grupo"
-                        className="rounded-xl h-8 px-2 text-xs font-bold text-[#CE82FF] hover:bg-[#CE82FF]/10 gap-1 cursor-pointer"
+                        className="rounded-xl h-8 px-2 text-xs font-bold text-[var(--brand-purple)] hover:bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] gap-1 cursor-pointer"
                       >
                         <Tag className="w-3.5 h-3.5" />
                         <span className="hidden sm:inline">Tag</span>
