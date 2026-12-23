@@ -21,13 +21,13 @@ export function ExercisesTab() {
         >
           <ToggleGroupItem
             value="musculacao"
-            className="rounded-xl font-extrabold px-5 py-2 data-[state=on]:bg-[#FF9600] data-[state=on]:text-white"
+            className="rounded-xl font-extrabold px-5 py-2 data-[state=on]:bg-[hsl(var(--accent))] data-[state=on]:text-white"
           >
             💪 Musculação
           </ToggleGroupItem>
           <ToggleGroupItem
             value="jiu"
-            className="rounded-xl font-extrabold px-5 py-2 data-[state=on]:bg-[#1CB0F6] data-[state=on]:text-white"
+            className="rounded-xl font-extrabold px-5 py-2 data-[state=on]:bg-[var(--brand-blue)] data-[state=on]:text-white"
           >
             🥋 Jiu-Jitsu (MyJiu)
           </ToggleGroupItem>

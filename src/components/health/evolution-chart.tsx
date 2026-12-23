@@ -11,6 +11,8 @@ import {
 } from 'recharts'
 import { ChartContainer } from '@/components/ui/chart'
 
+// Cores de apresentação via tokens de tema (Fase D9e) — nenhuma linha de série é
+// "dado salvo": tudo deriva de var(--brand-*) / var(--chart-*).
 export function EvolutionChart() {
   const bodyMetrics = useAppStore((s) => s.bodyMetrics)
   const patientGoals = useAppStore((s) => s.patientGoals)
@@ -46,9 +48,9 @@ export function EvolutionChart() {
 
   if (chartData.length === 0) {
     return (
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <h3 className="text-lg font-extrabold mb-4">Evolução Corporal</h3>
-        <div className="bg-muted/30 border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center space-y-2">
+        <div className="bg-muted/30 border-2 border-dashed border-border rounded-2xl p-8 text-center space-y-2">
           <span className="text-3xl block">📈</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -64,15 +66,15 @@ export function EvolutionChart() {
       : 0
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
       <h3 className="text-lg font-extrabold mb-4">Evolução Corporal</h3>
       <div className="h-64">
         <ChartContainer
           config={{
-            weight: { label: 'Peso (kg)', color: '#1CB0F6' },
-            height: { label: 'Altura (cm)', color: '#CE82FF' },
-            leanMass: { label: 'Massa Magra (kg)', color: '#10b981' },
-            fatMass: { label: 'Massa Gorda (kg)', color: '#FF9600' },
+            weight: { label: 'Peso (kg)', color: 'var(--brand-blue)' },
+            height: { label: 'Altura (cm)', color: 'var(--brand-purple)' },
+            leanMass: { label: 'Massa Magra (kg)', color: 'var(--brand-green)' },
+            fatMass: { label: 'Massa Gorda (kg)', color: 'hsl(var(--accent))' },
           }}
           className="h-full"
         >
@@ -80,20 +82,20 @@ export function EvolutionChart() {
             <AreaChart data={chartData}>
               <defs>
                 <linearGradient id="weightGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#1CB0F6" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#1CB0F6" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--brand-blue)" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="var(--brand-blue)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="heightGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#CE82FF" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#CE82FF" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--brand-purple)" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="var(--brand-purple)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="leanGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#10b981" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
+                  <stop offset="5%" stopColor="var(--brand-green)" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="var(--brand-green)" stopOpacity={0} />
                 </linearGradient>
                 <linearGradient id="fatGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#FF9600" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#FF9600" stopOpacity={0} />
+                  <stop offset="5%" stopColor="hsl(var(--accent))" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="hsl(var(--accent))" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <XAxis dataKey="date" tick={{ fontSize: 11 }} axisLine={false} tickLine={false} />
@@ -119,27 +121,27 @@ export function EvolutionChart() {
                 <ReferenceLine
                   yAxisId="left"
                   y={patientGoals.targetWeight}
-                  stroke="#1CB0F6"
+                  stroke="var(--brand-blue)"
                   strokeDasharray="5 5"
-                  label={{ value: 'Meta', fontSize: 10, fill: '#1CB0F6' }}
+                  label={{ value: 'Meta', fontSize: 10, fill: 'var(--brand-blue)' }}
                 />
               )}
               {patientGoals.targetLeanMass > 0 && (
                 <ReferenceLine
                   yAxisId="left"
                   y={patientGoals.targetLeanMass}
-                  stroke="#10b981"
+                  stroke="var(--brand-green)"
                   strokeDasharray="5 5"
-                  label={{ value: 'Meta', fontSize: 10, fill: '#10b981' }}
+                  label={{ value: 'Meta', fontSize: 10, fill: 'var(--brand-green)' }}
                 />
               )}
               {targetFatMass > 0 && (
                 <ReferenceLine
                   yAxisId="left"
                   y={targetFatMass}
-                  stroke="#FF9600"
+                  stroke="hsl(var(--accent))"
                   strokeDasharray="5 5"
-                  label={{ value: 'Meta', fontSize: 10, fill: '#FF9600' }}
+                  label={{ value: 'Meta', fontSize: 10, fill: 'hsl(var(--accent))' }}
                 />
               )}
               <Area
@@ -147,10 +149,10 @@ export function EvolutionChart() {
                 type="monotone"
                 dataKey="weight"
                 name="Peso (kg)"
-                stroke="#1CB0F6"
+                stroke="var(--brand-blue)"
                 strokeWidth={3}
                 fill="url(#weightGradient)"
-                dot={{ fill: '#1CB0F6', r: 4 }}
+                dot={{ fill: 'var(--brand-blue)', r: 4 }}
                 activeDot={{ r: 6 }}
               />
               <Area
@@ -158,10 +160,10 @@ export function EvolutionChart() {
                 type="monotone"
                 dataKey="height"
                 name="Altura (cm)"
-                stroke="#CE82FF"
+                stroke="var(--brand-purple)"
                 strokeWidth={2}
                 fill="url(#heightGradient)"
-                dot={{ fill: '#CE82FF', r: 3 }}
+                dot={{ fill: 'var(--brand-purple)', r: 3 }}
                 activeDot={{ r: 5 }}
               />
               <Area
@@ -169,10 +171,10 @@ export function EvolutionChart() {
                 type="monotone"
                 dataKey="leanMass"
                 name="Massa Magra (kg)"
-                stroke="#10b981"
+                stroke="var(--brand-green)"
                 strokeWidth={3}
                 fill="url(#leanGradient)"
-                dot={{ fill: '#10b981', r: 4 }}
+                dot={{ fill: 'var(--brand-green)', r: 4 }}
                 activeDot={{ r: 6 }}
               />
               <Area
@@ -180,10 +182,10 @@ export function EvolutionChart() {
                 type="monotone"
                 dataKey="fatMass"
                 name="Massa Gorda (kg)"
-                stroke="#FF9600"
+                stroke="hsl(var(--accent))"
                 strokeWidth={3}
                 fill="url(#fatGradient)"
-                dot={{ fill: '#FF9600', r: 4 }}
+                dot={{ fill: 'hsl(var(--accent))', r: 4 }}
                 activeDot={{ r: 6 }}
               />
             </AreaChart>

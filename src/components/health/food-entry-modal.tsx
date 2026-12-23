@@ -171,7 +171,9 @@ export function FoodEntryModal({ open, onOpenChange, planId }: Props) {
                     className="w-full flex items-center justify-between p-3 rounded-xl hover:bg-muted transition-colors text-left"
                   >
                     <div className="flex items-center gap-2">
-                      {f.isRecipe && <ChefHat className="w-4 h-4 text-[#CE82FF] shrink-0" />}
+                      {f.isRecipe && (
+                        <ChefHat className="w-4 h-4 text-[var(--brand-purple)] shrink-0" />
+                      )}
                       <div>
                         <div className="flex items-center gap-1.5 flex-wrap">
                           <p className="text-sm font-extrabold">{f.name}</p>
@@ -186,7 +188,7 @@ export function FoodEntryModal({ open, onOpenChange, planId }: Props) {
                         </p>
                       </div>
                     </div>
-                    <Plus className="w-4 h-4 text-[#1CB0F6] shrink-0" />
+                    <Plus className="w-4 h-4 text-[var(--brand-blue)] shrink-0" />
                   </button>
                 ))}
                 {filtered.length === 0 && (
@@ -198,15 +200,17 @@ export function FoodEntryModal({ open, onOpenChange, planId }: Props) {
             </>
           ) : (
             <>
-              <div className="bg-[#1CB0F6]/10 rounded-2xl p-4">
+              <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] rounded-2xl p-4">
                 <div className="flex items-center justify-between mb-1">
                   <div className="flex items-center gap-2">
-                    {selected.isRecipe && <ChefHat className="w-4 h-4 text-[#CE82FF]" />}
+                    {selected.isRecipe && (
+                      <ChefHat className="w-4 h-4 text-[var(--brand-purple)]" />
+                    )}
                     <h3 className="font-extrabold">{selected.name}</h3>
                   </div>
                   <button
                     onClick={() => setSelected(null)}
-                    className="text-xs font-bold text-[#1CB0F6]"
+                    className="text-xs font-bold text-[var(--brand-blue)]"
                   >
                     Trocar
                   </button>
@@ -230,10 +234,10 @@ export function FoodEntryModal({ open, onOpenChange, planId }: Props) {
               {calc && (
                 <div className="grid grid-cols-4 gap-2">
                   {[
-                    { l: 'kcal', v: calc.calories, c: '#FF4B4B' },
-                    { l: 'Carbo', v: `${calc.carbsG}g`, c: '#FFC800' },
-                    { l: 'Prot', v: `${calc.proteinG}g`, c: '#FF4B4B' },
-                    { l: 'Gord', v: `${calc.fatG}g`, c: '#1CB0F6' },
+                    { l: 'kcal', v: calc.calories, c: 'var(--brand-red)' },
+                    { l: 'Carbo', v: `${calc.carbsG}g`, c: 'var(--brand-amber)' },
+                    { l: 'Prot', v: `${calc.proteinG}g`, c: 'var(--brand-red)' },
+                    { l: 'Gord', v: `${calc.fatG}g`, c: 'var(--brand-blue)' },
                   ].map((m) => (
                     <div key={m.l} className="bg-muted/30 rounded-xl p-2 text-center">
                       <p className="text-[10px] font-bold text-muted-foreground">{m.l}</p>
@@ -246,7 +250,7 @@ export function FoodEntryModal({ open, onOpenChange, planId }: Props) {
               )}
               <Button
                 onClick={handleSubmit}
-                className="w-full py-6 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150"
+                className="w-full py-6 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
               >
                 <Check className="w-5 h-5 mr-2" strokeWidth={3} /> Adicionar
               </Button>

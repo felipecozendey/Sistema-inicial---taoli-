@@ -30,17 +30,17 @@ export function ExerciseWidget() {
     <div className="space-y-4">
       <PersonalRecords />
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#FF4B4B]/15 flex items-center justify-center">
-              <Dumbbell className="w-5 h-5 text-[#FF4B4B]" strokeWidth={2.5} />
+            <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] flex items-center justify-center">
+              <Dumbbell className="w-5 h-5 text-[var(--brand-red)]" strokeWidth={2.5} />
             </div>
             <h3 className="text-lg font-extrabold">Rotinas</h3>
           </div>
           <button
             onClick={() => setShowBuilder(true)}
-            className="px-4 py-2 rounded-2xl bg-[#FF4B4B] text-white font-extrabold text-sm border-b-4 border-[#cc3c3c] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center gap-1"
+            className="px-4 py-2 rounded-2xl bg-[var(--brand-red)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-red)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center gap-1"
           >
             <Plus className="w-4 h-4" strokeWidth={2.5} /> Nova
           </button>
@@ -72,7 +72,7 @@ export function ExerciseWidget() {
                     e.stopPropagation()
                     deleteWorkoutRoutine(r.id)
                   }}
-                  className="p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] transition-colors"
                 >
                   <Trash2 className="w-4 h-4" strokeWidth={2.5} />
                 </button>

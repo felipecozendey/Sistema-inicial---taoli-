@@ -16,6 +16,7 @@ interface FastingCompletionModalProps {
   onSelectFeeling: (feeling: FastingFeeling) => void
 }
 
+// Cores de apresentação → tokens (Fase D9e). Aresta 3D = color-mix(cor 75%, black).
 const FEELINGS: {
   value: FastingFeeling
   emoji: string
@@ -23,9 +24,27 @@ const FEELINGS: {
   color: string
   border: string
 }[] = [
-  { value: 'good', emoji: '🟢', label: 'Energizado', color: '#58CC02', border: '#46A302' },
-  { value: 'normal', emoji: '🟡', label: 'Normal', color: '#FFC800', border: '#CC9F00' },
-  { value: 'bad', emoji: '🔴', label: 'Fraco/Tonto', color: '#FF4B4B', border: '#CC3B3B' },
+  {
+    value: 'good',
+    emoji: '🟢',
+    label: 'Energizado',
+    color: 'var(--brand-green)',
+    border: 'color-mix(in srgb, var(--brand-green) 75%, black)',
+  },
+  {
+    value: 'normal',
+    emoji: '🟡',
+    label: 'Normal',
+    color: 'var(--brand-amber)',
+    border: 'color-mix(in srgb, var(--brand-amber) 75%, black)',
+  },
+  {
+    value: 'bad',
+    emoji: '🔴',
+    label: 'Fraco/Tonto',
+    color: 'var(--brand-red)',
+    border: 'color-mix(in srgb, var(--brand-red) 75%, black)',
+  },
 ]
 
 export function FastingCompletionModal({
@@ -56,7 +75,7 @@ export function FastingCompletionModal({
               <span className="font-extrabold text-foreground">{actualHours.toFixed(1)}h</span> de{' '}
               <span className="font-extrabold text-foreground">{targetHours}h</span>
               {hitGoal && (
-                <span className="block mt-2 text-[#58CC02] font-extrabold">
+                <span className="block mt-2 text-[var(--brand-green)] font-extrabold">
                   +10 moedas conquistadas! 🪙
                 </span>
               )}

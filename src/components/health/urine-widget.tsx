@@ -9,6 +9,8 @@ import {
 } from '@/components/ui/dialog'
 import { Droplet, Trash2, HelpCircle } from 'lucide-react'
 
+// Hex CLÍNICOS (cor real da amostra) permanecem — EXCEÇÃO da Fase D9e,
+// mesma regra da URINE_SCALE em records-history/types.ts.
 const URINE_COLORS: { type: number; label: string; color: string; description: string }[] = [
   {
     type: 1,
@@ -40,10 +42,10 @@ export function UrineWidget() {
   const hasMultiple = todayLogs.length > 1
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col gap-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-2xl bg-[#FFC800]/15 flex items-center justify-center">
-          <Droplet className="w-5 h-5 text-[#FFC800]" strokeWidth={2.5} />
+        <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)] flex items-center justify-center">
+          <Droplet className="w-5 h-5 text-[var(--brand-amber)]" strokeWidth={2.5} />
         </div>
         <h3 className="text-lg font-extrabold">Qualidade da Urina</h3>
         <Dialog open={helpOpen} onOpenChange={setHelpOpen}>
@@ -120,7 +122,7 @@ export function UrineWidget() {
               </span>
               <button
                 onClick={() => deleteUrineLog(mostRecent.id)}
-                className="p-1 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors"
+                className="p-1 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
               </button>

@@ -5,7 +5,9 @@ import { Droplet, Droplets, Check } from 'lucide-react'
 import { BristolIcon } from '@/components/health/bristol-icon'
 import { cn } from '@/lib/utils'
 
-// Escala de Bristol para Digestão
+// Escala de Bristol para Digestão.
+// Cores de status = apresentação → tokens (Fase D9e). Laranja usa hsl(var(--accent))
+// porque --accent guarda TRIPLETAS HSL (padrão D1, como em bowel-widget).
 const BRISTOL_TYPES: {
   type: BowelType
   label: string
@@ -23,55 +25,57 @@ const BRISTOL_TYPES: {
   {
     type: 1,
     label: 'Tipo 1',
-    color: '#FF4B4B',
+    color: 'var(--brand-red)',
     description: 'Pélotas duras separadas (como nozes). Difícil de evacuar.',
     status: 'Constipação Severa',
   },
   {
     type: 2,
     label: 'Tipo 2',
-    color: '#FF9600',
+    color: 'hsl(var(--accent))',
     description: 'Formato de salsicha, mas com superfície granulada e firme.',
     status: 'Constipação',
   },
   {
     type: 3,
     label: 'Tipo 3',
-    color: '#58CC02',
+    color: 'var(--brand-green)',
     description: 'Formato de salsicha, mas com rachaduras na superfície.',
     status: 'Normal',
   },
   {
     type: 4,
     label: 'Tipo 4',
-    color: '#58CC02',
+    color: 'var(--brand-green)',
     description: 'Formato de salsicha ou cobra, superfície lisa e macia.',
     status: 'Ideal',
   },
   {
     type: 5,
     label: 'Tipo 5',
-    color: '#FFC800',
+    color: 'var(--brand-amber)',
     description: 'Pedaços macios com bordas nítidas. Evacuado facilmente.',
     status: 'Pouca Fibra',
   },
   {
     type: 6,
     label: 'Tipo 6',
-    color: '#FF9600',
+    color: 'hsl(var(--accent))',
     description: 'Pedaços esfarrapados, fofos e com bordas irregulares.',
     status: 'Diarreia Leve',
   },
   {
     type: 7,
     label: 'Tipo 7',
-    color: '#FF4B4B',
+    color: 'var(--brand-red)',
     description: 'Totalmente líquido, aquoso e sem pedaços sólidos.',
     status: 'Diarreia Severa',
   },
 ]
 
-// Escala de Cor para Hidratação / Urina
+// Escala de Cor para Hidratação / Urina.
+// EXCEÇÃO (Fase D9e): hex CLÍNICOS sem token próprio — representam a cor real
+// da amostra (como URINE_SCALE em records-history/types.ts) e permanecem hex.
 const URINE_COLORS: {
   type: number
   label: string
@@ -162,11 +166,14 @@ export function ExcretionsWidget() {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-5">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col justify-between gap-5">
       {/* 1. Cabeçalho remodelado de forma limpa com ícone representativo, título e subtítulo */}
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-2xl bg-[#FFC800]/15 dark:bg-[#FFC800]/20 flex items-center justify-center shrink-0 border border-[#FFC800]/30 shadow-xs">
-          <Droplets className="w-6 h-6 text-[#FF9600] dark:text-[#FFC800]" strokeWidth={2.5} />
+        <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)] dark:bg-[color-mix(in_srgb,var(--brand-amber)_20%,transparent)] flex items-center justify-center shrink-0 border border-[color-mix(in_srgb,var(--brand-amber)_30%,transparent)] shadow-xs">
+          <Droplets
+            className="w-6 h-6 text-[hsl(var(--accent))] dark:text-[var(--brand-amber)]"
+            strokeWidth={2.5}
+          />
         </div>
         <div className="min-w-0">
           <h3 className="text-xl font-black tracking-tight text-foreground leading-tight">
@@ -186,14 +193,15 @@ export function ExcretionsWidget() {
           onClick={() => setUrineModalOpen(true)}
           className={cn(
             'flex flex-col items-center justify-center gap-2 p-4 rounded-3xl',
-            'bg-[#FFFDF0] dark:bg-[#1E293B]/70 hover:bg-[#FFF9C4]/40 dark:hover:bg-[#334155]/60',
-            'border-2 border-[#FFC800] border-b-4 border-b-[#E5A800]',
+            'bg-[color-mix(in_srgb,var(--brand-amber)_6%,transparent)] dark:bg-[color-mix(in_srgb,hsl(var(--foreground))_8%,transparent)]',
+            'hover:bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)] dark:hover:bg-[color-mix(in_srgb,hsl(var(--foreground))_15%,transparent)]',
+            'border-2 border-[var(--brand-amber)] border-b-4 border-b-[color-mix(in_srgb,var(--brand-amber)_75%,black)]',
             'active:translate-y-1 active:border-b-2 transition-all duration-150',
             'select-none cursor-pointer group text-center',
           )}
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#FFC800]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
-            <Droplet className="w-6 h-6 text-[#E5A800] dark:text-[#FFC800] fill-current" />
+          <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-amber)_20%,transparent)] flex items-center justify-center group-hover:scale-105 transition-transform">
+            <Droplet className="w-6 h-6 text-[color-mix(in_srgb,var(--brand-amber)_80%,black)] dark:text-[var(--brand-amber)] fill-current" />
           </div>
           <div>
             <span className="block text-sm font-black text-foreground tracking-tight">Urina</span>
@@ -209,13 +217,14 @@ export function ExcretionsWidget() {
           onClick={() => setBristolModalOpen(true)}
           className={cn(
             'flex flex-col items-center justify-center gap-2 p-4 rounded-3xl',
-            'bg-[#FFFBF5] dark:bg-[#1E293B]/70 hover:bg-[#FFE0B2]/30 dark:hover:bg-[#334155]/60',
-            'border-2 border-[#FF9600] border-b-4 border-b-[#CC6E00]',
+            'bg-[color-mix(in_srgb,hsl(var(--accent))_8%,transparent)] dark:bg-[color-mix(in_srgb,hsl(var(--foreground))_8%,transparent)]',
+            'hover:bg-[color-mix(in_srgb,hsl(var(--accent))_18%,transparent)] dark:hover:bg-[color-mix(in_srgb,hsl(var(--foreground))_15%,transparent)]',
+            'border-2 border-[hsl(var(--accent))] border-b-4 border-b-[color-mix(in_srgb,hsl(var(--accent))_75%,black)]',
             'active:translate-y-1 active:border-b-2 transition-all duration-150',
             'select-none cursor-pointer group text-center',
           )}
         >
-          <div className="w-11 h-11 rounded-2xl bg-[#FF9600]/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+          <div className="w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,hsl(var(--accent))_20%,transparent)] flex items-center justify-center group-hover:scale-105 transition-transform">
             <span className="text-2xl leading-none">🚽</span>
           </div>
           <div>
@@ -236,11 +245,11 @@ export function ExcretionsWidget() {
 
       {/* ================= MODAL DE REGISTRO: URINA ================= */}
       <Dialog open={urineModalOpen} onOpenChange={setUrineModalOpen}>
-        <DialogContent className="sm:max-w-[480px] rounded-3xl p-6 bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+        <DialogContent className="sm:max-w-[480px] rounded-3xl p-6 bg-card border-2 border-b-4 border-border">
           <DialogHeader className="space-y-1">
             <DialogTitle className="text-xl font-black flex items-center gap-2 text-foreground">
-              <div className="w-8 h-8 rounded-xl bg-[#FFC800]/20 flex items-center justify-center">
-                <Droplet className="w-4 h-4 text-[#FFC800] fill-current" />
+              <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-amber)_20%,transparent)] flex items-center justify-center">
+                <Droplet className="w-4 h-4 text-[var(--brand-amber)] fill-current" />
               </div>
               Registrar Tonalidade da Urina
             </DialogTitle>
@@ -261,7 +270,7 @@ export function ExcretionsWidget() {
                   className={cn(
                     'flex flex-col items-center justify-center gap-2 p-3 rounded-2xl border-2 border-b-4 transition-all duration-150',
                     'active:translate-y-1 active:border-b-2 hover:brightness-95 text-center select-none cursor-pointer relative',
-                    isSelected && 'ring-2 ring-[#FFC800] ring-offset-2 scale-95',
+                    isSelected && 'ring-2 ring-[var(--brand-amber)] ring-offset-2 scale-95',
                   )}
                   style={{
                     backgroundColor: item.color,
@@ -277,7 +286,9 @@ export function ExcretionsWidget() {
                     <Droplet
                       className={cn(
                         'w-5 h-5',
-                        item.type <= 2 ? 'text-[#F57F17]' : 'text-white drop-shadow-xs',
+                        item.type <= 2
+                          ? 'text-[color-mix(in_srgb,hsl(var(--accent))_75%,black)]'
+                          : 'text-white drop-shadow-xs',
                       )}
                       fill="currentColor"
                     />
@@ -287,6 +298,7 @@ export function ExcretionsWidget() {
                     <span
                       className={cn(
                         'block text-xs font-black leading-tight',
+                        // #3E2723 acompanha o hex clínico da escala (exceção D9e)
                         item.type <= 2 ? 'text-[#3E2723]' : 'text-white drop-shadow-xs',
                       )}
                     >
@@ -295,7 +307,9 @@ export function ExcretionsWidget() {
                     <span
                       className={cn(
                         'block text-[10px] font-bold mt-0.5 truncate',
-                        item.type <= 2 ? 'text-[#5D4037]/80' : 'text-white/90',
+                        item.type <= 2
+                          ? 'text-[color-mix(in_srgb,#5D4037_80%,transparent)]'
+                          : 'text-white/90',
                       )}
                       title={item.status}
                     >
@@ -314,7 +328,7 @@ export function ExcretionsWidget() {
           </div>
 
           {/* Dica informativa no rodapé do modal */}
-          <div className="mt-3 p-3 rounded-2xl bg-muted/40 border border-[#E5E5E5] dark:border-[#3B4A55] text-[11px] font-semibold text-muted-foreground flex items-center gap-2">
+          <div className="mt-3 p-3 rounded-2xl bg-muted/40 border border-border text-[11px] font-semibold text-muted-foreground flex items-center gap-2">
             <span className="text-base">💡</span>
             <span>Tons transparentes e amarelo-claro indicam boa hidratação.</span>
           </div>
@@ -323,10 +337,10 @@ export function ExcretionsWidget() {
 
       {/* ================= MODAL DE REGISTRO: DIGESTÃO (ESCALA DE BRISTOL) ================= */}
       <Dialog open={bristolModalOpen} onOpenChange={setBristolModalOpen}>
-        <DialogContent className="sm:max-w-[500px] rounded-3xl p-6 bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+        <DialogContent className="sm:max-w-[500px] rounded-3xl p-6 bg-card border-2 border-b-4 border-border">
           <DialogHeader className="space-y-1">
             <DialogTitle className="text-xl font-black flex items-center gap-2 text-foreground">
-              <div className="w-8 h-8 rounded-xl bg-[#FF9600]/20 flex items-center justify-center">
+              <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,hsl(var(--accent))_20%,transparent)] flex items-center justify-center">
                 <span className="text-base leading-none">🚽</span>
               </div>
               Registrar Digestão (Escala de Bristol)
@@ -351,7 +365,7 @@ export function ExcretionsWidget() {
                     'active:translate-y-0.5 active:border-b-2 hover:bg-muted/40 select-none cursor-pointer relative group',
                     isSelected
                       ? 'border-primary bg-primary/10 ring-2 ring-primary/30'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-card',
+                      : 'border-border bg-card',
                   )}
                 >
                   {/* Contêiner do Ícone Ilustrado + Indicador discreto do número */}
@@ -401,7 +415,7 @@ export function ExcretionsWidget() {
           </div>
 
           {/* Dica informativa no rodapé do modal */}
-          <div className="mt-3 p-3 rounded-2xl bg-muted/40 border border-[#E5E5E5] dark:border-[#3B4A55] text-[11px] font-semibold text-muted-foreground flex items-center gap-2">
+          <div className="mt-3 p-3 rounded-2xl bg-muted/40 border border-border text-[11px] font-semibold text-muted-foreground flex items-center gap-2">
             <span className="text-base">💡</span>
             <span>Os Tipos 3 e 4 são considerados os formatos normais e ideais.</span>
           </div>

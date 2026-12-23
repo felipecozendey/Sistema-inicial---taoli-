@@ -171,8 +171,8 @@ export function FoodCreateModal({ open, onOpenChange }: Props) {
                   className={cn(
                     'px-2.5 py-1 rounded-full text-[10px] font-bold border-2 transition-all duration-150',
                     tags.includes(tag)
-                      ? 'bg-[#1CB0F6] text-white border-[#1CB0F6]'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground',
+                      ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)]'
+                      : 'border-border text-muted-foreground',
                   )}
                 >
                   {tag}
@@ -182,7 +182,7 @@ export function FoodCreateModal({ open, onOpenChange }: Props) {
           </div>
           <Button
             onClick={handleSubmit}
-            className="w-full py-5 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-5 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Check className="w-5 h-5 mr-2" strokeWidth={3} /> Cadastrar
           </Button>
