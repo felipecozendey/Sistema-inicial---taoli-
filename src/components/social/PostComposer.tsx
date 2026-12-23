@@ -90,7 +90,7 @@ export function PostComposer({
             {myProfile?.avatar_url ? (
               <img src={myProfile.avatar_url} alt="Avatar" className="w-full h-full object-cover" />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-xs">
+              <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs">
                 {(myProfile?.display_name || user?.email || 'U').charAt(0).toUpperCase()}
               </div>
             )}
@@ -105,7 +105,7 @@ export function PostComposer({
             onClick={() => setMode('reminder')}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               mode === 'reminder'
-                ? 'bg-[#58CC02] text-white shadow-sm'
+                ? 'bg-[var(--brand-green)] text-white shadow-sm'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -117,7 +117,7 @@ export function PostComposer({
             onClick={() => setMode('photo')}
             className={`px-3 py-1 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 ${
               mode === 'photo'
-                ? 'bg-[#1CB0F6] text-white shadow-sm'
+                ? 'bg-[var(--brand-blue)] text-white shadow-sm'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -170,9 +170,9 @@ export function PostComposer({
             ) : (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-border/80 hover:border-[#1CB0F6] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-muted/20 hover:bg-[#1CB0F6]/5 flex flex-col items-center gap-2"
+                className="border-2 border-dashed border-border/80 hover:border-[var(--brand-blue)] rounded-2xl p-6 text-center cursor-pointer transition-colors bg-muted/20 hover:bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] flex flex-col items-center gap-2"
               >
-                <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center">
+                <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center">
                   <ImagePlus className="w-5 h-5" />
                 </div>
                 <div>
@@ -202,7 +202,7 @@ export function PostComposer({
               (mode === 'photo' && !selectedImage) ||
               (mode === 'reminder' && !content.trim())
             }
-            className="rounded-2xl px-6 h-11 font-black text-xs bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] active:translate-y-0.5 active:border-b-0 text-white shadow-sm flex items-center gap-2"
+            className="rounded-2xl px-6 h-11 font-black text-xs bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] border-b-4 border-border edge-primary active:translate-y-0.5 active:border-b-0 text-white shadow-sm flex items-center gap-2"
           >
             {posting ? (
               <>

@@ -18,7 +18,7 @@ export function UserSearchSection() {
     <div className="bg-card rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <h2 className="text-sm sm:text-base font-black tracking-tight flex items-center gap-2">
-          <Users className="w-5 h-5 text-[#1CB0F6]" />
+          <Users className="w-5 h-5 text-[var(--brand-blue)]" />
           Descobrir Pessoas
         </h2>
         <span className="text-[11px] font-bold text-muted-foreground">
@@ -68,7 +68,7 @@ export function UserSearchSection() {
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-sm">
+                      <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-sm">
                         {(u.display_name || u.username).charAt(0).toUpperCase()}
                       </div>
                     )}
@@ -77,7 +77,9 @@ export function UserSearchSection() {
                     <div className="text-xs sm:text-sm font-black truncate text-foreground group-hover:text-primary transition-colors">
                       {u.display_name || u.username}
                     </div>
-                    <div className="text-xs font-bold text-[#1CB0F6] truncate">@{u.username}</div>
+                    <div className="text-xs font-bold text-[var(--brand-blue)] truncate">
+                      @{u.username}
+                    </div>
                   </div>
                 </Link>
 
@@ -87,7 +89,7 @@ export function UserSearchSection() {
                     className={`px-3.5 py-1.5 rounded-2xl text-xs font-black transition-all active:translate-y-0.5 flex items-center gap-1.5 shrink-0 ${
                       u.is_following
                         ? 'bg-transparent text-foreground border-2 hover:bg-muted'
-                        : 'bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white shadow-sm'
+                        : 'bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] border-b-4 border-border edge-primary text-white shadow-sm'
                     }`}
                   >
                     {u.is_following ? (

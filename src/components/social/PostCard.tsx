@@ -78,13 +78,14 @@ export function PostCard({
     <article
       className={cn(
         'bg-card rounded-3xl border-2 p-4 sm:p-5 shadow-sm space-y-3.5 transition-all relative',
-        isPinned && 'border-[#1CB0F6] bg-[#1CB0F6]/5 ring-2 ring-[#1CB0F6]/25',
+        isPinned &&
+          'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] ring-2 ring-[color-mix(in_srgb,var(--brand-blue)_25%,transparent)]',
       )}
     >
       {/* Pinned Ribbon if pinned */}
       {isPinned && (
-        <div className="flex items-center justify-between pb-2.5 mb-1 border-b border-[#1CB0F6]/25">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#1CB0F6]/15 text-[#1CB0F6] text-[11px] font-black uppercase tracking-wider">
+        <div className="flex items-center justify-between pb-2.5 mb-1 border-b border-[color-mix(in_srgb,var(--brand-blue)_25%,transparent)]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] text-[11px] font-black uppercase tracking-wider">
             {/* SVG illustrated pushpin */}
             <svg
               className="w-3.5 h-3.5 fill-current shrink-0"
@@ -117,7 +118,7 @@ export function PostCard({
                 className="w-full h-full object-cover group-hover:scale-105 transition-transform"
               />
             ) : (
-              <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-sm">
+              <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-sm">
                 {authorName.charAt(0).toUpperCase()}
               </div>
             )}
@@ -131,14 +132,14 @@ export function PostCard({
               {post.author_tag && (
                 <span
                   className="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-black text-white shrink-0 shadow-xs"
-                  style={{ backgroundColor: post.author_tag.color || '#58CC02' }}
+                  style={{ backgroundColor: post.author_tag.color || 'var(--brand-green)' }}
                 >
                   {post.author_tag.label}
                 </span>
               )}
             </div>
             <div className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
-              <span className="text-[#1CB0F6] font-bold">@{authorUsername}</span>
+              <span className="text-[var(--brand-blue)] font-bold">@{authorUsername}</span>
               <span>•</span>
               <span>
                 {formatDistanceToNow(new Date(post.created_at), {
@@ -166,7 +167,7 @@ export function PostCard({
                 <>
                   <DropdownMenuItem
                     onClick={handleTogglePin}
-                    className="text-xs font-bold text-[#1CB0F6] rounded-xl cursor-pointer"
+                    className="text-xs font-bold text-[var(--brand-blue)] rounded-xl cursor-pointer"
                   >
                     {isPinned ? (
                       <>

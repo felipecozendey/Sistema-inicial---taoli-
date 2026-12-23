@@ -19,7 +19,7 @@ export function UserListModal({ open, onOpenChange, title, users, emptyText }: U
       <DialogContent className="sm:max-w-[400px] rounded-3xl p-5 border-2 max-h-[80vh] flex flex-col">
         <DialogHeader className="pb-3 border-b">
           <DialogTitle className="text-lg font-black tracking-tight flex items-center gap-2">
-            <Users className="w-5 h-5 text-[#1CB0F6]" />
+            <Users className="w-5 h-5 text-[var(--brand-blue)]" />
             {title} ({users.length})
           </DialogTitle>
         </DialogHeader>
@@ -39,7 +39,7 @@ export function UserListModal({ open, onOpenChange, title, users, emptyText }: U
               >
                 <Avatar className="w-10 h-10 border-2 border-primary/20">
                   <AvatarImage src={u.avatar_url || ''} />
-                  <AvatarFallback className="font-black bg-[#58CC02]/20 text-[#58CC02]">
+                  <AvatarFallback className="font-black bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)]">
                     {(u.display_name || u.username).charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -47,7 +47,9 @@ export function UserListModal({ open, onOpenChange, title, users, emptyText }: U
                   <div className="font-extrabold text-sm truncate">
                     {u.display_name || u.username}
                   </div>
-                  <div className="text-xs font-bold text-[#1CB0F6] truncate">@{u.username}</div>
+                  <div className="text-xs font-bold text-[var(--brand-blue)] truncate">
+                    @{u.username}
+                  </div>
                 </div>
               </Link>
             ))
