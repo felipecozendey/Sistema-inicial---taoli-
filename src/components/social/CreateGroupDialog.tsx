@@ -100,7 +100,7 @@ export function CreateGroupDialog({ open, onOpenChange, onSuccess }: CreateGroup
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-3xl border-2 sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader className="text-left space-y-1">
-          <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] border-2 border-[#58CC02]/30 flex items-center justify-center mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center mb-1">
             <Users className="w-6 h-6" />
           </div>
           <DialogTitle className="text-xl font-black text-foreground">Criar Novo Grupo</DialogTitle>
@@ -162,9 +162,9 @@ export function CreateGroupDialog({ open, onOpenChange, onSuccess }: CreateGroup
             ) : (
               <div
                 onClick={() => fileInputRef.current?.click()}
-                className="border-2 border-dashed border-border/80 hover:border-[#58CC02] rounded-2xl p-4 text-center cursor-pointer transition-colors bg-muted/20 hover:bg-[#58CC02]/5 flex items-center justify-center gap-3"
+                className="border-2 border-dashed border-border/80 hover:border-[var(--brand-green)] rounded-2xl p-4 text-center cursor-pointer transition-colors bg-muted/20 hover:bg-[color-mix(in_srgb,var(--brand-green)_5%,transparent)] flex items-center justify-center gap-3"
               >
-                <div className="w-9 h-9 rounded-xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center shrink-0">
                   <ImagePlus className="w-4 h-4" />
                 </div>
                 <div className="text-left">
@@ -193,7 +193,7 @@ export function CreateGroupDialog({ open, onOpenChange, onSuccess }: CreateGroup
                     <Lock className="w-4 h-4" />
                   </span>
                 ) : (
-                  <span className="p-1.5 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] border border-[#1CB0F6]/30">
+                  <span className="p-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] border border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]">
                     <Globe className="w-4 h-4" />
                   </span>
                 )}
@@ -211,7 +211,7 @@ export function CreateGroupDialog({ open, onOpenChange, onSuccess }: CreateGroup
               <Switch
                 checked={isClosed}
                 onCheckedChange={setIsClosed}
-                className="data-[state=checked]:bg-[#58CC02]"
+                className="data-[state=checked]:bg-[var(--brand-green)]"
               />
             </div>
           </div>
@@ -229,7 +229,7 @@ export function CreateGroupDialog({ open, onOpenChange, onSuccess }: CreateGroup
             <Button
               type="submit"
               disabled={submitting || !name.trim()}
-              className="rounded-2xl font-black h-11 text-xs bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white active:translate-y-0.5 active:border-b-0 cursor-pointer flex-1"
+              className="rounded-2xl font-black h-11 text-xs bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] border-b-4 edge-primary text-white active:translate-y-0.5 active:border-b-0 cursor-pointer flex-1"
             >
               {submitting ? (
                 <>

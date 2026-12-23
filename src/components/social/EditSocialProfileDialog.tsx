@@ -172,7 +172,7 @@ export function EditSocialProfileDialog({
       <DialogContent className="sm:max-w-[480px] rounded-3xl p-0 overflow-hidden border-2 max-h-[90vh] flex flex-col">
         <DialogHeader className="p-5 pb-3 border-b bg-card">
           <DialogTitle className="text-xl font-black tracking-tight flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#58CC02]" />
+            <Sparkles className="w-5 h-5 text-[var(--brand-green)]" />
             Editar Perfil Social
           </DialogTitle>
         </DialogHeader>
@@ -187,7 +187,7 @@ export function EditSocialProfileDialog({
               {/* Cover Banner Preview */}
               <div
                 onClick={() => bannerInputRef.current?.click()}
-                className="h-28 w-full cursor-pointer relative group flex items-center justify-center overflow-hidden bg-gradient-to-r from-[#58CC02]/30 via-[#1CB0F6]/30 to-[#CE82FF]/30"
+                className="h-28 w-full cursor-pointer relative group flex items-center justify-center overflow-hidden bg-gradient-to-r from-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] via-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] to-[color-mix(in_srgb,var(--brand-purple)_30%,transparent)]"
               >
                 {bannerUrl ? (
                   <img
@@ -202,7 +202,7 @@ export function EditSocialProfileDialog({
                 )}
                 {uploadingBanner && (
                   <div className="absolute inset-0 bg-background/70 flex items-center justify-center">
-                    <Loader2 className="w-6 h-6 animate-spin text-[#1CB0F6]" />
+                    <Loader2 className="w-6 h-6 animate-spin text-[var(--brand-blue)]" />
                   </div>
                 )}
                 <div className="absolute bottom-2 right-2 bg-black/60 text-white rounded-full p-1.5 text-xs opacity-0 group-hover:opacity-100 transition-opacity">
@@ -223,13 +223,13 @@ export function EditSocialProfileDialog({
                       className="w-full h-full object-cover group-hover:opacity-80 transition-opacity"
                     />
                   ) : (
-                    <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-2xl">
+                    <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-2xl">
                       {(displayName || username || 'U').charAt(0).toUpperCase()}
                     </div>
                   )}
                   {uploadingAvatar ? (
                     <div className="absolute inset-0 bg-background/70 flex items-center justify-center">
-                      <Loader2 className="w-5 h-5 animate-spin text-[#58CC02]" />
+                      <Loader2 className="w-5 h-5 animate-spin text-[var(--brand-green)]" />
                     </div>
                   ) : (
                     <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity text-white">
@@ -285,23 +285,25 @@ export function EditSocialProfileDialog({
                 <span
                   className={`text-[11px] font-bold flex items-center gap-1 ${
                     usernameStatus === 'available'
-                      ? 'text-[#58CC02]'
+                      ? 'text-[var(--brand-green)]'
                       : usernameStatus === 'checking'
                         ? 'text-muted-foreground'
-                        : 'text-[#FF4B4B]'
+                        : 'text-[var(--brand-red)]'
                   }`}
                 >
                   {usernameStatus === 'checking' && <Loader2 className="w-3 h-3 animate-spin" />}
-                  {usernameStatus === 'available' && <Check className="w-3 h-3 text-[#58CC02]" />}
+                  {usernameStatus === 'available' && (
+                    <Check className="w-3 h-3 text-[var(--brand-green)]" />
+                  )}
                   {(usernameStatus === 'taken' || usernameStatus === 'invalid') && (
-                    <X className="w-3 h-3 text-[#FF4B4B]" />
+                    <X className="w-3 h-3 text-[var(--brand-red)]" />
                   )}
                   {usernameMessage}
                 </span>
               )}
             </div>
             <div className="relative">
-              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[#1CB0F6]">
+              <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-sm font-black text-[var(--brand-blue)]">
                 @
               </span>
               <Input
@@ -310,9 +312,9 @@ export function EditSocialProfileDialog({
                 placeholder="seu.usuario"
                 className={`rounded-2xl h-11 font-bold pl-8 border-2 transition-colors ${
                   usernameStatus === 'available'
-                    ? 'border-[#58CC02] focus-visible:ring-[#58CC02]'
+                    ? 'border-[var(--brand-green)] focus-visible:ring-[var(--brand-green)]'
                     : usernameStatus === 'taken' || usernameStatus === 'invalid'
-                      ? 'border-[#FF4B4B] focus-visible:ring-[#FF4B4B]'
+                      ? 'border-[var(--brand-red)] focus-visible:ring-[var(--brand-red)]'
                       : ''
                 }`}
                 maxLength={24}
@@ -379,7 +381,7 @@ export function EditSocialProfileDialog({
                 usernameStatus === 'invalid' ||
                 usernameStatus === 'checking'
               }
-              className="flex-1 rounded-2xl h-12 font-black bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] active:translate-y-0.5 active:border-b-0 text-white shadow-sm"
+              className="flex-1 rounded-2xl h-12 font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] border-b-4 edge-primary active:translate-y-0.5 active:border-b-0 text-white shadow-sm"
             >
               {saving ? <Loader2 className="w-5 h-5 animate-spin" /> : 'Salvar Alterações'}
             </Button>
