@@ -13,14 +13,14 @@ export function EvolutionGallery() {
 
   if (photos.length === 0) {
     return (
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
             <span className="text-xl">📸</span>
           </div>
           <h3 className="text-lg font-extrabold">Galeria de Evolução</h3>
         </div>
-        <div className="bg-muted/30 border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center space-y-2">
+        <div className="bg-muted/30 border-2 border-dashed border-border rounded-2xl p-8 text-center space-y-2">
           <span className="text-3xl block">📷</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -31,9 +31,9 @@ export function EvolutionGallery() {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
       <div className="flex items-center gap-2 mb-4">
-        <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
           <span className="text-xl">📸</span>
         </div>
         <h3 className="text-lg font-extrabold">Galeria de Evolução</h3>
