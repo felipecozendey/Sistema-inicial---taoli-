@@ -136,12 +136,12 @@ export function BottomNav() {
                 ? isMasterTab
                   ? 'bg-card text-amber-600 font-black shadow-card'
                   : isProTab
-                    ? 'bg-card text-[#1CB0F6] font-black shadow-card'
+                    ? 'bg-card text-[var(--brand-blue)] font-black shadow-card'
                     : 'bg-card text-primary font-black shadow-card'
                 : isMasterTab
                   ? 'text-amber-600/70 dark:text-amber-400/70'
                   : isProTab
-                    ? 'text-[#1CB0F6]/80'
+                    ? 'text-[color-mix(in_srgb,var(--brand-blue)_80%,transparent)]'
                     : 'text-muted-foreground',
             )}
           >
@@ -151,7 +151,7 @@ export function BottomNav() {
                 isActive && 'scale-110',
                 // Fase D2: no pill ativo o ícone herda a cor do texto
                 isMasterTab && !isActive && 'text-amber-500',
-                isProTab && !isActive && 'text-[#1CB0F6]',
+                isProTab && !isActive && 'text-[var(--brand-blue)]',
               )}
               strokeWidth={isActive ? 2.5 : 2}
             />

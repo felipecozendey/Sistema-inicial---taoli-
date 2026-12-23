@@ -100,7 +100,7 @@ export function CustomView({ tasks, habits }: { tasks: Task[]; habits: Habit[] }
         {showStreaks && streakData.length > 0 && (
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <Flame className="w-4 h-4 text-orange-500" />
+              <Flame className="w-4 h-4 text-[var(--brand-red)]" />
               <h4 className="text-sm font-bold">Top Sequências</h4>
             </div>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
@@ -110,14 +110,14 @@ export function CustomView({ tasks, habits }: { tasks: Task[]; habits: Habit[] }
                   <div
                     key={habit.id}
                     className="flex items-center gap-2 p-2 rounded-xl border"
-                    style={{ borderColor: (tag?.color || '#888') + '40' }}
+                    style={{ borderColor: (tag?.color || 'var(--brand-purple)') + '40' }}
                   >
                     <div
                       className="w-2 h-2 rounded-full shrink-0"
-                      style={{ backgroundColor: tag?.color || '#888' }}
+                      style={{ backgroundColor: tag?.color || 'var(--brand-purple)' }}
                     />
                     <span className="text-xs font-semibold truncate flex-1">{habit.title}</span>
-                    <span className="text-xs font-bold text-orange-500">{streak}d</span>
+                    <span className="text-xs font-bold text-[var(--brand-red)]">{streak}d</span>
                   </div>
                 )
               })}
@@ -138,15 +138,15 @@ export function CustomView({ tasks, habits }: { tasks: Task[]; habits: Habit[] }
                   <div
                     key={t.id}
                     className="flex items-center gap-3 p-3 rounded-2xl border"
-                    style={{ borderColor: (tag?.color || '#888') + '40' }}
+                    style={{ borderColor: (tag?.color || 'var(--brand-purple)') + '40' }}
                   >
                     <button
                       onClick={() => toggleTask(t.id)}
                       className={cn(
                         'w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors',
                         t.completed
-                          ? 'bg-[#58CC02] border-[#58CC02] text-white'
-                          : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                          ? 'bg-[var(--brand-green)] border-[var(--brand-green)] text-white'
+                          : 'border-border',
                       )}
                     >
                       {t.completed && <Check className="w-3 h-3" strokeWidth={3} />}
@@ -181,15 +181,15 @@ export function CustomView({ tasks, habits }: { tasks: Task[]; habits: Habit[] }
                   <div
                     key={h.id}
                     className="flex items-center gap-3 p-3 rounded-2xl border"
-                    style={{ borderColor: (tag?.color || '#888') + '40' }}
+                    style={{ borderColor: (tag?.color || 'var(--brand-purple)') + '40' }}
                   >
                     <button
                       onClick={() => toggleHabitCompletion(h.id, dateStr)}
                       className={cn(
                         'w-5 h-5 rounded-full border-2 flex items-center justify-center transition-colors',
                         completed
-                          ? 'bg-[#FFC800] border-[#FFC800] text-[#374151]'
-                          : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                          ? 'bg-accent border-accent text-accent-foreground'
+                          : 'border-border',
                       )}
                     >
                       {completed && <Check className="w-3 h-3" strokeWidth={3} />}

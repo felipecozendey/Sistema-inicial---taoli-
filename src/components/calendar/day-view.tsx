@@ -59,15 +59,15 @@ export function DayView({ tasks, habits }: { tasks: Task[]; habits: Habit[] }) {
                 <div
                   key={t.id}
                   className="flex items-center gap-3 p-3 rounded-2xl border"
-                  style={{ borderColor: (tag?.color || '#888') + '40' }}
+                  style={{ borderColor: (tag?.color || 'var(--brand-purple)') + '40' }}
                 >
                   <button
                     onClick={() => toggleTask(t.id)}
                     className={cn(
                       'w-5 h-5 rounded-full border-2 flex items-center justify-center',
                       t.completed
-                        ? 'bg-[#58CC02] border-[#58CC02] text-white'
-                        : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                        ? 'bg-[var(--brand-green)] border-[var(--brand-green)] text-white'
+                        : 'border-border',
                     )}
                   >
                     {t.completed && <Check className="w-3 h-3" strokeWidth={3} />}
@@ -94,15 +94,15 @@ export function DayView({ tasks, habits }: { tasks: Task[]; habits: Habit[] }) {
                 <div
                   key={h.id}
                   className="flex items-center gap-3 p-3 rounded-2xl border"
-                  style={{ borderColor: (tag?.color || '#888') + '40' }}
+                  style={{ borderColor: (tag?.color || 'var(--brand-purple)') + '40' }}
                 >
                   <button
                     onClick={() => toggleHabitCompletion(h.id, dateStr)}
                     className={cn(
                       'w-5 h-5 rounded-full border-2 flex items-center justify-center',
                       completed
-                        ? 'bg-[#FFC800] border-[#FFC800] text-[#374151]'
-                        : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                        ? 'bg-accent border-accent text-accent-foreground'
+                        : 'border-border',
                     )}
                   >
                     {completed && <Check className="w-3 h-3" strokeWidth={3} />}

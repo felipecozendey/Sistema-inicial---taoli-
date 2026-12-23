@@ -82,7 +82,7 @@ export function Sidebar() {
   return (
     <aside className="hidden md:flex flex-col w-64 h-dvh fixed left-0 top-0 border-r glass-nav px-4 py-6 z-40 print:hidden overflow-hidden">
       <div className="flex items-center gap-3 px-2 mb-8 text-primary shrink-0">
-        <Sparkles className="w-8 h-8 text-[#58CC02]" strokeWidth={1.5} />
+        <Sparkles className="w-8 h-8 text-[var(--brand-green)]" strokeWidth={1.5} />
         <span
           className="font-black text-xl tracking-tight text-foreground truncate"
           title={brandName}
@@ -118,11 +118,11 @@ export function Sidebar() {
                   className={cn(
                     'flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-200 group font-bold border-b-2',
                     isActive
-                      ? 'bg-[#1CB0F6]/20 text-[#1CB0F6] border-[#1CB0F6]'
-                      : 'text-[#1CB0F6] hover:bg-[#1CB0F6]/10 border-transparent',
+                      ? 'bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] text-[var(--brand-blue)] border-[var(--brand-blue)]'
+                      : 'text-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-transparent',
                   )}
                 >
-                  <IconComponent className="w-5 h-5 shrink-0 text-[#1CB0F6]" />
+                  <IconComponent className="w-5 h-5 shrink-0 text-[var(--brand-blue)]" />
                   <span className="truncate">{displayLabel}</span>
                 </Link>
               </div>

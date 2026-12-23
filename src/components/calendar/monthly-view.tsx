@@ -94,11 +94,11 @@ export function MonthlyView({ tasks, habits }: { tasks: Task[]; habits: Habit[] 
                       key={t.id}
                       className={cn(
                         'text-[10px] truncate px-1 py-0.5 rounded flex items-center gap-0.5',
-                        isNear && 'ring-1 ring-[#FF4B4B] animate-pulse',
+                        isNear && 'ring-1 ring-[var(--brand-red)] animate-pulse',
                       )}
                       style={{
-                        backgroundColor: (tag?.color || '#888') + '20',
-                        color: tag?.color || '#888',
+                        backgroundColor: (tag?.color || 'var(--brand-purple)') + '20',
+                        color: tag?.color || 'var(--brand-purple)',
                       }}
                     >
                       {isNear && <AlarmClock className="w-2 h-2 shrink-0" strokeWidth={2.5} />}
@@ -120,7 +120,7 @@ export function MonthlyView({ tasks, habits }: { tasks: Task[]; habits: Habit[] 
                         key={h.id}
                         className="w-1.5 h-1.5 rounded-full transition-all"
                         style={{
-                          backgroundColor: tag?.color || '#888',
+                          backgroundColor: tag?.color || 'var(--brand-purple)',
                           opacity: completed ? 1 : 0.3,
                         }}
                       />
