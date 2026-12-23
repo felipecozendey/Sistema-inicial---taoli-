@@ -97,7 +97,7 @@ export function AssignTagModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-3xl border-2 sm:max-w-md">
         <DialogHeader>
-          <div className="w-12 h-12 rounded-2xl bg-[#CE82FF]/15 text-[#CE82FF] flex items-center justify-center mx-auto mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] text-[var(--brand-purple)] flex items-center justify-center mx-auto mb-1">
             <Tag className="w-6 h-6" />
           </div>
           <DialogTitle className="text-center font-black text-lg">
@@ -105,7 +105,8 @@ export function AssignTagModal({
           </DialogTitle>
           <p className="text-center text-xs text-muted-foreground font-semibold">
             Atribuindo etiqueta para{' '}
-            <span className="text-[#1CB0F6] font-bold">@{targetUserName}</span> neste grupo.
+            <span className="text-[var(--brand-blue)] font-bold">@{targetUserName}</span> neste
+            grupo.
           </p>
         </DialogHeader>
 
@@ -140,7 +141,9 @@ export function AssignTagModal({
                     className="w-8 h-8 rounded-xl border-2 transition-transform active:scale-90 flex items-center justify-center cursor-pointer"
                     style={{
                       backgroundColor: c.value,
-                      borderColor: isSelected ? '#000000' : 'transparent',
+                      borderColor: isSelected
+                        ? 'color-mix(in srgb, var(--brand-green) 75%, black)'
+                        : 'transparent',
                       transform: isSelected ? 'scale(1.15)' : 'scale(1)',
                     }}
                     title={c.label}
@@ -161,7 +164,7 @@ export function AssignTagModal({
                 onClick={() => setExpirationPreset('month_end')}
                 className={`p-2.5 rounded-2xl border-2 transition-all cursor-pointer text-left ${
                   expirationPreset === 'month_end'
-                    ? 'border-[#58CC02] bg-[#58CC02]/10 text-foreground font-black'
+                    ? 'border-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-foreground font-black'
                     : 'border-border bg-card text-muted-foreground'
                 }`}
               >
@@ -176,7 +179,7 @@ export function AssignTagModal({
                 onClick={() => setExpirationPreset('7d')}
                 className={`p-2.5 rounded-2xl border-2 transition-all cursor-pointer text-left ${
                   expirationPreset === '7d'
-                    ? 'border-[#1CB0F6] bg-[#1CB0F6]/10 text-foreground font-black'
+                    ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-foreground font-black'
                     : 'border-border bg-card text-muted-foreground'
                 }`}
               >
@@ -191,7 +194,7 @@ export function AssignTagModal({
                 onClick={() => setExpirationPreset('30d')}
                 className={`p-2.5 rounded-2xl border-2 transition-all cursor-pointer text-left ${
                   expirationPreset === '30d'
-                    ? 'border-[#FFC800] bg-[#FFC800]/10 text-foreground font-black'
+                    ? 'border-[var(--brand-amber)] bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)] text-foreground font-black'
                     : 'border-border bg-card text-muted-foreground'
                 }`}
               >
@@ -206,7 +209,7 @@ export function AssignTagModal({
                 onClick={() => setExpirationPreset('none')}
                 className={`p-2.5 rounded-2xl border-2 transition-all cursor-pointer text-left ${
                   expirationPreset === 'none'
-                    ? 'border-[#CE82FF] bg-[#CE82FF]/10 text-foreground font-black'
+                    ? 'border-[var(--brand-purple)] bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] text-foreground font-black'
                     : 'border-border bg-card text-muted-foreground'
                 }`}
               >
@@ -254,7 +257,7 @@ export function AssignTagModal({
             <Button
               type="submit"
               disabled={submitting || !label.trim()}
-              className="rounded-2xl font-black bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white flex-1 cursor-pointer"
+              className="rounded-2xl font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] border-b-4 edge-primary text-white flex-1 cursor-pointer"
             >
               {submitting ? (
                 <>

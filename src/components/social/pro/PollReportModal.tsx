@@ -10,7 +10,16 @@ interface PollReportModalProps {
   poll: GroupPoll | null
 }
 
-const DUOLINGO_COLORS = ['#58CC02', '#1CB0F6', '#FFC800', '#CE82FF', '#FF4B4B', '#2B70C9']
+// Apresentação (não é dado persistido): paleta do gráfico de barras,
+// em tokens de marca; '#2B70C9' (azul-escuro) migrado para --brand-blue.
+const DUOLINGO_COLORS = [
+  'var(--brand-green)',
+  'var(--brand-blue)',
+  'var(--brand-amber)',
+  'var(--brand-purple)',
+  'var(--brand-red)',
+  'var(--brand-blue)',
+]
 
 export function PollReportModal({ open, onOpenChange, poll }: PollReportModalProps) {
   if (!poll) return null
@@ -27,7 +36,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-3xl border-2 sm:max-w-xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mx-auto mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mx-auto mb-1">
             <BarChart3 className="w-6 h-6" />
           </div>
           <DialogTitle className="text-center font-black text-lg">
@@ -45,7 +54,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
               <div className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
                 Total Votos
               </div>
-              <div className="text-xl font-black text-[#58CC02] mt-0.5">
+              <div className="text-xl font-black text-[var(--brand-green)] mt-0.5">
                 {poll.total_votes || 0}
               </div>
             </div>
@@ -54,7 +63,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
               <div className="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
                 Participação
               </div>
-              <div className="text-xl font-black text-[#1CB0F6] mt-0.5">
+              <div className="text-xl font-black text-[var(--brand-blue)] mt-0.5">
                 {poll.participation_rate || 0}%
               </div>
             </div>
@@ -69,7 +78,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
                     <Lock className="w-3.5 h-3.5" /> Encerrada
                   </span>
                 ) : (
-                  <span className="text-[#58CC02] flex items-center gap-1">
+                  <span className="text-[var(--brand-green)] flex items-center gap-1">
                     <CheckCircle2 className="w-3.5 h-3.5" /> Aberta
                   </span>
                 )}
@@ -105,7 +114,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
                         return (
                           <div className="p-2.5 rounded-2xl bg-popover border-2 shadow-lg text-xs font-semibold">
                             <p className="font-black text-foreground">{data.fullName}</p>
-                            <p className="text-[#58CC02] font-black">
+                            <p className="text-[var(--brand-green)] font-black">
                               {data.votos} voto(s) ({data.pct}%)
                             </p>
                           </div>
@@ -127,7 +136,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
           {/* Detailed Voter Breakdown ("Quem respondeu") */}
           <div className="space-y-3">
             <div className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-              <Users className="w-3.5 h-3.5 text-[#1CB0F6]" />
+              <Users className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
               Quem respondeu (Visão do Profissional)
             </div>
 
@@ -171,7 +180,7 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center bg-[#1CB0F6]/20 text-[#1CB0F6] text-[9px] font-black">
+                                <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] text-[var(--brand-blue)] text-[9px] font-black">
                                   {voter.username.charAt(0).toUpperCase()}
                                 </div>
                               )}

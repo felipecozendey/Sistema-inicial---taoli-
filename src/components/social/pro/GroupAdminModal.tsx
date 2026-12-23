@@ -70,7 +70,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
       <Dialog open={open} onOpenChange={onOpenChange}>
         <DialogContent className="rounded-3xl border-2 sm:max-w-2xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
-            <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center mx-auto mb-1">
+            <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center mx-auto mb-1">
               <ShieldAlert className="w-6 h-6" />
             </div>
             <DialogTitle className="text-center font-black text-xl">
@@ -121,7 +121,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
 
           {loadingGroupAdmin ? (
             <div className="py-12 flex flex-col items-center justify-center gap-2">
-              <Loader2 className="w-6 h-6 animate-spin text-[#58CC02]" />
+              <Loader2 className="w-6 h-6 animate-spin text-[var(--brand-green)]" />
               <span className="text-xs font-bold text-muted-foreground">
                 Calculando métricas do grupo...
               </span>
@@ -136,10 +136,10 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 <div className="p-3.5 rounded-2xl border-2 bg-card">
                   <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-                    <UserCheck className="w-3.5 h-3.5 text-[#58CC02]" />
+                    <UserCheck className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                     Entradas
                   </div>
-                  <div className="text-xl font-black text-[#58CC02] mt-1">
+                  <div className="text-xl font-black text-[var(--brand-green)] mt-1">
                     +{metrics.joined_count}
                   </div>
                   <span className="text-[10px] text-muted-foreground font-semibold">
@@ -162,10 +162,10 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
 
                 <div className="p-3.5 rounded-2xl border-2 bg-card">
                   <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                     Posts
                   </div>
-                  <div className="text-xl font-black text-[#1CB0F6] mt-1">
+                  <div className="text-xl font-black text-[var(--brand-blue)] mt-1">
                     {metrics.posts_count}
                   </div>
                   <span className="text-[10px] text-muted-foreground font-semibold">
@@ -175,10 +175,10 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
 
                 <div className="p-3.5 rounded-2xl border-2 bg-card">
                   <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#FFC800]" />
+                    <TrendingUp className="w-3.5 h-3.5 text-[var(--brand-amber)]" />
                     Aprovação
                   </div>
-                  <div className="text-xl font-black text-[#FFC800] mt-1">
+                  <div className="text-xl font-black text-[var(--brand-amber)] mt-1">
                     {metrics.approval_rate}%
                   </div>
                   <span className="text-[10px] text-muted-foreground font-semibold">
@@ -191,18 +191,18 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
               <div className="p-4 rounded-3xl border-2 bg-card space-y-2">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <TrendingUp className="w-3.5 h-3.5 text-[#58CC02]" />
+                    <TrendingUp className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                     Atividade no Tempo (Posts, Entradas, Votos)
                   </div>
                   <div className="flex items-center gap-3 text-[10px] font-bold">
-                    <span className="flex items-center gap-1 text-[#58CC02]">
-                      <span className="w-2 h-2 rounded-full bg-[#58CC02]" /> Posts
+                    <span className="flex items-center gap-1 text-[var(--brand-green)]">
+                      <span className="w-2 h-2 rounded-full bg-[var(--brand-green)]" /> Posts
                     </span>
-                    <span className="flex items-center gap-1 text-[#1CB0F6]">
-                      <span className="w-2 h-2 rounded-full bg-[#1CB0F6]" /> Entradas
+                    <span className="flex items-center gap-1 text-[var(--brand-blue)]">
+                      <span className="w-2 h-2 rounded-full bg-[var(--brand-blue)]" /> Entradas
                     </span>
-                    <span className="flex items-center gap-1 text-[#FFC800]">
-                      <span className="w-2 h-2 rounded-full bg-[#FFC800]" /> Votos
+                    <span className="flex items-center gap-1 text-[var(--brand-amber)]">
+                      <span className="w-2 h-2 rounded-full bg-[var(--brand-amber)]" /> Votos
                     </span>
                   </div>
                 </div>
@@ -236,7 +236,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                         type="monotone"
                         dataKey="posts"
                         name="Posts"
-                        stroke="#58CC02"
+                        stroke="var(--brand-green)"
                         strokeWidth={2.5}
                         dot={{ r: 2 }}
                       />
@@ -244,7 +244,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                         type="monotone"
                         dataKey="joined"
                         name="Entradas"
-                        stroke="#1CB0F6"
+                        stroke="var(--brand-blue)"
                         strokeWidth={2}
                         dot={{ r: 2 }}
                       />
@@ -252,7 +252,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                         type="monotone"
                         dataKey="votes"
                         name="Votos"
-                        stroke="#FFC800"
+                        stroke="var(--brand-amber)"
                         strokeWidth={2}
                         dot={{ r: 2 }}
                       />
@@ -265,7 +265,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
                   <div className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                    <Users className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                    <Users className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                     Quem Mais Interage no Período (Top 5)
                   </div>
                   <span className="text-[11px] font-bold text-muted-foreground">
@@ -301,7 +301,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
-                                <div className="w-full h-full flex items-center justify-center bg-[#58CC02]/20 text-[#58CC02] font-black text-xs">
+                                <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs">
                                   {displayName.charAt(0).toUpperCase()}
                                 </div>
                               )}
@@ -332,7 +332,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                             size="sm"
                             variant="outline"
                             onClick={() => handleOpenTagModal(u.id, u.username || displayName)}
-                            className="rounded-xl h-8 px-2.5 font-black text-xs text-[#58CC02] border-[#58CC02]/40 hover:bg-[#58CC02]/10 gap-1 shrink-0 cursor-pointer"
+                            className="rounded-xl h-8 px-2.5 font-black text-xs text-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] gap-1 shrink-0 cursor-pointer"
                           >
                             <Tag className="w-3.5 h-3.5" />
                             <span className="hidden sm:inline">Conceder Tag</span>
@@ -347,7 +347,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
               {/* Tags Management List in Group */}
               <div className="space-y-3 pt-2 border-t">
                 <div className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
-                  <Tag className="w-3.5 h-3.5 text-[#CE82FF]" />
+                  <Tag className="w-3.5 h-3.5 text-[var(--brand-purple)]" />
                   Tags Concedidas no Grupo ({currentGroupTags.length})
                 </div>
 
@@ -381,7 +381,7 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                                 })}
                               </span>
                             ) : (
-                              <span className="text-[#58CC02] text-[11px] font-bold">
+                              <span className="text-[var(--brand-green)] text-[11px] font-bold">
                                 Permanente
                               </span>
                             )}

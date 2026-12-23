@@ -52,16 +52,16 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
   }
 
   return (
-    <article className="p-4 sm:p-5 rounded-3xl border-2 bg-card space-y-3.5 shadow-sm hover:border-[#1CB0F6]/40 transition-colors">
+    <article className="p-4 sm:p-5 rounded-3xl border-2 bg-card space-y-3.5 shadow-sm hover:border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] transition-colors">
       {/* Header */}
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center shrink-0">
             <BarChart2 className="w-4 h-4" />
           </div>
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[11px] font-black uppercase tracking-wider text-[#1CB0F6]">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[var(--brand-blue)]">
                 Pesquisa do Grupo
               </span>
               {isClosed ? (
@@ -69,7 +69,7 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
                   <Lock className="w-3 h-3" /> Encerrada
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[#58CC02] bg-[#58CC02]/15 px-2 py-0.5 rounded-full">
+                <span className="inline-flex items-center gap-0.5 text-[10px] font-bold text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] px-2 py-0.5 rounded-full">
                   <Clock className="w-3 h-3" /> Aberta para votos
                 </span>
               )}
@@ -99,7 +99,7 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
             <DropdownMenuContent align="end" className="rounded-2xl border-2 p-1 min-w-[170px]">
               <DropdownMenuItem
                 onClick={() => setReportOpen(true)}
-                className="text-xs font-bold text-[#58CC02] rounded-xl cursor-pointer"
+                className="text-xs font-bold text-[var(--brand-green)] rounded-xl cursor-pointer"
               >
                 <BarChart2 className="w-3.5 h-3.5 mr-2" />
                 Ver Relatório Completo
@@ -151,8 +151,8 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
               className={cn(
                 'w-full text-left p-3 rounded-2xl border-2 transition-all relative overflow-hidden group cursor-pointer active:scale-[0.99]',
                 isSelected
-                  ? 'border-[#58CC02] bg-[#58CC02]/10 font-black'
-                  : 'border-border bg-card hover:border-[#1CB0F6]/60',
+                  ? 'border-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] font-black'
+                  : 'border-border bg-card hover:border-[color-mix(in_srgb,var(--brand-blue)_60%,transparent)]',
                 isClosed && 'cursor-default opacity-90',
               )}
             >
@@ -161,7 +161,7 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
                 <div
                   className={cn(
                     'absolute top-0 left-0 bottom-0 transition-all duration-500 opacity-20 pointer-events-none',
-                    isSelected ? 'bg-[#58CC02]' : 'bg-[#1CB0F6]',
+                    isSelected ? 'bg-[var(--brand-green)]' : 'bg-[var(--brand-blue)]',
                   )}
                   style={{ width: `${pct}%` }}
                 />
@@ -173,8 +173,8 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
                     className={cn(
                       'w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0 transition-colors',
                       isSelected
-                        ? 'border-[#58CC02] bg-[#58CC02] text-white'
-                        : 'border-muted-foreground/40 group-hover:border-[#1CB0F6]',
+                        ? 'border-[var(--brand-green)] bg-[var(--brand-green)] text-white'
+                        : 'border-muted-foreground/40 group-hover:border-[var(--brand-blue)]',
                     )}
                   >
                     {isSelected && <CheckCircle2 className="w-3 h-3 stroke-white" />}
@@ -200,7 +200,9 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
         <div>
           <span>{poll.total_votes || 0} voto(s) no total</span>
           {hasVoted && !isClosed && (
-            <span className="text-[#58CC02] ml-2 font-bold">• Clique para trocar o voto</span>
+            <span className="text-[var(--brand-green)] ml-2 font-bold">
+              • Clique para trocar o voto
+            </span>
           )}
         </div>
 
@@ -210,7 +212,7 @@ export function PollCard({ poll, groupId, isOwner }: PollCardProps) {
             size="sm"
             variant="ghost"
             onClick={() => setReportOpen(true)}
-            className="h-7 px-2 text-xs font-black text-[#58CC02] hover:text-[#58CC02]/80 hover:bg-[#58CC02]/10 rounded-xl cursor-pointer"
+            className="h-7 px-2 text-xs font-black text-[var(--brand-green)] hover:text-[color-mix(in_srgb,var(--brand-green)_80%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] rounded-xl cursor-pointer"
           >
             <BarChart2 className="w-3.5 h-3.5 mr-1" />
             Relatório

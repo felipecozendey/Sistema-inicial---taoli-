@@ -78,7 +78,7 @@ export function CreatePollModal({ open, onOpenChange, groupId }: CreatePollModal
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-3xl border-2 sm:max-w-md max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center mx-auto mb-1">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center mx-auto mb-1">
             <BarChart2 className="w-6 h-6" />
           </div>
           <DialogTitle className="text-center font-black text-lg">
@@ -119,7 +119,7 @@ export function CreatePollModal({ open, onOpenChange, groupId }: CreatePollModal
                 <button
                   type="button"
                   onClick={handleAddOption}
-                  className="text-xs font-black text-[#58CC02] hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-black text-[var(--brand-green)] hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Plus className="w-3.5 h-3.5" /> Adicionar opção
                 </button>
@@ -162,9 +162,9 @@ export function CreatePollModal({ open, onOpenChange, groupId }: CreatePollModal
                 type="checkbox"
                 checked={hasClosesAt}
                 onChange={(e) => setHasClosesAt(e.target.checked)}
-                className="w-4 h-4 rounded text-[#1CB0F6] focus:ring-[#1CB0F6]"
+                className="w-4 h-4 rounded accent-[var(--brand-blue)]"
               />
-              <Calendar className="w-3.5 h-3.5 text-[#1CB0F6]" />
+              <Calendar className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
               Definir data/hora de encerramento automático
             </label>
 
@@ -193,7 +193,7 @@ export function CreatePollModal({ open, onOpenChange, groupId }: CreatePollModal
               disabled={
                 submitting || !question.trim() || options.filter((o) => o.trim()).length < 2
               }
-              className="rounded-2xl font-black bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white flex-1 cursor-pointer"
+              className="rounded-2xl font-black bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_85%,black)] border-b-4 edge-primary text-white flex-1 cursor-pointer"
             >
               {submitting ? (
                 <>
