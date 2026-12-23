@@ -458,7 +458,7 @@ export function SiteSettingsTab() {
       {/* Top Header Card */}
       <div className="bg-card border-2 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 text-[#58CC02] border-2 border-[#58CC02]/30 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center shrink-0">
             <Globe className="w-6 h-6" />
           </div>
           <div>
@@ -502,7 +502,7 @@ export function SiteSettingsTab() {
             type="button"
             onClick={handleSaveAll}
             disabled={saving || (!hasChanges && !loading)}
-            className="rounded-2xl bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white font-black text-xs h-10 px-5 flex items-center gap-1.5 flex-1 md:flex-none active:translate-y-0.5 active:border-b-0"
+            className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white font-black text-xs h-10 px-5 flex items-center gap-1.5 flex-1 md:flex-none active:translate-y-0.5 active:border-b-0"
           >
             <Save className="w-4 h-4" />
             <span>{saving ? 'Salvando...' : 'Salvar alterações'}</span>
@@ -518,7 +518,7 @@ export function SiteSettingsTab() {
             onClick={() => setSelectedPage('landing')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs transition-all shrink-0 ${
               selectedPage === 'landing'
-                ? 'bg-[#58CC02] text-white shadow-md border-b-2 border-[#46A302]'
+                ? 'bg-[var(--brand-green)] text-white shadow-md border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -531,7 +531,7 @@ export function SiteSettingsTab() {
             onClick={() => setSelectedPage('login')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs transition-all shrink-0 ${
               selectedPage === 'login'
-                ? 'bg-[#1CB0F6] text-white shadow-md border-b-2 border-[#1899D6]'
+                ? 'bg-[var(--brand-blue)] text-white shadow-md border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -544,7 +544,7 @@ export function SiteSettingsTab() {
             onClick={() => setSelectedPage('system')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs transition-all shrink-0 ${
               selectedPage === 'system'
-                ? 'bg-[#CE82FF] text-white shadow-md border-b-2 border-[#A653EB]'
+                ? 'bg-[var(--brand-purple)] text-white shadow-md border-b-2 border-[color-mix(in_srgb,var(--brand-purple)_75%,black)]'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -557,7 +557,7 @@ export function SiteSettingsTab() {
             onClick={() => setSelectedPage('system_pro')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs transition-all shrink-0 ${
               selectedPage === 'system_pro'
-                ? 'bg-[#FFC800] text-neutral-900 shadow-md border-b-2 border-[#CCA000]'
+                ? 'bg-[var(--brand-amber)] text-neutral-900 shadow-md border-b-2 border-[color-mix(in_srgb,var(--brand-amber)_75%,black)]'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -570,7 +570,7 @@ export function SiteSettingsTab() {
             onClick={() => setSelectedPage('tutorials')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl font-black text-xs transition-all shrink-0 ${
               selectedPage === 'tutorials'
-                ? 'bg-[#1CB0F6] text-white shadow-md border-b-2 border-[#1899D6]'
+                ? 'bg-[var(--brand-blue)] text-white shadow-md border-b-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
                 : 'text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -590,7 +590,7 @@ export function SiteSettingsTab() {
               <Card className="rounded-3xl border-2 p-5 sm:p-6 bg-card space-y-4">
                 <div className="flex items-center justify-between border-b pb-3">
                   <div className="flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-[#1CB0F6]" />
+                    <Sliders className="w-4 h-4 text-[var(--brand-blue)]" />
                     <h3 className="font-black text-base text-foreground">
                       Visibilidade das Seções (Landing)
                     </h3>
@@ -609,7 +609,7 @@ export function SiteSettingsTab() {
                     <Switch
                       checked={flags.hero}
                       onCheckedChange={(checked) => toggleContentFlag('hero', checked)}
-                      className="data-[state=checked]:bg-[#58CC02]"
+                      className="data-[state=checked]:bg-[var(--brand-green)]"
                     />
                   </div>
 
@@ -621,7 +621,7 @@ export function SiteSettingsTab() {
                     <Switch
                       checked={flags.features_section}
                       onCheckedChange={(checked) => toggleContentFlag('features_section', checked)}
-                      className="data-[state=checked]:bg-[#58CC02]"
+                      className="data-[state=checked]:bg-[var(--brand-green)]"
                     />
                   </div>
 
@@ -633,7 +633,7 @@ export function SiteSettingsTab() {
                     <Switch
                       checked={flags.how_it_works}
                       onCheckedChange={(checked) => toggleContentFlag('how_it_works', checked)}
-                      className="data-[state=checked]:bg-[#58CC02]"
+                      className="data-[state=checked]:bg-[var(--brand-green)]"
                     />
                   </div>
 
@@ -645,7 +645,7 @@ export function SiteSettingsTab() {
                     <Switch
                       checked={flags.final_cta}
                       onCheckedChange={(checked) => toggleContentFlag('final_cta', checked)}
-                      className="data-[state=checked]:bg-[#58CC02]"
+                      className="data-[state=checked]:bg-[var(--brand-green)]"
                     />
                   </div>
 
@@ -659,7 +659,7 @@ export function SiteSettingsTab() {
                     <Switch
                       checked={flags.footer}
                       onCheckedChange={(checked) => toggleContentFlag('footer', checked)}
-                      className="data-[state=checked]:bg-[#58CC02]"
+                      className="data-[state=checked]:bg-[var(--brand-green)]"
                     />
                   </div>
                 </div>
@@ -668,7 +668,7 @@ export function SiteSettingsTab() {
               {/* Seção: Hero */}
               <Card className="rounded-3xl border-2 p-5 sm:p-6 bg-card space-y-4">
                 <h3 className="font-black text-base text-foreground border-b pb-3 flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#58CC02]" />
+                  <Sparkles className="w-4 h-4 text-[var(--brand-green)]" />
                   Hero da Landing Page
                 </h3>
 
@@ -737,7 +737,7 @@ export function SiteSettingsTab() {
                 <div className="flex items-center justify-between border-b pb-3">
                   <div>
                     <h3 className="font-black text-base text-foreground flex items-center gap-2">
-                      <CheckSquare className="w-4 h-4 text-[#58CC02]" />
+                      <CheckSquare className="w-4 h-4 text-[var(--brand-green)]" />
                       Cards de Funcionalidades ({formData.features.length}/8)
                     </h3>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -749,7 +749,7 @@ export function SiteSettingsTab() {
                     size="sm"
                     disabled={formData.features.length >= 8}
                     onClick={handleAddFeature}
-                    className="rounded-2xl bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-2 border-[#46A302] text-white font-bold text-xs h-8 px-3 flex items-center gap-1"
+                    className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white font-bold text-xs h-8 px-3 flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Adicionar</span>
@@ -884,7 +884,7 @@ export function SiteSettingsTab() {
                 <div className="flex items-center justify-between border-b pb-3">
                   <div>
                     <h3 className="font-black text-base text-foreground flex items-center gap-2">
-                      <Flame className="w-4 h-4 text-[#FFC800]" />
+                      <Flame className="w-4 h-4 text-[var(--brand-amber)]" />
                       Passos de "Como Funciona" ({formData.steps.length})
                     </h3>
                     <p className="text-[11px] text-muted-foreground mt-0.5">
@@ -895,7 +895,7 @@ export function SiteSettingsTab() {
                     type="button"
                     size="sm"
                     onClick={handleAddStep}
-                    className="rounded-2xl bg-[#FFC800] hover:bg-[#FFC800]/90 border-b-2 border-[#CCA000] text-neutral-900 font-bold text-xs h-8 px-3 flex items-center gap-1"
+                    className="rounded-2xl bg-[var(--brand-amber)] hover:bg-[color-mix(in_srgb,var(--brand-amber)_90%,black)] border-b-2 border-[color-mix(in_srgb,var(--brand-amber)_75%,black)] text-neutral-900 font-bold text-xs h-8 px-3 flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Adicionar Passo</span>
@@ -907,7 +907,7 @@ export function SiteSettingsTab() {
                     <div key={idx} className="p-3 rounded-2xl border-2 bg-muted/20 space-y-2">
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2 flex-1">
-                          <span className="w-7 h-7 rounded-xl bg-[#58CC02] text-white flex items-center justify-center font-black text-xs shrink-0">
+                          <span className="w-7 h-7 rounded-xl bg-[var(--brand-green)] text-white flex items-center justify-center font-black text-xs shrink-0">
                             {st.step || idx + 1}
                           </span>
                           <Input
@@ -1025,7 +1025,7 @@ export function SiteSettingsTab() {
               <Card className="rounded-3xl border-2 p-5 sm:p-6 bg-card space-y-4">
                 <div className="flex items-center justify-between border-b pb-3">
                   <div className="flex items-center gap-2">
-                    <LogIn className="w-4 h-4 text-[#1CB0F6]" />
+                    <LogIn className="w-4 h-4 text-[var(--brand-blue)]" />
                     <h3 className="font-black text-base text-foreground">
                       Textos e Configurações de /login
                     </h3>
@@ -1036,10 +1036,10 @@ export function SiteSettingsTab() {
                 </div>
 
                 {/* Toggle Cadastro Público */}
-                <div className="flex items-center justify-between p-4 rounded-2xl bg-[#58CC02]/10 border-2 border-[#58CC02]/30">
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
                   <div>
                     <Label className="font-black text-sm text-foreground flex items-center gap-1.5">
-                      <Sparkles className="w-4 h-4 text-[#58CC02]" />
+                      <Sparkles className="w-4 h-4 text-[var(--brand-green)]" />
                       Cadastro Público (public_signup)
                     </Label>
                     <p className="text-xs text-muted-foreground mt-0.5">
@@ -1050,7 +1050,7 @@ export function SiteSettingsTab() {
                   <Switch
                     checked={flags.public_signup}
                     onCheckedChange={(checked) => toggleContentFlag('public_signup', checked)}
-                    className="data-[state=checked]:bg-[#58CC02]"
+                    className="data-[state=checked]:bg-[var(--brand-green)]"
                   />
                 </div>
 
@@ -1110,12 +1110,12 @@ export function SiteSettingsTab() {
               <Card className="rounded-3xl border-2 p-5 sm:p-6 bg-card space-y-4">
                 <div className="flex items-center justify-between border-b pb-3">
                   <div className="flex items-center gap-2">
-                    <Sliders className="w-4 h-4 text-[#CE82FF]" />
+                    <Sliders className="w-4 h-4 text-[var(--brand-purple)]" />
                     <h3 className="font-black text-base text-foreground">
                       Nome do Sistema Ada (brand_name)
                     </h3>
                   </div>
-                  <Badge className="bg-[#CE82FF] text-white font-bold text-[10px]">
+                  <Badge className="bg-[var(--brand-purple)] text-white font-bold text-[10px]">
                     Whitelabel
                   </Badge>
                 </div>
@@ -1142,7 +1142,7 @@ export function SiteSettingsTab() {
                 <div className="border-b pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <LayoutDashboard className="w-4 h-4 text-[#58CC02]" />
+                      <LayoutDashboard className="w-4 h-4 text-[var(--brand-green)]" />
                       <h3 className="font-black text-base text-foreground">
                         Itens do Menu do Usuário
                       </h3>
@@ -1292,7 +1292,7 @@ export function SiteSettingsTab() {
               <Card className="rounded-3xl border-2 p-5 sm:p-6 bg-card space-y-5">
                 <div className="flex items-center justify-between border-b pb-3">
                   <div className="flex items-center gap-2">
-                    <GraduationCap className="w-5 h-5 text-[#1CB0F6]" />
+                    <GraduationCap className="w-5 h-5 text-[var(--brand-blue)]" />
                     <h3 className="font-black text-base text-foreground">
                       Gerenciamento de Tutoriais & Tours
                     </h3>
@@ -1300,7 +1300,7 @@ export function SiteSettingsTab() {
                   <Button
                     type="button"
                     onClick={handleAddTutorial}
-                    className="rounded-2xl bg-[#58CC02] hover:bg-[#58CC02]/90 border-b-4 border-[#46A302] text-white font-black text-xs h-9 px-3.5 flex items-center gap-1.5 active:translate-y-0.5 active:border-b-0"
+                    className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white font-black text-xs h-9 px-3.5 flex items-center gap-1.5 active:translate-y-0.5 active:border-b-0"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Novo tutorial</span>
@@ -1333,7 +1333,7 @@ export function SiteSettingsTab() {
                       <Button
                         type="button"
                         onClick={handleAddTutorial}
-                        className="rounded-2xl bg-[#1CB0F6] hover:bg-[#1CB0F6]/90 border-b-4 border-[#1899D6] text-white font-black text-xs h-9 px-4"
+                        className="rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white font-black text-xs h-9 px-4"
                       >
                         <Plus className="w-3.5 h-3.5 mr-1" /> Criar meu primeiro tutorial
                       </Button>
@@ -1348,7 +1348,7 @@ export function SiteSettingsTab() {
                             onClick={() => setEditingTutorialId(tut.id)}
                             className={`p-3.5 rounded-2xl border-2 cursor-pointer transition-all flex items-center justify-between gap-3 ${
                               isSelected
-                                ? 'border-[#1CB0F6] bg-[#1CB0F6]/10 shadow-sm'
+                                ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] shadow-sm'
                                 : 'bg-card border-border hover:bg-muted/30'
                             }`}
                           >
@@ -1366,10 +1366,10 @@ export function SiteSettingsTab() {
                                 <Badge
                                   className={`text-[9px] font-black uppercase px-1.5 py-0 ${
                                     tut.type === 'tour'
-                                      ? 'bg-[#58CC02] text-white'
+                                      ? 'bg-[var(--brand-green)] text-white'
                                       : tut.type === 'popup'
-                                        ? 'bg-[#1CB0F6] text-white'
-                                        : 'bg-[#FFC800] text-neutral-900'
+                                        ? 'bg-[var(--brand-blue)] text-white'
+                                        : 'bg-[var(--brand-amber)] text-neutral-900'
                                   }`}
                                 >
                                   {tut.type}
@@ -1398,7 +1398,7 @@ export function SiteSettingsTab() {
                                 onCheckedChange={() =>
                                   handleToggleTutorialActive(tut.id, tut.active)
                                 }
-                                className="data-[state=checked]:bg-[#58CC02]"
+                                className="data-[state=checked]:bg-[var(--brand-green)]"
                               />
                               <Button
                                 type="button"
@@ -1422,7 +1422,7 @@ export function SiteSettingsTab() {
                   <div className="pt-4 border-t space-y-4 animate-in fade-in">
                     {/* Breadcrumb de Contexto Claro */}
                     <div className="p-3 rounded-2xl bg-muted/60 border text-xs font-black text-foreground flex items-center gap-1.5 flex-wrap">
-                      <span className="text-[#1CB0F6]">
+                      <span className="text-[var(--brand-blue)]">
                         {activeTutorial.audience === 'professional'
                           ? 'Painel Pro'
                           : 'Sistema do usuário'}
@@ -1566,7 +1566,7 @@ export function SiteSettingsTab() {
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
-                                    <span className="w-6 h-6 rounded-lg bg-[#58CC02] text-white font-black text-xs flex items-center justify-center shrink-0">
+                                    <span className="w-6 h-6 rounded-lg bg-[var(--brand-green)] text-white font-black text-xs flex items-center justify-center shrink-0">
                                       {step.step || sIdx + 1}
                                     </span>
                                     <span className="font-black text-xs text-foreground">
@@ -1667,7 +1667,7 @@ export function SiteSettingsTab() {
                 <div className="border-b pb-3">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <LayoutDashboard className="w-4 h-4 text-[#1CB0F6]" />
+                      <LayoutDashboard className="w-4 h-4 text-[var(--brand-blue)]" />
                       <h3 className="font-black text-base text-foreground">
                         Itens do Menu Pro (/professional)
                       </h3>
@@ -1705,7 +1705,7 @@ export function SiteSettingsTab() {
                       >
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-2.5 min-w-0">
-                            <div className="w-8 h-8 rounded-xl bg-card border flex items-center justify-center shrink-0 text-[#1CB0F6]">
+                            <div className="w-8 h-8 rounded-xl bg-card border flex items-center justify-center shrink-0 text-[var(--brand-blue)]">
                               <IconComp className="w-4 h-4" />
                             </div>
                             <div className="min-w-0">
@@ -1810,7 +1810,7 @@ export function SiteSettingsTab() {
           <div className="sticky top-20 space-y-3">
             <div className="flex items-center justify-between px-1">
               <div className="flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-[#1CB0F6]" />
+                <Smartphone className="w-4 h-4 text-[var(--brand-blue)]" />
                 <h3 className="font-black text-xs uppercase tracking-wider text-muted-foreground">
                   Preview (
                   {selectedPage === 'landing'
@@ -1842,9 +1842,9 @@ export function SiteSettingsTab() {
                   <div className="space-y-6 pb-6">
                     {/* Mini Hero */}
                     {flags.hero !== false && (
-                      <div className="p-4 pt-6 text-center space-y-3 bg-gradient-to-b from-[#58CC02]/10 to-transparent border-b">
-                        <div className="w-10 h-10 rounded-2xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center mx-auto shadow-sm">
-                          <Sparkles className="w-5 h-5 text-[#58CC02]" />
+                      <div className="p-4 pt-6 text-center space-y-3 bg-gradient-to-b from-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] to-transparent border-b">
+                        <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center mx-auto shadow-sm">
+                          <Sparkles className="w-5 h-5 text-[var(--brand-green)]" />
                         </div>
                         <h4 className="text-base font-black text-foreground leading-tight">
                           {formData.hero_title || 'Título do Hero'}
@@ -1853,7 +1853,7 @@ export function SiteSettingsTab() {
                           {formData.hero_subtitle || 'Subtítulo do Hero'}
                         </p>
                         <div className="flex flex-col gap-2 pt-1">
-                          <div className="rounded-xl bg-[#58CC02] border-b-2 border-[#46A302] text-white text-xs font-black py-2 shadow-sm text-center">
+                          <div className="rounded-xl bg-[var(--brand-green)] border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white text-xs font-black py-2 shadow-sm text-center">
                             {formData.cta_primary_label || 'Entrar'}
                           </div>
                           {flags.public_signup && (
@@ -1869,7 +1869,7 @@ export function SiteSettingsTab() {
                     {flags.features_section !== false && (
                       <div className="px-4 space-y-3">
                         <div className="text-center space-y-0.5">
-                          <span className="text-[9px] font-black uppercase tracking-wider text-[#1CB0F6]">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-[var(--brand-blue)]">
                             Funcionalidades
                           </span>
                           <p className="text-xs font-black text-foreground">
@@ -1914,7 +1914,7 @@ export function SiteSettingsTab() {
                     {flags.how_it_works !== false && (
                       <div className="px-4 space-y-2 pt-2 border-t">
                         <div className="text-center space-y-0.5">
-                          <span className="text-[9px] font-black uppercase tracking-wider text-[#FFC800]">
+                          <span className="text-[9px] font-black uppercase tracking-wider text-[var(--brand-amber)]">
                             Passo a Passo
                           </span>
                           <p className="text-xs font-black text-foreground">Como funciona</p>
@@ -1925,7 +1925,7 @@ export function SiteSettingsTab() {
                               key={i}
                               className="p-2 rounded-xl border bg-card flex items-start gap-2 text-left"
                             >
-                              <span className="w-5 h-5 rounded-md bg-[#58CC02] text-white flex items-center justify-center font-black text-[10px] shrink-0">
+                              <span className="w-5 h-5 rounded-md bg-[var(--brand-green)] text-white flex items-center justify-center font-black text-[10px] shrink-0">
                                 {st.step || i + 1}
                               </span>
                               <div className="min-w-0 flex-1">
@@ -1944,7 +1944,7 @@ export function SiteSettingsTab() {
 
                     {/* Mini Final CTA */}
                     {flags.final_cta !== false && (
-                      <div className="px-4 py-4 text-center space-y-2 bg-gradient-to-b from-transparent to-[#58CC02]/10 border-t">
+                      <div className="px-4 py-4 text-center space-y-2 bg-gradient-to-b from-transparent to-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-t">
                         <h5 className="text-xs font-black text-foreground">
                           {formData.final_cta_title || 'Pronto para começar?'}
                         </h5>
@@ -1952,7 +1952,7 @@ export function SiteSettingsTab() {
                           {formData.final_cta_subtitle ||
                             'Eleve seu ritmo diário com o VibeCoding.'}
                         </p>
-                        <div className="rounded-xl bg-[#58CC02] text-white text-[11px] font-black py-2 shadow-sm text-center">
+                        <div className="rounded-xl bg-[var(--brand-green)] text-white text-[11px] font-black py-2 shadow-sm text-center">
                           {formData.cta_primary_label || 'Entrar'}
                         </div>
                       </div>
@@ -1973,8 +1973,8 @@ export function SiteSettingsTab() {
                 ) : selectedPage === 'login' ? (
                   /* Mini Login Page Preview */
                   <div className="p-5 py-8 text-center space-y-4">
-                    <div className="w-12 h-12 rounded-2xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center mx-auto shadow-sm">
-                      <Sparkles className="w-6 h-6 text-[#58CC02]" />
+                    <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center mx-auto shadow-sm">
+                      <Sparkles className="w-6 h-6 text-[var(--brand-green)]" />
                     </div>
 
                     <div className="space-y-1">
@@ -2006,7 +2006,7 @@ export function SiteSettingsTab() {
                         </div>
                       </div>
 
-                      <div className="h-9 rounded-xl bg-[#58CC02] border-b-2 border-[#46A302] text-white font-black text-xs flex items-center justify-center shadow-sm">
+                      <div className="h-9 rounded-xl bg-[var(--brand-green)] border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white font-black text-xs flex items-center justify-center shadow-sm">
                         {formData.login_button_label || 'Entrar'}
                       </div>
                     </div>
@@ -2015,7 +2015,7 @@ export function SiteSettingsTab() {
                       {flags.public_signup ? (
                         <span>
                           Não tem conta?{' '}
-                          <span className="text-[#1CB0F6] font-bold">Criar conta</span>
+                          <span className="text-[var(--brand-blue)] font-bold">Criar conta</span>
                         </span>
                       ) : (
                         <span className="text-amber-500 font-bold">
@@ -2035,7 +2035,7 @@ export function SiteSettingsTab() {
                   <div className="p-4 space-y-4">
                     {/* Header da Sidebar no Preview */}
                     <div className="flex items-center gap-2.5 pb-3 border-b">
-                      <div className="w-8 h-8 rounded-xl bg-[#58CC02]/15 border border-[#58CC02]/30 flex items-center justify-center text-[#58CC02] shrink-0">
+                      <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center text-[var(--brand-green)] shrink-0">
                         <Sparkles className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
@@ -2063,7 +2063,7 @@ export function SiteSettingsTab() {
                                 idx === 0
                                   ? 'bg-primary/20 text-primary border-primary/30'
                                   : isPro
-                                    ? 'bg-[#1CB0F6]/10 text-[#1CB0F6] border-[#1CB0F6]/30'
+                                    ? 'bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)]'
                                     : 'bg-card text-foreground border-border/80'
                               }`}
                             >
@@ -2123,7 +2123,7 @@ export function SiteSettingsTab() {
                   /* Mini Preview do Painel Pro (Sistema Ada Pro) */
                   <div className="p-4 space-y-4">
                     {/* Header do Painel Pro */}
-                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[#1CB0F6] to-[#0284c7] text-white space-y-1 shadow-sm">
+                    <div className="p-3.5 rounded-2xl bg-gradient-to-r from-[var(--brand-blue)] to-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white space-y-1 shadow-sm">
                       <div className="flex items-center gap-2">
                         <div className="w-7 h-7 rounded-xl bg-white/20 flex items-center justify-center shrink-0">
                           <StethoscopeIcon size={16} className="text-white" />
@@ -2139,7 +2139,7 @@ export function SiteSettingsTab() {
 
                     {/* Chips do Menu Pro Ordenados */}
                     <div className="space-y-1.5">
-                      <span className="text-[9px] font-black uppercase tracking-wider text-[#1CB0F6] block">
+                      <span className="text-[9px] font-black uppercase tracking-wider text-[var(--brand-blue)] block">
                         Abas de Navegação Pro
                       </span>
                       <div className="flex flex-col gap-1.5">
@@ -2154,16 +2154,16 @@ export function SiteSettingsTab() {
                                 key={item.key}
                                 className={`flex items-center gap-2.5 px-3 py-2 rounded-xl border text-xs font-bold ${
                                   idx === 0
-                                    ? 'bg-[#1CB0F6] text-white border-[#1CB0F6] shadow-xs'
+                                    ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)] shadow-xs'
                                     : isGroups
-                                      ? 'bg-[#58CC02]/10 text-[#58CC02] border-[#58CC02]/30'
+                                      ? 'bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]'
                                       : 'bg-card text-foreground border-border'
                                 }`}
                               >
                                 <IconComp className="w-4 h-4 shrink-0" />
                                 <span className="truncate flex-1">{item.label || item.key}</span>
                                 {isGroups && (
-                                  <Badge className="bg-[#CE82FF] text-white text-[8px] font-black uppercase px-1 py-0">
+                                  <Badge className="bg-[var(--brand-purple)] text-white text-[8px] font-black uppercase px-1 py-0">
                                     Pro
                                   </Badge>
                                 )}
@@ -2179,7 +2179,7 @@ export function SiteSettingsTab() {
                         Exemplo de Conteúdo da Aba
                       </div>
                       <div className="p-2 rounded-xl bg-background border flex items-center gap-2">
-                        <div className="w-6 h-6 rounded-lg bg-[#1CB0F6]/20 text-[#1CB0F6] font-black text-[10px] flex items-center justify-center shrink-0">
+                        <div className="w-6 h-6 rounded-lg bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] text-[var(--brand-blue)] font-black text-[10px] flex items-center justify-center shrink-0">
                           P
                         </div>
                         <div className="min-w-0 flex-1">
@@ -2213,9 +2213,9 @@ export function SiteSettingsTab() {
                       <div className="my-auto relative z-10 animate-in zoom-in-95 duration-200">
                         {activeTutorial.type === 'tour' ? (
                           /* Tour Card Preview */
-                          <div className="p-4 rounded-3xl bg-card border-2 border-[#58CC02] shadow-2xl space-y-3">
+                          <div className="p-4 rounded-3xl bg-card border-2 border-[var(--brand-green)] shadow-2xl space-y-3">
                             <div className="flex items-center justify-between">
-                              <Badge className="bg-[#58CC02] text-white text-[9px] font-black">
+                              <Badge className="bg-[var(--brand-green)] text-white text-[9px] font-black">
                                 Passo 1 de {activeTutorial.steps?.length || 1}
                               </Badge>
                               <span className="text-[10px] text-muted-foreground font-bold">
@@ -2231,7 +2231,7 @@ export function SiteSettingsTab() {
                                 {activeTutorial.steps?.[0]?.content || activeTutorial.content}
                               </p>
                               {activeTutorial.steps?.[0]?.target && (
-                                <div className="mt-2 text-[10px] font-bold text-[#1CB0F6] bg-[#1CB0F6]/10 px-2 py-0.5 rounded-lg inline-block">
+                                <div className="mt-2 text-[10px] font-bold text-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] px-2 py-0.5 rounded-lg inline-block">
                                   🎯 Alvo: {activeTutorial.steps[0].target}
                                 </div>
                               )}
@@ -2254,7 +2254,7 @@ export function SiteSettingsTab() {
                                 <Button
                                   type="button"
                                   size="sm"
-                                  className="h-7 text-[10px] rounded-xl font-black bg-[#58CC02] border-b-2 border-[#46A302] text-white"
+                                  className="h-7 text-[10px] rounded-xl font-black bg-[var(--brand-green)] border-b-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white"
                                 >
                                   Próximo
                                 </Button>
@@ -2263,8 +2263,8 @@ export function SiteSettingsTab() {
                           </div>
                         ) : activeTutorial.type === 'popup' ? (
                           /* Popup Modal Preview */
-                          <div className="p-5 rounded-3xl bg-card border-2 border-[#1CB0F6] shadow-2xl space-y-3 text-center">
-                            <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6]/15 text-[#1CB0F6] flex items-center justify-center mx-auto">
+                          <div className="p-5 rounded-3xl bg-card border-2 border-[var(--brand-blue)] shadow-2xl space-y-3 text-center">
+                            <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center mx-auto">
                               <GraduationCap className="w-5 h-5" />
                             </div>
                             <h5 className="font-black text-sm text-foreground">
@@ -2275,7 +2275,7 @@ export function SiteSettingsTab() {
                             </p>
                             <Button
                               type="button"
-                              className="w-full h-9 rounded-2xl font-black text-xs bg-[#1CB0F6] border-b-4 border-[#1899D6] text-white active:translate-y-0.5"
+                              className="w-full h-9 rounded-2xl font-black text-xs bg-[var(--brand-blue)] border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white active:translate-y-0.5"
                             >
                               Entendi
                             </Button>
@@ -2322,8 +2322,8 @@ export function SiteSettingsTab() {
             </div>
 
             {/* Quick Helper Banner */}
-            <div className="p-3.5 rounded-2xl bg-[#58CC02]/10 border-2 border-[#58CC02]/20 flex items-center gap-2.5 text-xs">
-              <Check className="w-4 h-4 text-[#58CC02] shrink-0" />
+            <div className="p-3.5 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] flex items-center gap-2.5 text-xs">
+              <Check className="w-4 h-4 text-[var(--brand-green)] shrink-0" />
               <p className="text-muted-foreground text-[11px] leading-tight">
                 <strong>Zero Lag:</strong> Qualquer texto alterado atualiza imediatamente a prévia e
                 o site ao clicar em "Salvar alterações".
