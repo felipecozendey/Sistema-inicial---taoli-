@@ -192,7 +192,7 @@ export function InvestmentMovementModal({
               className={cn(
                 'py-2 px-3 rounded-2xl font-extrabold text-xs flex items-center justify-center gap-1.5 border-b-4 transition-all duration-150',
                 activeTab === 'history'
-                  ? 'bg-[#1CB0F6] text-white border-[#1899D6] shadow-sm'
+                  ? 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] shadow-sm'
                   : 'bg-muted/70 text-muted-foreground border-transparent hover:bg-muted',
               )}
             >
@@ -205,7 +205,7 @@ export function InvestmentMovementModal({
               className={cn(
                 'py-2 px-3 rounded-2xl font-extrabold text-xs flex items-center justify-center gap-1.5 border-b-4 transition-all duration-150',
                 activeTab === 'movement'
-                  ? 'bg-[#58CC02] text-white border-[#46A302] shadow-sm'
+                  ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)] shadow-sm'
                   : 'bg-muted/70 text-muted-foreground border-transparent hover:bg-muted',
               )}
             >
@@ -239,7 +239,7 @@ export function InvestmentMovementModal({
                       setActiveTab('movement')
                       setKind('contribution')
                     }}
-                    className="rounded-2xl bg-[#58CC02] hover:bg-[#46A302] text-white font-extrabold text-xs border-b-4 border-[#46A302] active:translate-y-0.5 active:border-b-0"
+                    className="rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-xs border-b-4 edge-primary active:translate-y-0.5 active:border-b-0"
                   >
                     <PlusCircle className="w-4 h-4 mr-1" /> Fazer Primeiro Aporte
                   </Button>
@@ -257,8 +257,8 @@ export function InvestmentMovementModal({
                           className={cn(
                             'w-10 h-10 rounded-2xl flex items-center justify-center flex-shrink-0 text-white border-b-2',
                             isContribution
-                              ? 'bg-[#58CC02] border-[#46A302]'
-                              : 'bg-[#FF4B4B] border-[#CC3B3B]',
+                              ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                              : 'bg-[var(--brand-red)] border-[color-mix(in_srgb,var(--brand-red)_75%,black)]',
                           )}
                         >
                           {isContribution ? (
@@ -274,8 +274,8 @@ export function InvestmentMovementModal({
                               className={cn(
                                 'px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border',
                                 isContribution
-                                  ? 'bg-[#58CC02]/10 text-[#46A302] border-[#58CC02]/30'
-                                  : 'bg-[#FF4B4B]/10 text-[#FF4B4B] border-[#FF4B4B]/30',
+                                  ? 'bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]'
+                                  : 'bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] text-[var(--brand-red)] border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)]',
                               )}
                             >
                               {isContribution ? 'Aporte' : 'Retirada'}
@@ -289,7 +289,9 @@ export function InvestmentMovementModal({
                           <p
                             className={cn(
                               'text-base font-extrabold mt-1',
-                              isContribution ? 'text-[#46A302]' : 'text-[#FF4B4B]',
+                              isContribution
+                                ? 'text-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                                : 'text-[var(--brand-red)]',
                             )}
                           >
                             {isContribution ? '+' : '-'} {formatCurrency(tx.amount)}
@@ -306,7 +308,7 @@ export function InvestmentMovementModal({
                       <button
                         type="button"
                         onClick={() => handleDeleteItem(tx)}
-                        className="p-2 rounded-xl text-muted-foreground hover:text-[#FF4B4B] hover:bg-red-50 flex-shrink-0 transition-colors"
+                        className="p-2 rounded-xl text-muted-foreground hover:text-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] flex-shrink-0 transition-colors"
                         title="Excluir movimentação"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -330,7 +332,7 @@ export function InvestmentMovementModal({
                     className={cn(
                       'py-3 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 border-b-4 transition-all',
                       kind === 'contribution'
-                        ? 'bg-[#58CC02] text-white border-[#46A302]'
+                        ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
                         : 'bg-muted/60 text-muted-foreground border-transparent hover:bg-muted',
                     )}
                   >
@@ -343,7 +345,7 @@ export function InvestmentMovementModal({
                     className={cn(
                       'py-3 px-4 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 border-b-4 transition-all',
                       kind === 'withdrawal'
-                        ? 'bg-[#FF4B4B] text-white border-[#CC3B3B]'
+                        ? 'bg-[var(--brand-red)] text-white border-[color-mix(in_srgb,var(--brand-red)_75%,black)]'
                         : 'bg-muted/60 text-muted-foreground border-transparent hover:bg-muted',
                     )}
                   >
@@ -406,8 +408,8 @@ export function InvestmentMovementModal({
                 className={cn(
                   'w-full py-6 rounded-3xl text-white font-extrabold border-b-4 active:translate-y-1 active:border-b-0 transition-all duration-150',
                   kind === 'contribution'
-                    ? 'bg-[#58CC02] hover:bg-[#46A302] border-[#46A302]'
-                    : 'bg-[#FF4B4B] hover:bg-[#CC3B3B] border-[#CC3B3B]',
+                    ? 'bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                    : 'bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] border-[color-mix(in_srgb,var(--brand-red)_75%,black)]',
                 )}
               >
                 {kind === 'contribution' ? (

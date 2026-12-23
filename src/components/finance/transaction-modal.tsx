@@ -201,8 +201,8 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
 
   const fixedLabel = type === 'expense' ? '🔴 Despesa Fixa' : '🟢 Receita Fixa'
   const variableLabel = type === 'expense' ? '🔴 Despesa Variável' : '🟢 Receita Variável'
-  const fixedColor = type === 'expense' ? '#FF4B4B' : '#58CC02'
-  const fixedDarkColor = type === 'expense' ? '#CC3B3B' : '#46A302'
+  const fixedColor = type === 'expense' ? 'var(--brand-red)' : 'var(--brand-green)'
+  const fixedDarkColor = `color-mix(in srgb, ${fixedColor} 75%, black)`
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -223,7 +223,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
               className={cn(
                 'py-3.5 rounded-2xl font-extrabold text-sm border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-0',
                 type === 'expense'
-                  ? 'bg-[#FF4B4B] text-white border-[#CC3B3B]'
+                  ? 'bg-[var(--brand-red)] text-white border-[color-mix(in_srgb,var(--brand-red)_75%,black)]'
                   : 'bg-muted text-muted-foreground border-transparent',
               )}
             >
@@ -235,7 +235,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
               className={cn(
                 'py-3.5 rounded-2xl font-extrabold text-sm border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-0',
                 type === 'income'
-                  ? 'bg-[#58CC02] text-white border-[#46A302]'
+                  ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
                   : 'bg-muted text-muted-foreground border-transparent',
               )}
             >
@@ -263,7 +263,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
               className={cn(
                 'py-2.5 rounded-2xl font-extrabold text-xs border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-0',
                 !isFixed
-                  ? 'bg-[#FF9600] text-white border-[#CC7700]'
+                  ? 'bg-[hsl(var(--accent))] text-white border-[color-mix(in_srgb,hsl(var(--accent))_75%,black)]'
                   : 'bg-muted text-muted-foreground border-transparent',
               )}
             >
@@ -273,8 +273,8 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
 
           {/* Seletor de modo do valor quando parcelado */}
           {isInstallment && !isEditing && (
-            <div className="p-3 rounded-2xl bg-[#1CB0F6]/10 border border-[#1CB0F6]/30 space-y-2">
-              <Label className="text-xs font-extrabold text-[#1CB0F6]">
+            <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] space-y-2">
+              <Label className="text-xs font-extrabold text-[var(--brand-blue)]">
                 Forma de informar o valor:
               </Label>
               <div className="grid grid-cols-2 gap-2">
@@ -284,7 +284,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
                   className={cn(
                     'py-2 rounded-xl text-xs font-extrabold transition-all border-b-2',
                     installmentCalcMode === 'total'
-                      ? 'bg-[#1CB0F6] text-white border-[#1899D6]'
+                      ? 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
                       : 'bg-card text-muted-foreground border-border',
                   )}
                 >
@@ -296,7 +296,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
                   className={cn(
                     'py-2 rounded-xl text-xs font-extrabold transition-all border-b-2',
                     installmentCalcMode === 'per_installment'
-                      ? 'bg-[#1CB0F6] text-white border-[#1899D6]'
+                      ? 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
                       : 'bg-card text-muted-foreground border-border',
                   )}
                 >
@@ -327,14 +327,16 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
                 {installmentCalcMode === 'total' ? (
                   <>
                     {numInstallments}x de{' '}
-                    <strong className="text-[#1CB0F6]">
+                    <strong className="text-[var(--brand-blue)]">
                       {formatCurrency(calculatedPerInstallment)}
                     </strong>
                   </>
                 ) : (
                   <>
                     Total da compra:{' '}
-                    <strong className="text-[#1CB0F6]">{formatCurrency(calculatedTotal)}</strong>
+                    <strong className="text-[var(--brand-blue)]">
+                      {formatCurrency(calculatedTotal)}
+                    </strong>
                   </>
                 )}
               </p>
@@ -397,7 +399,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label className="text-xs font-extrabold flex items-center gap-1">
-                <CreditCard className="w-3.5 h-3.5 text-[#1CB0F6]" /> Método
+                <CreditCard className="w-3.5 h-3.5 text-[var(--brand-blue)]" /> Método
               </Label>
               <Select value={paymentMethodId} onValueChange={setPaymentMethodId}>
                 <SelectTrigger className="rounded-xl font-bold text-xs h-10">
@@ -422,7 +424,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
 
             <div className="space-y-1">
               <Label className="text-xs font-extrabold flex items-center gap-1">
-                <Landmark className="w-3.5 h-3.5 text-[#58CC02]" /> Conta
+                <Landmark className="w-3.5 h-3.5 text-[var(--brand-green)]" /> Conta
               </Label>
               <Select value={bankAccountId} onValueChange={setBankAccountId}>
                 <SelectTrigger className="rounded-xl font-bold text-xs h-10">
@@ -468,7 +470,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
                 className={cn(
                   'w-full h-10 rounded-xl font-extrabold text-sm border-2 border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-2',
                   isPaid
-                    ? 'bg-[#58CC02]/10 border-[#58CC02] text-[#58CC02]'
+                    ? 'bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-[var(--brand-green)] text-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
                     : 'bg-muted border-muted-foreground/30 text-muted-foreground',
                 )}
               >
@@ -481,9 +483,9 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
           {!isEditing && (
             <div className="space-y-3 pt-2 border-t">
               {/* Modo Parcelado */}
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-[#1CB0F6]/10 border border-[#1CB0F6]/20">
+              <div className="flex items-center justify-between p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)]">
                 <div>
-                  <Label className="text-sm font-extrabold cursor-pointer text-[#1CB0F6]">
+                  <Label className="text-sm font-extrabold cursor-pointer text-[var(--brand-blue)]">
                     💳 Compra Parcelada?
                   </Label>
                   <p className="text-[11px] text-muted-foreground font-semibold">
@@ -503,7 +505,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
                 <div className="p-3 rounded-2xl bg-muted/50 border space-y-2 animate-fade-in-up">
                   <div className="flex items-center justify-between">
                     <Label className="text-xs font-extrabold">Número de Parcelas (2 a 48):</Label>
-                    <span className="text-sm font-extrabold text-[#1CB0F6]">
+                    <span className="text-sm font-extrabold text-[var(--brand-blue)]">
                       {numInstallments}x
                     </span>
                   </div>
@@ -572,7 +574,7 @@ export function TransactionModal({ open, onOpenChange, transaction }: Transactio
           <Button
             type="button"
             onClick={handleSubmit}
-            className="w-full py-6 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 edge-secondary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             {isEditing ? 'Salvar Alterações' : 'Adicionar Transação'}
           </Button>

@@ -118,7 +118,7 @@ export function TransactionsTab() {
             className={cn(
               'px-3 py-1 rounded-xl text-xs font-extrabold border-2 border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-2 flex items-center gap-1.5',
               filterOnlyInstallments
-                ? 'bg-[#1CB0F6] border-[#1899D6] text-white'
+                ? 'bg-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white'
                 : 'bg-muted border-border text-muted-foreground',
             )}
           >
@@ -216,7 +216,7 @@ export function TransactionsTab() {
               key={t.id}
               className={cn(
                 'rounded-3xl p-4 bg-card border flex items-center gap-3 transition-all',
-                t.isInstallment && 'border-l-4 border-l-[#1CB0F6]',
+                t.isInstallment && 'border-l-4 border-l-[var(--brand-blue)]',
               )}
             >
               {/* Botão de Status Pago/Pendente */}
@@ -226,7 +226,7 @@ export function TransactionsTab() {
                 className={cn(
                   'flex-shrink-0 w-8 h-8 rounded-lg border-2 border-b-4 flex items-center justify-center transition-all duration-150 active:translate-y-1 active:border-b-2',
                   t.status === 'paid'
-                    ? 'bg-[#58CC02] border-[#46A302] text-white'
+                    ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white'
                     : 'bg-muted border-muted-foreground/30 text-transparent',
                 )}
                 title={t.status === 'paid' ? 'Marcar como pendente' : 'Marcar como pago'}
@@ -255,14 +255,14 @@ export function TransactionsTab() {
 
                   {/* Badge de Parcela Identificadora */}
                   {t.isInstallment && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#1CB0F6]/15 text-[#1CB0F6] border border-[#1CB0F6]/30 flex items-center gap-1">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] border border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] flex items-center gap-1">
                       <Layers className="w-3 h-3" />
                       Parcela {t.installmentNumber || 1}/{t.totalInstallments || 1}
                     </span>
                   )}
 
                   {t.isFixed && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#FF9600]/15 text-[#FF9600]">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[color-mix(in_srgb,hsl(var(--accent))_15%,transparent)] text-[hsl(var(--accent))]">
                       🔒 Fixa
                     </span>
                   )}
@@ -282,7 +282,7 @@ export function TransactionsTab() {
                     <>
                       <span>·</span>
                       <span className="inline-flex items-center gap-1 font-semibold text-foreground">
-                        <CreditCard className="w-3 h-3 text-[#1CB0F6]" />
+                        <CreditCard className="w-3 h-3 text-[var(--brand-blue)]" />
                         {pm.name}
                       </span>
                     </>
@@ -291,7 +291,7 @@ export function TransactionsTab() {
                     <>
                       <span>·</span>
                       <span className="inline-flex items-center gap-1 font-semibold text-foreground">
-                        <Landmark className="w-3 h-3 text-[#58CC02]" />
+                        <Landmark className="w-3 h-3 text-[var(--brand-green)]" />
                         {ba.name}
                       </span>
                     </>
@@ -303,7 +303,7 @@ export function TransactionsTab() {
                 <span
                   className={cn(
                     'font-extrabold text-sm',
-                    t.type === 'income' ? 'text-[#58CC02]' : 'text-[#FF4B4B]',
+                    t.type === 'income' ? 'text-[var(--brand-green)]' : 'text-[var(--brand-red)]',
                   )}
                 >
                   {t.type === 'income' ? '+' : '-'}
@@ -312,7 +312,7 @@ export function TransactionsTab() {
                 <button
                   type="button"
                   onClick={() => handleEdit(t)}
-                  className="text-muted-foreground hover:text-[#1CB0F6] transition-colors p-1"
+                  className="text-muted-foreground hover:text-[var(--brand-blue)] transition-colors p-1"
                   title="Editar"
                 >
                   <Pencil className="w-4 h-4" />
@@ -320,7 +320,7 @@ export function TransactionsTab() {
                 <button
                   type="button"
                   onClick={() => handleDelete(t)}
-                  className="text-muted-foreground hover:text-[#FF4B4B] transition-colors p-1"
+                  className="text-muted-foreground hover:text-[var(--brand-red)] transition-colors p-1"
                   title="Excluir"
                 >
                   <Trash2 className="w-4 h-4" />

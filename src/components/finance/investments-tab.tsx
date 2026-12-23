@@ -167,7 +167,7 @@ export function InvestmentsTab() {
     <div className="space-y-8 pb-24">
       {/* HEADER DE PATRIMÔNIO CONSOLIDADO */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-3xl p-5 bg-[#58CC02] text-white border-b-4 border-[#46A302]">
+        <div className="rounded-3xl p-5 bg-[var(--brand-green)] text-white border-b-4 edge-primary">
           <div className="flex items-center gap-2 mb-1">
             <PiggyBank className="w-5 h-5" />
             <span className="font-bold text-xs uppercase tracking-wider opacity-90">
@@ -177,7 +177,7 @@ export function InvestmentsTab() {
           <p className="text-2xl font-extrabold">{fmt(summary.totalInvested)}</p>
         </div>
 
-        <div className="rounded-3xl p-5 bg-[#1CB0F6] text-white border-b-4 border-[#1899D6]">
+        <div className="rounded-3xl p-5 bg-[var(--brand-blue)] text-white border-b-4 edge-secondary">
           <div className="flex items-center gap-2 mb-1">
             <TrendingUp className="w-5 h-5" />
             <span className="font-bold text-xs uppercase tracking-wider opacity-90">
@@ -191,8 +191,8 @@ export function InvestmentsTab() {
           className={cn(
             'rounded-3xl p-5 text-white border-b-4',
             summary.netProfit >= 0
-              ? 'bg-[#82D936] border-[#65B726]'
-              : 'bg-[#FF4B4B] border-[#CC3B3B]',
+              ? 'bg-[color-mix(in_srgb,var(--brand-green)_85%,white)] border-[color-mix(in_srgb,var(--brand-green)_65%,black)]'
+              : 'bg-[var(--brand-red)] border-[color-mix(in_srgb,var(--brand-red)_75%,black)]',
           )}
         >
           <div className="flex items-center gap-2 mb-1">
@@ -220,7 +220,7 @@ export function InvestmentsTab() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-extrabold text-xl flex items-center gap-2">
-              <TrendingUp className="w-6 h-6 text-[#1CB0F6]" /> Meus Investimentos
+              <TrendingUp className="w-6 h-6 text-[var(--brand-blue)]" /> Meus Investimentos
             </h3>
             <p className="text-xs text-muted-foreground font-semibold">
               Portfólio com cálculo automático de rendimento e rentabilidade em tempo real.
@@ -232,7 +232,7 @@ export function InvestmentsTab() {
               setEditingInv(null)
               setInvModalOpen(true)
             }}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-4 h-4" strokeWidth={3} />
             Novo Investimento
@@ -241,7 +241,7 @@ export function InvestmentsTab() {
 
         {investments.length === 0 ? (
           <div className="rounded-3xl p-10 bg-card border text-center space-y-3">
-            <div className="w-14 h-14 mx-auto rounded-3xl bg-[#1CB0F6]/10 flex items-center justify-center text-3xl">
+            <div className="w-14 h-14 mx-auto rounded-3xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] flex items-center justify-center text-3xl">
               📈
             </div>
             <p className="font-extrabold text-base">Nenhum investimento registrado ainda</p>
@@ -294,17 +294,17 @@ export function InvestmentsTab() {
               return (
                 <div
                   key={inv.id}
-                  className="rounded-3xl p-5 bg-card border border-b-4 space-y-4 transition-all hover:border-[#1CB0F6]/50 shadow-sm"
+                  className="rounded-3xl p-5 bg-card border border-b-4 space-y-4 transition-all hover:border-[color-mix(in_srgb,var(--brand-blue)_50%,transparent)] shadow-sm"
                 >
                   {/* Cabeçalho do Card */}
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1CB0F6]/10 text-[#1CB0F6]">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)]">
                           {inv.type}
                         </span>
                         {inv.yieldRate != null && inv.yieldRate > 0 && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#58CC02]/15 text-[#46A302] border border-[#58CC02]/30 flex items-center gap-1">
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[color-mix(in_srgb,var(--brand-green)_75%,black)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center gap-1">
                             <Percent className="w-3 h-3" />
                             {inv.yieldRate}% {freqLabel}
                           </span>
@@ -339,7 +339,7 @@ export function InvestmentsTab() {
                       <button
                         type="button"
                         onClick={() => handleDeleteInv(inv.id)}
-                        className="p-1.5 rounded-xl text-muted-foreground hover:text-[#FF4B4B] hover:bg-red-50 transition-colors"
+                        className="p-1.5 rounded-xl text-muted-foreground hover:text-[var(--brand-red)] hover:bg-destructive/10 transition-colors"
                         title="Excluir"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -349,9 +349,9 @@ export function InvestmentsTab() {
 
                   {/* Valores: Saldo Atual (derivado) & Aportado */}
                   <div className="grid grid-cols-2 gap-2 pt-1 border-t">
-                    <div className="p-3 rounded-2xl bg-[#1CB0F6]/10 border border-[#1CB0F6]/20">
-                      <p className="text-[11px] text-[#1CB0F6] font-bold">Saldo Atual</p>
-                      <p className="font-extrabold text-lg text-[#1CB0F6]">
+                    <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)]">
+                      <p className="text-[11px] text-[var(--brand-blue)] font-bold">Saldo Atual</p>
+                      <p className="font-extrabold text-lg text-[var(--brand-blue)]">
                         {fmt(inv.currentAmount)}
                       </p>
                     </div>
@@ -365,16 +365,16 @@ export function InvestmentsTab() {
 
                   {/* BLOCO DE RENDIMENTO DO PERÍODO EM DESTAQUE (ITEM 1) */}
                   {inv.yieldRate != null && inv.yieldRate > 0 && (
-                    <div className="p-3.5 rounded-2xl bg-[#58CC02]/10 border border-[#58CC02]/30 space-y-2">
+                    <div className="p-3.5 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] space-y-2">
                       <div className="flex items-center justify-between text-xs">
-                        <span className="font-extrabold text-[#46A302] flex items-center gap-1">
+                        <span className="font-extrabold text-[color-mix(in_srgb,var(--brand-green)_75%,black)] flex items-center gap-1">
                           <Sparkles className="w-3.5 h-3.5" /> Rendimento {freqLabel}:
                         </span>
-                        <strong className="text-[#46A302] text-sm font-extrabold">
+                        <strong className="text-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-sm font-extrabold">
                           {fmt(periodYieldAmount)}
                         </strong>
                       </div>
-                      <div className="text-[11px] text-muted-foreground font-semibold flex items-center justify-between border-t border-[#58CC02]/20 pt-1.5">
+                      <div className="text-[11px] text-muted-foreground font-semibold flex items-center justify-between border-t border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] pt-1.5">
                         <span>Se mantido até o fim do período:</span>
                         <span className="font-extrabold text-foreground">
                           {fmt(projectedEndPeriod)}
@@ -382,24 +382,24 @@ export function InvestmentsTab() {
                       </div>
 
                       {/* Projeção de multiplicação compacta (6 e 12 períodos) */}
-                      <div className="pt-2 border-t border-[#58CC02]/20">
+                      <div className="pt-2 border-t border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
                         <p className="text-[10px] uppercase tracking-wider font-extrabold text-muted-foreground mb-1.5">
                           Projeção composta (estimativa):
                         </p>
                         <div className="grid grid-cols-2 gap-2 text-center">
-                          <div className="p-2 rounded-xl bg-white dark:bg-black/20 border border-[#58CC02]/20">
+                          <div className="p-2 rounded-xl bg-white dark:bg-black/20 border border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
                             <span className="text-[10px] font-bold text-muted-foreground block">
                               Em 6 {periodLabel}
                             </span>
-                            <span className="text-xs font-extrabold text-[#46A302]">
+                            <span className="text-xs font-extrabold text-[color-mix(in_srgb,var(--brand-green)_75%,black)]">
                               {fmt(projected6)}
                             </span>
                           </div>
-                          <div className="p-2 rounded-xl bg-white dark:bg-black/20 border border-[#58CC02]/20">
+                          <div className="p-2 rounded-xl bg-white dark:bg-black/20 border border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
                             <span className="text-[10px] font-bold text-muted-foreground block">
                               Em 12 {periodLabel}
                             </span>
-                            <span className="text-xs font-extrabold text-[#46A302]">
+                            <span className="text-xs font-extrabold text-[color-mix(in_srgb,var(--brand-green)_75%,black)]">
                               {fmt(projected12)}
                             </span>
                           </div>
@@ -414,8 +414,8 @@ export function InvestmentsTab() {
                       className={cn(
                         'px-3 py-1.5 rounded-2xl text-xs font-extrabold border-b-2 flex items-center gap-1.5',
                         isProfit
-                          ? 'bg-[#58CC02]/15 text-[#46A302] border-[#46A302]/30'
-                          : 'bg-[#FF4B4B]/15 text-[#FF4B4B] border-[#FF4B4B]/30',
+                          ? 'bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]'
+                          : 'bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] text-[var(--brand-red)] border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)]',
                       )}
                     >
                       {isProfit ? (
@@ -448,14 +448,14 @@ export function InvestmentsTab() {
                     <button
                       type="button"
                       onClick={() => openInvContribution(inv)}
-                      className="py-2 px-2.5 rounded-2xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-xs border-b-4 border-[#46A302] active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
+                      className="py-2 px-2.5 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-xs border-b-4 edge-primary active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[3]" /> Aportar
                     </button>
                     <button
                       type="button"
                       onClick={() => openInvWithdrawal(inv)}
-                      className="py-2 px-2.5 rounded-2xl bg-[#FF4B4B] hover:bg-[#CC3B3B] text-white font-extrabold text-xs border-b-4 border-[#CC3B3B] active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
+                      className="py-2 px-2.5 rounded-2xl bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-red)_75%,black)] active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
                     >
                       <Minus className="w-3.5 h-3.5 stroke-[3]" /> Retirar
                     </button>
@@ -479,7 +479,7 @@ export function InvestmentsTab() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-extrabold text-xl flex items-center gap-2">
-              <Target className="w-6 h-6 text-[#FF9600]" /> Metas de Investimento
+              <Target className="w-6 h-6 text-[hsl(var(--accent))]" /> Metas de Investimento
             </h3>
             <p className="text-xs text-muted-foreground font-semibold">
               Acompanhe o progresso das suas conquistas financeiras com barras 3D e projeção mensal.
@@ -491,7 +491,7 @@ export function InvestmentsTab() {
               setEditingGoal(null)
               setGoalModalOpen(true)
             }}
-            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[#FF9600] hover:bg-[#E08500] text-white font-extrabold text-sm border-b-4 border-[#CC7700] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-[hsl(var(--accent))] hover:bg-[color-mix(in_srgb,hsl(var(--accent))_90%,black)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,hsl(var(--accent))_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-4 h-4" strokeWidth={3} />
             Nova Meta
@@ -500,7 +500,7 @@ export function InvestmentsTab() {
 
         {goalsWithCalculations.length === 0 ? (
           <div className="rounded-3xl p-10 bg-card border text-center space-y-3">
-            <div className="w-14 h-14 mx-auto rounded-3xl bg-[#FF9600]/10 flex items-center justify-center text-3xl">
+            <div className="w-14 h-14 mx-auto rounded-3xl bg-[color-mix(in_srgb,hsl(var(--accent))_10%,transparent)] flex items-center justify-center text-3xl">
               🎯
             </div>
             <p className="font-extrabold text-base">Nenhuma meta cadastrada</p>
@@ -524,7 +524,7 @@ export function InvestmentsTab() {
                       <h4 className="font-extrabold text-base">{g.name}</h4>
                       {g.deadline && (
                         <p className="text-xs text-muted-foreground font-semibold flex items-center gap-1 mt-0.5">
-                          <Calendar className="w-3.5 h-3.5 text-[#1CB0F6]" /> Prazo:{' '}
+                          <Calendar className="w-3.5 h-3.5 text-[var(--brand-blue)]" /> Prazo:{' '}
                           {formatSafeDateBR(g.deadline)}
                         </p>
                       )}
@@ -544,7 +544,7 @@ export function InvestmentsTab() {
                       <button
                         type="button"
                         onClick={() => handleDeleteGoal(g.id)}
-                        className="p-1.5 rounded-xl text-muted-foreground hover:text-[#FF4B4B] hover:bg-red-50"
+                        className="p-1.5 rounded-xl text-muted-foreground hover:text-[var(--brand-red)] hover:bg-destructive/10"
                         title="Excluir"
                       >
                         <Trash2 className="w-4 h-4" />
@@ -555,7 +555,7 @@ export function InvestmentsTab() {
                   {/* Barra de progresso 3D estilo Duolingo */}
                   <div className="space-y-1">
                     <div className="flex items-center justify-between text-xs font-extrabold">
-                      <span className="text-[#58CC02]">{fmt(g.accumulated)}</span>
+                      <span className="text-[var(--brand-green)]">{fmt(g.accumulated)}</span>
                       <span className="text-muted-foreground">Alvo: {fmt(g.targetAmount)}</span>
                     </div>
 
@@ -564,8 +564,8 @@ export function InvestmentsTab() {
                         className={cn(
                           'h-full rounded-xl transition-all duration-500 border-b-2',
                           isFinished
-                            ? 'bg-[#58CC02] border-[#46A302]'
-                            : 'bg-[#1CB0F6] border-[#1899D6]',
+                            ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                            : 'bg-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]',
                         )}
                         style={{ width: `${Math.max(g.progressPct, 4)}%` }}
                       />
@@ -578,7 +578,7 @@ export function InvestmentsTab() {
                   {/* Projeção inteligente */}
                   <div className="p-3 rounded-2xl bg-muted/40 text-xs font-semibold space-y-1">
                     {isFinished ? (
-                      <p className="font-extrabold text-[#58CC02] flex items-center gap-1">
+                      <p className="font-extrabold text-[var(--brand-green)] flex items-center gap-1">
                         <Sparkles className="w-4 h-4" /> Parabéns! Meta 100% concluída! 🎉
                       </p>
                     ) : (
@@ -587,7 +587,7 @@ export function InvestmentsTab() {
                           Faltam <strong>{fmt(g.remaining)}</strong> para atingir o objetivo.
                         </p>
                         {g.requiredPerMonth > 0 && (
-                          <p className="text-[#1CB0F6] font-bold">
+                          <p className="text-[var(--brand-blue)] font-bold">
                             💡 Economize <strong>{fmt(g.requiredPerMonth)}/mês</strong> por{' '}
                             {g.monthsRemaining} {g.monthsRemaining === 1 ? 'mês' : 'meses'} até o
                             prazo.
@@ -602,14 +602,14 @@ export function InvestmentsTab() {
                     <button
                       type="button"
                       onClick={() => openGoalContribution(g)}
-                      className="py-2 px-2.5 rounded-2xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-xs border-b-4 border-[#46A302] active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
+                      className="py-2 px-2.5 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-xs border-b-4 edge-primary active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
                     >
                       <Plus className="w-3.5 h-3.5 stroke-[3]" /> Aportar
                     </button>
                     <button
                       type="button"
                       onClick={() => openGoalWithdrawal(g)}
-                      className="py-2 px-2.5 rounded-2xl bg-[#FF4B4B] hover:bg-[#CC3B3B] text-white font-extrabold text-xs border-b-4 border-[#CC3B3B] active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
+                      className="py-2 px-2.5 rounded-2xl bg-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] text-white font-extrabold text-xs border-b-4 border-[color-mix(in_srgb,var(--brand-red)_75%,black)] active:translate-y-0.5 active:border-b-0 flex items-center justify-center gap-1 transition-all"
                     >
                       <Minus className="w-3.5 h-3.5 stroke-[3]" /> Retirar
                     </button>

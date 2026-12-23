@@ -147,7 +147,7 @@ export function PaymentMethodModal({ open, onOpenChange, editingMethod }: Paymen
           <Button
             type="button"
             onClick={handleSubmit}
-            className="w-full py-6 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 edge-secondary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             {isEditing ? 'Salvar Alterações' : 'Criar Método'}
           </Button>

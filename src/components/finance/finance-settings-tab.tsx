@@ -153,7 +153,8 @@ export function FinanceSettingsTab() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-extrabold text-lg flex items-center gap-2">
-              <Landmark className="w-5 h-5 text-[#58CC02]" /> Contas Bancárias & Carteiras
+              <Landmark className="w-5 h-5 text-[var(--brand-green)]" /> Contas Bancárias &
+              Carteiras
             </h3>
             <p className="text-xs text-muted-foreground font-semibold">
               Bancos, carteiras físicas ou contas de investimentos para cálculo do saldo
@@ -163,7 +164,7 @@ export function FinanceSettingsTab() {
           <button
             type="button"
             onClick={openNewBankAccount}
-            className="flex items-center gap-1 px-4 py-2 rounded-2xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="flex items-center gap-1 px-4 py-2 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-4 h-4" strokeWidth={3} />
             Nova Conta
@@ -210,7 +211,7 @@ export function FinanceSettingsTab() {
                       {ACCOUNT_TYPE_LABELS[ba.accountType] || ba.accountType} · Saldo Inicial:{' '}
                       {formatCurrency(ba.initialBalance)}
                     </p>
-                    <p className="text-xs font-extrabold text-[#58CC02]">
+                    <p className="text-xs font-extrabold text-[var(--brand-green)]">
                       Saldo Atual Estimado: {formatCurrency(estimatedBalance)}
                     </p>
                   </div>
@@ -226,7 +227,7 @@ export function FinanceSettingsTab() {
                     <button
                       type="button"
                       onClick={() => handleDeleteBankAccount(ba)}
-                      className="p-1.5 rounded-xl text-muted-foreground hover:text-[#FF4B4B] hover:bg-red-50"
+                      className="p-1.5 rounded-xl text-muted-foreground hover:text-[var(--brand-red)] hover:bg-destructive/10"
                       title="Excluir"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -244,7 +245,7 @@ export function FinanceSettingsTab() {
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-extrabold text-lg flex items-center gap-2">
-              <CreditCard className="w-5 h-5 text-[#1CB0F6]" /> Métodos de Pagamento
+              <CreditCard className="w-5 h-5 text-[var(--brand-blue)]" /> Métodos de Pagamento
             </h3>
             <p className="text-xs text-muted-foreground font-semibold">
               Cartões de crédito/débito, Pix, Dinheiro para vincular às despesas e parcelas.
@@ -253,7 +254,7 @@ export function FinanceSettingsTab() {
           <button
             type="button"
             onClick={openNewPaymentMethod}
-            className="flex items-center gap-1 px-4 py-2 rounded-2xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold text-sm border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="flex items-center gap-1 px-4 py-2 rounded-2xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-secondary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-4 h-4" strokeWidth={3} />
             Novo Método
@@ -298,7 +299,7 @@ export function FinanceSettingsTab() {
                   <button
                     type="button"
                     onClick={() => handleDeletePaymentMethod(pm)}
-                    className="p-1.5 rounded-xl text-muted-foreground hover:text-[#FF4B4B] hover:bg-red-50"
+                    className="p-1.5 rounded-xl text-muted-foreground hover:text-[var(--brand-red)] hover:bg-destructive/10"
                     title="Excluir"
                   >
                     <Trash2 className="w-4 h-4" />
@@ -324,7 +325,7 @@ export function FinanceSettingsTab() {
           <button
             type="button"
             onClick={openNewCategory}
-            className="flex items-center gap-1 px-4 py-2 rounded-2xl bg-[#58CC02] hover:bg-[#46A302] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="flex items-center gap-1 px-4 py-2 rounded-2xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-4 h-4" strokeWidth={3} />
             Nova Categoria
@@ -361,7 +362,7 @@ export function FinanceSettingsTab() {
                   <button
                     type="button"
                     onClick={() => handleDeleteCategory(cat)}
-                    className="text-muted-foreground hover:text-[#FF4B4B] p-1"
+                    className="text-muted-foreground hover:text-[var(--brand-red)] p-1"
                   >
                     <Trash2 className="w-4 h-4" />
                   </button>
@@ -387,7 +388,7 @@ export function FinanceSettingsTab() {
                         <button
                           type="button"
                           onClick={() => handleDeleteCategory(sub)}
-                          className="text-muted-foreground hover:text-[#FF4B4B]"
+                          className="text-muted-foreground hover:text-[var(--brand-red)]"
                         >
                           <Trash2 className="w-3 h-3" />
                         </button>

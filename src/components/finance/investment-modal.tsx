@@ -135,7 +135,7 @@ export function InvestmentModal({ open, onOpenChange, editingInvestment }: Inves
       <DialogContent className="max-w-md max-h-[90vh] overflow-y-auto rounded-3xl">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[#58CC02]" />
+            <TrendingUp className="w-5 h-5 text-[var(--brand-green)]" />
             {isEditing ? 'Editar Investimento' : 'Novo Investimento'}
           </DialogTitle>
           <DialogDescription>
@@ -196,7 +196,7 @@ export function InvestmentModal({ open, onOpenChange, editingInvestment }: Inves
 
           {/* Taxa de Rendimento e Frequência */}
           <div className="p-3.5 rounded-2xl bg-muted/40 border space-y-3">
-            <div className="flex items-center gap-2 text-xs font-extrabold text-[#58CC02]">
+            <div className="flex items-center gap-2 text-xs font-extrabold text-[var(--brand-green)]">
               <Percent className="w-4 h-4" />
               <span>Configuração de Rendimento Previsto</span>
             </div>
@@ -292,7 +292,7 @@ export function InvestmentModal({ open, onOpenChange, editingInvestment }: Inves
           <Button
             type="button"
             onClick={handleSubmit}
-            className="w-full py-6 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             {isEditing ? 'Salvar Alterações' : 'Salvar Investimento'}
           </Button>

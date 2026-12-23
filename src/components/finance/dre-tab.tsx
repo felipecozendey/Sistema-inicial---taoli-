@@ -177,9 +177,13 @@ export function DreTab() {
                   formatter={(v: number) => fmt(v)}
                 />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="Receitas" fill="#58CC02" radius={[8, 8, 0, 0]} />
-                <Bar dataKey="Despesas" fill="#FF4B4B" radius={[8, 8, 0, 0]} />
-                <Bar dataKey="Aportes Investimentos" fill="#1CB0F6" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="Receitas" fill="var(--brand-green)" radius={[8, 8, 0, 0]} />
+                <Bar dataKey="Despesas" fill="var(--brand-red)" radius={[8, 8, 0, 0]} />
+                <Bar
+                  dataKey="Aportes Investimentos"
+                  fill="var(--brand-blue)"
+                  radius={[8, 8, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </ChartContainer>
@@ -203,21 +207,21 @@ export function DreTab() {
           {/* RECEITAS FIXAS */}
           <AccordionItem
             value="fixedIncome"
-            className="rounded-2xl bg-[#58CC02]/5 px-4 border border-[#58CC02]/20"
+            className="rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_5%,transparent)] px-4 border border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]"
           >
             <AccordionTrigger className="hover:no-underline">
               <div className="flex items-center justify-between w-full pr-4">
                 <span className="font-extrabold text-sm">(+) Receitas Fixas</span>
-                <span className="font-extrabold text-sm text-[#58CC02]">
+                <span className="font-extrabold text-sm text-[var(--brand-green)]">
                   {fmt(dre.totalFixedIncome)}
                 </span>
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              {renderGroup(dre.fixedIncomeGroups, 'text-[#58CC02]')}
-              <div className="flex items-center justify-between py-2 mt-1 border-t border-[#58CC02]/20">
+              {renderGroup(dre.fixedIncomeGroups, 'text-[var(--brand-green)]')}
+              <div className="flex items-center justify-between py-2 mt-1 border-t border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)]">
                 <span className="text-sm font-extrabold pl-6">Total Receitas Fixas</span>
-                <span className="text-sm font-extrabold text-[#58CC02]">
+                <span className="text-sm font-extrabold text-[var(--brand-green)]">
                   {fmt(dre.totalFixedIncome)}
                 </span>
               </div>
@@ -227,21 +231,24 @@ export function DreTab() {
           {/* RECEITAS VARIÁVEIS */}
           <AccordionItem
             value="variableIncome"
-            className="rounded-2xl bg-[#82D936]/5 px-4 border border-[#82D936]/20"
+            className="rounded-2xl bg-[color-mix(in_srgb,color-mix(in_srgb,var(--brand-green)_85%,white)_20%,transparent)] px-4 border border-[color-mix(in_srgb,color-mix(in_srgb,var(--brand-green)_85%,white)_45%,transparent)]"
           >
             <AccordionTrigger className="hover:no-underline">
               <div className="flex items-center justify-between w-full pr-4">
                 <span className="font-extrabold text-sm">(+) Receitas Variáveis</span>
-                <span className="font-extrabold text-sm text-[#82D936]">
+                <span className="font-extrabold text-sm text-[color-mix(in_srgb,var(--brand-green)_85%,white)]">
                   {fmt(dre.totalVariableIncome)}
                 </span>
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              {renderGroup(dre.variableIncomeGroups, 'text-[#82D936]')}
-              <div className="flex items-center justify-between py-2 mt-1 border-t border-[#82D936]/20">
+              {renderGroup(
+                dre.variableIncomeGroups,
+                'text-[color-mix(in_srgb,var(--brand-green)_85%,white)]',
+              )}
+              <div className="flex items-center justify-between py-2 mt-1 border-t border-[color-mix(in_srgb,color-mix(in_srgb,var(--brand-green)_85%,white)_45%,transparent)]">
                 <span className="text-sm font-extrabold pl-6">Total Receitas Variáveis</span>
-                <span className="text-sm font-extrabold text-[#82D936]">
+                <span className="text-sm font-extrabold text-[color-mix(in_srgb,var(--brand-green)_85%,white)]">
                   {fmt(dre.totalVariableIncome)}
                 </span>
               </div>
@@ -249,29 +256,31 @@ export function DreTab() {
           </AccordionItem>
 
           {/* SUBTOTAL RECEITAS */}
-          <div className="flex items-center justify-between p-3 rounded-2xl bg-[#58CC02]/10 border border-[#58CC02]/30">
+          <div className="flex items-center justify-between p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
             <span className="font-extrabold text-sm">(=) Receita Operacional Bruta</span>
-            <span className="font-extrabold text-sm text-[#58CC02]">{fmt(dre.totalIncome)}</span>
+            <span className="font-extrabold text-sm text-[var(--brand-green)]">
+              {fmt(dre.totalIncome)}
+            </span>
           </div>
 
           {/* DESPESAS FIXAS */}
           <AccordionItem
             value="fixedExp"
-            className="rounded-2xl bg-[#FF4B4B]/5 px-4 border border-[#FF4B4B]/20"
+            className="rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_5%,transparent)] px-4 border border-[color-mix(in_srgb,var(--brand-red)_20%,transparent)]"
           >
             <AccordionTrigger className="hover:no-underline">
               <div className="flex items-center justify-between w-full pr-4">
                 <span className="font-extrabold text-sm">(-) Despesas Fixas / Essenciais</span>
-                <span className="font-extrabold text-sm text-[#FF4B4B]">
+                <span className="font-extrabold text-sm text-[var(--brand-red)]">
                   {fmt(dre.totalFixedExp)}
                 </span>
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              {renderGroup(dre.fixedExpGroups, 'text-[#FF4B4B]')}
-              <div className="flex items-center justify-between py-2 mt-1 border-t border-[#FF4B4B]/20">
+              {renderGroup(dre.fixedExpGroups, 'text-[var(--brand-red)]')}
+              <div className="flex items-center justify-between py-2 mt-1 border-t border-[color-mix(in_srgb,var(--brand-red)_20%,transparent)]">
                 <span className="text-sm font-extrabold pl-6">Total Despesas Fixas</span>
-                <span className="text-sm font-extrabold text-[#FF4B4B]">
+                <span className="text-sm font-extrabold text-[var(--brand-red)]">
                   {fmt(dre.totalFixedExp)}
                 </span>
               </div>
@@ -281,23 +290,23 @@ export function DreTab() {
           {/* DESPESAS VARIÁVEIS */}
           <AccordionItem
             value="variableExp"
-            className="rounded-2xl bg-[#FF9600]/5 px-4 border border-[#FF9600]/20"
+            className="rounded-2xl bg-[color-mix(in_srgb,hsl(var(--accent))_5%,transparent)] px-4 border border-[color-mix(in_srgb,hsl(var(--accent))_20%,transparent)]"
           >
             <AccordionTrigger className="hover:no-underline">
               <div className="flex items-center justify-between w-full pr-4">
                 <span className="font-extrabold text-sm">
                   (-) Despesas Variáveis / Estilo de Vida
                 </span>
-                <span className="font-extrabold text-sm text-[#FF9600]">
+                <span className="font-extrabold text-sm text-[hsl(var(--accent))]">
                   {fmt(dre.totalVariableExp)}
                 </span>
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              {renderGroup(dre.variableExpGroups, 'text-[#FF9600]')}
-              <div className="flex items-center justify-between py-2 mt-1 border-t border-[#FF9600]/20">
+              {renderGroup(dre.variableExpGroups, 'text-[hsl(var(--accent))]')}
+              <div className="flex items-center justify-between py-2 mt-1 border-t border-[color-mix(in_srgb,hsl(var(--accent))_20%,transparent)]">
                 <span className="text-sm font-extrabold pl-6">Total Despesas Variáveis</span>
-                <span className="text-sm font-extrabold text-[#FF9600]">
+                <span className="text-sm font-extrabold text-[hsl(var(--accent))]">
                   {fmt(dre.totalVariableExp)}
                 </span>
               </div>
@@ -307,23 +316,24 @@ export function DreTab() {
           {/* PARCELAS COMPROMETIDAS (NOVO) */}
           <AccordionItem
             value="installments"
-            className="rounded-2xl bg-[#1CB0F6]/5 px-4 border border-[#1CB0F6]/20"
+            className="rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] px-4 border border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)]"
           >
             <AccordionTrigger className="hover:no-underline">
               <div className="flex items-center justify-between w-full pr-4">
                 <span className="font-extrabold text-sm flex items-center gap-1.5">
-                  <Layers className="w-4 h-4 text-[#1CB0F6]" /> (-) Parcelas Comprometidas no Mês
+                  <Layers className="w-4 h-4 text-[var(--brand-blue)]" /> (-) Parcelas Comprometidas
+                  no Mês
                 </span>
-                <span className="font-extrabold text-sm text-[#1CB0F6]">
+                <span className="font-extrabold text-sm text-[var(--brand-blue)]">
                   {fmt(dre.totalInstallmentExp)}
                 </span>
               </div>
             </AccordionTrigger>
             <AccordionContent>
-              {renderGroup(dre.installmentGroups, 'text-[#1CB0F6]')}
-              <div className="flex items-center justify-between py-2 mt-1 border-t border-[#1CB0F6]/20">
+              {renderGroup(dre.installmentGroups, 'text-[var(--brand-blue)]')}
+              <div className="flex items-center justify-between py-2 mt-1 border-t border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)]">
                 <span className="text-sm font-extrabold pl-6">Total Parcelas no Mês</span>
-                <span className="text-sm font-extrabold text-[#1CB0F6]">
+                <span className="text-sm font-extrabold text-[var(--brand-blue)]">
                   {fmt(dre.totalInstallmentExp)}
                 </span>
               </div>
@@ -336,7 +346,7 @@ export function DreTab() {
               (=) Resultado Operacional Antes de Investimentos
             </span>
             <span
-              className={`font-extrabold text-sm ${dre.operatingResult >= 0 ? 'text-[#58CC02]' : 'text-[#FF4B4B]'}`}
+              className={`font-extrabold text-sm ${dre.operatingResult >= 0 ? 'text-[var(--brand-green)]' : 'text-[var(--brand-red)]'}`}
             >
               {fmt(dre.operatingResult)}
             </span>
@@ -345,16 +355,16 @@ export function DreTab() {
           {/* SEÇÃO / LINHA DE INVESTIMENTOS (NOVO) */}
           <AccordionItem
             value="investments"
-            className="rounded-2xl bg-[#58CC02]/5 px-4 border border-[#58CC02]/30"
+            className="rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_5%,transparent)] px-4 border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]"
           >
             <AccordionTrigger className="hover:no-underline">
               <div className="flex items-center justify-between w-full pr-4">
                 <span className="font-extrabold text-sm flex items-center gap-1.5">
-                  <TrendingUp className="w-4 h-4 text-[#58CC02]" /> (±) Investimentos (Aportes &
-                  Rendimentos)
+                  <TrendingUp className="w-4 h-4 text-[var(--brand-green)]" /> (±) Investimentos
+                  (Aportes & Rendimentos)
                 </span>
                 <span
-                  className={`font-extrabold text-sm ${dre.totalInvestmentEarnings >= 0 ? 'text-[#58CC02]' : 'text-[#FF4B4B]'}`}
+                  className={`font-extrabold text-sm ${dre.totalInvestmentEarnings >= 0 ? 'text-[var(--brand-green)]' : 'text-[var(--brand-red)]'}`}
                 >
                   {dre.totalInvestmentEarnings >= 0 ? '+' : ''}
                   {fmt(dre.totalInvestmentEarnings)}
@@ -367,7 +377,7 @@ export function DreTab() {
                   <span className="font-bold text-muted-foreground">
                     Aportes Realizados no Período (Saída de Caixa):
                   </span>
-                  <span className="font-extrabold text-[#1CB0F6]">
+                  <span className="font-extrabold text-[var(--brand-blue)]">
                     -{fmt(dre.totalInvestedOutflow)}
                   </span>
                 </div>
@@ -376,7 +386,7 @@ export function DreTab() {
                     Rendimento / Variação de Patrimônio no Período:
                   </span>
                   <span
-                    className={`font-extrabold ${dre.totalInvestmentEarnings >= 0 ? 'text-[#58CC02]' : 'text-[#FF4B4B]'}`}
+                    className={`font-extrabold ${dre.totalInvestmentEarnings >= 0 ? 'text-[var(--brand-green)]' : 'text-[var(--brand-red)]'}`}
                   >
                     {dre.totalInvestmentEarnings >= 0 ? '+' : ''}
                     {fmt(dre.totalInvestmentEarnings)}
@@ -391,7 +401,7 @@ export function DreTab() {
         <div className="flex items-center justify-between p-4 mt-4 rounded-2xl bg-primary/10 border-2 border-primary">
           <span className="font-extrabold text-sm">(=) Resultado Líquido Consolidado do Mês</span>
           <span
-            className={`font-extrabold text-lg ${dre.netResultWithInvestments >= 0 ? 'text-[#58CC02]' : 'text-[#FF4B4B]'}`}
+            className={`font-extrabold text-lg ${dre.netResultWithInvestments >= 0 ? 'text-[var(--brand-green)]' : 'text-[var(--brand-red)]'}`}
           >
             {fmt(dre.netResultWithInvestments)}
           </span>
@@ -399,8 +409,8 @@ export function DreTab() {
       </div>
 
       {dre.operatingResult > 0 && (
-        <div className="rounded-3xl p-6 bg-[#58CC02]/10 border-2 border-[#58CC02] text-center animate-fade-in-up">
-          <p className="text-2xl font-extrabold text-[#58CC02]">
+        <div className="rounded-3xl p-6 bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-[var(--brand-green)] text-center animate-fade-in-up">
+          <p className="text-2xl font-extrabold text-[var(--brand-green)]">
             Superávit financeiro no período! 🎉
           </p>
           <p className="text-sm font-bold text-muted-foreground mt-1">

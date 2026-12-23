@@ -68,7 +68,7 @@ export function PasswordsTab() {
                     href={p.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-xs text-[#1CB0F6] font-bold flex items-center gap-1 mt-0.5"
+                    className="text-xs text-[var(--brand-blue)] font-bold flex items-center gap-1 mt-0.5"
                   >
                     <ExternalLink className="w-3 h-3" /> {p.url}
                   </a>
@@ -76,7 +76,7 @@ export function PasswordsTab() {
               </div>
               <button
                 onClick={() => deletePassword(p.id)}
-                className="text-muted-foreground hover:text-[#FF4B4B] transition-colors p-1"
+                className="text-muted-foreground hover:text-[var(--brand-red)] transition-colors p-1"
               >
                 <Trash2 className="w-4 h-4" />
               </button>
@@ -107,7 +107,7 @@ export function PasswordsTab() {
       )}
       <button
         onClick={() => setModalOpen(true)}
-        className="fixed bottom-20 md:bottom-6 right-4 md:right-8 z-30 flex items-center gap-2 px-5 py-4 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold text-sm border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all duration-150 shadow-lg print:hidden"
+        className="fixed bottom-20 md:bottom-6 right-4 md:right-8 z-30 flex items-center gap-2 px-5 py-4 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-secondary active:translate-y-1 active:border-b-0 transition-all duration-150 shadow-lg print:hidden"
       >
         <Plus className="w-5 h-5" strokeWidth={3} />
         Nova Senha

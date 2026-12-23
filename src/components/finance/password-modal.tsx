@@ -111,7 +111,7 @@ export function PasswordModal({ open, onOpenChange }: PasswordModalProps) {
               />
               <button
                 onClick={() => setPassword(generatePassword())}
-                className="flex-shrink-0 px-4 rounded-xl bg-[#58CC02] hover:bg-[#46A302] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center gap-1"
+                className="flex-shrink-0 px-4 rounded-xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 edge-primary active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center gap-1"
               >
                 <RefreshCw className="w-4 h-4" strokeWidth={3} />
                 Gerar
@@ -144,7 +144,7 @@ export function PasswordModal({ open, onOpenChange }: PasswordModalProps) {
           </div>
           <Button
             onClick={handleSubmit}
-            className="w-full py-6 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 edge-secondary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             Salvar Senha
           </Button>

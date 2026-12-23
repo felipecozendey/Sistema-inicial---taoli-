@@ -18,19 +18,20 @@ import { ChartContainer } from '@/components/ui/chart'
 import { formatCurrency } from '@/lib/finance-utils'
 import type { Transaction, PaymentMethod, BankAccount, Investment } from '@/stores/useFinanceStore'
 
+// Paleta de apresentação dos gráficos de pizza (cor por índice, não dado do usuário)
 const PIE_COLORS = [
-  '#FF4B4B',
-  '#FF9600',
-  '#CE82FF',
-  '#1CB0F6',
-  '#FFC800',
-  '#58CC02',
-  '#FF6B6B',
-  '#4ECDC4',
-  '#95E1D3',
-  '#AA96DA',
-  '#8947FF',
-  '#3C3C3C',
+  'var(--brand-red)',
+  'hsl(var(--accent))',
+  'var(--brand-purple)',
+  'var(--brand-blue)',
+  'var(--brand-amber)',
+  'var(--brand-green)',
+  'color-mix(in srgb, var(--brand-red) 80%, white)',
+  'color-mix(in srgb, var(--brand-blue) 70%, var(--brand-green))',
+  'color-mix(in srgb, var(--brand-green) 65%, white)',
+  'color-mix(in srgb, var(--brand-purple) 60%, var(--brand-blue))',
+  'color-mix(in srgb, var(--brand-purple) 80%, var(--brand-blue))',
+  'hsl(var(--foreground))',
 ]
 
 interface ChartProps {
@@ -121,16 +122,16 @@ export function IncomeExpenseChart({
           <AreaChart data={data}>
             <defs>
               <linearGradient id="gradIncome" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#58CC02" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#58CC02" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--brand-green)" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="var(--brand-green)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="gradExpense" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#FF4B4B" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#FF4B4B" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--brand-red)" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="var(--brand-red)" stopOpacity={0} />
               </linearGradient>
               <linearGradient id="gradInvest" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="5%" stopColor="#1CB0F6" stopOpacity={0.3} />
-                <stop offset="95%" stopColor="#1CB0F6" stopOpacity={0} />
+                <stop offset="5%" stopColor="var(--brand-blue)" stopOpacity={0.3} />
+                <stop offset="95%" stopColor="var(--brand-blue)" stopOpacity={0} />
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--border))" />
@@ -150,14 +151,14 @@ export function IncomeExpenseChart({
             <Area
               type="monotone"
               dataKey="Receitas"
-              stroke="#58CC02"
+              stroke="var(--brand-green)"
               strokeWidth={2}
               fill="url(#gradIncome)"
             />
             <Area
               type="monotone"
               dataKey="Despesas"
-              stroke="#FF4B4B"
+              stroke="var(--brand-red)"
               strokeWidth={2}
               fill="url(#gradExpense)"
             />
@@ -165,7 +166,7 @@ export function IncomeExpenseChart({
               type="monotone"
               dataKey="Investimentos"
               name="Aportes Investimentos"
-              stroke="#1CB0F6"
+              stroke="var(--brand-blue)"
               strokeWidth={2}
               fill="url(#gradInvest)"
             />
@@ -322,7 +323,12 @@ export function ExpensesByPaymentMethodChart({
               contentStyle={{ borderRadius: '12px', border: '1px solid hsl(var(--border))' }}
               formatter={(v: number) => formatCurrency(v)}
             />
-            <Bar dataKey="value" name="Total Gasto" fill="#1CB0F6" radius={[0, 8, 8, 0]} />
+            <Bar
+              dataKey="value"
+              name="Total Gasto"
+              fill="var(--brand-blue)"
+              radius={[0, 8, 8, 0]}
+            />
           </BarChart>
         </ResponsiveContainer>
       </ChartContainer>
