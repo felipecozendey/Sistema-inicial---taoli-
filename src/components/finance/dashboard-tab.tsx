@@ -182,7 +182,12 @@ export function DashboardTab() {
   }, [projectedTx])
 
   const budgetPct = Math.min((periodExpenses / budget) * 100, 100)
-  const budgetColor = budgetPct > 90 ? '#FF4B4B' : budgetPct > 70 ? '#FFC800' : '#58CC02'
+  const budgetColor =
+    budgetPct > 90
+      ? 'var(--brand-red)'
+      : budgetPct > 70
+        ? 'var(--brand-amber)'
+        : 'var(--brand-green)'
   const fmt = formatCurrency
 
   const saveBudget = () => {
@@ -196,7 +201,7 @@ export function DashboardTab() {
     <div className="space-y-6">
       {/* 3 CARDS PRINCIPAIS */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div className="rounded-3xl p-5 bg-[#1CB0F6] text-white border-b-4 border-[#1899D6]">
+        <div className="rounded-3xl p-5 bg-[var(--brand-blue)] text-white border-b-4 edge-secondary">
           <div className="flex items-center gap-2 mb-2">
             <Wallet className="w-5 h-5" />
             <span className="font-bold text-sm opacity-90">Saldo em Contas (Período)</span>
@@ -208,14 +213,14 @@ export function DashboardTab() {
             </p>
           )}
         </div>
-        <div className="rounded-3xl p-5 bg-[#58CC02] text-white border-b-4 border-[#46A302]">
+        <div className="rounded-3xl p-5 bg-[var(--brand-green)] text-white border-b-4 edge-primary">
           <div className="flex items-center gap-2 mb-2">
             <TrendingUp className="w-5 h-5" />
             <span className="font-bold text-sm opacity-90">A Receber</span>
           </div>
           <p className="text-2xl font-extrabold">{fmt(toReceive)}</p>
         </div>
-        <div className="rounded-3xl p-5 bg-[#FF4B4B] text-white border-b-4 border-[#CC3B3B]">
+        <div className="rounded-3xl p-5 bg-[var(--brand-red)] text-white border-b-4 edge-destructive">
           <div className="flex items-center gap-2 mb-2">
             <TrendingDown className="w-5 h-5" />
             <span className="font-bold text-sm opacity-90">A Pagar</span>
@@ -229,10 +234,10 @@ export function DashboardTab() {
         <div className="rounded-3xl p-6 bg-card border space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Landmark className="w-5 h-5 text-[#58CC02]" />
+              <Landmark className="w-5 h-5 text-[var(--brand-green)]" />
               <h3 className="font-extrabold text-lg">🏦 Saldos por Conta Bancária</h3>
             </div>
-            <span className="text-xs font-extrabold text-[#58CC02] bg-[#58CC02]/10 px-3 py-1 rounded-full">
+            <span className="text-xs font-extrabold text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] px-3 py-1 rounded-full">
               Total: {fmt(totalInBankAccounts)}
             </span>
           </div>
@@ -266,7 +271,7 @@ export function DashboardTab() {
         {/* Total Investido vs Patrimônio Atual */}
         <div className="rounded-3xl p-6 bg-card border border-b-4 space-y-3">
           <div className="flex items-center gap-2">
-            <PiggyBank className="w-5 h-5 text-[#1CB0F6]" />
+            <PiggyBank className="w-5 h-5 text-[var(--brand-blue)]" />
             <h3 className="font-extrabold text-base">📈 Patrimônio em Investimentos</h3>
           </div>
           <div className="grid grid-cols-2 gap-3 pt-1">
@@ -274,9 +279,9 @@ export function DashboardTab() {
               <p className="text-xs text-muted-foreground font-bold">Total Investido</p>
               <p className="text-lg font-extrabold">{fmt(investmentsSummary.totalInvested)}</p>
             </div>
-            <div className="p-3 rounded-2xl bg-[#1CB0F6]/10 border border-[#1CB0F6]/20">
-              <p className="text-xs text-[#1CB0F6] font-bold">Patrimônio Atual</p>
-              <p className="text-lg font-extrabold text-[#1CB0F6]">
+            <div className="p-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)]">
+              <p className="text-xs text-[var(--brand-blue)] font-bold">Patrimônio Atual</p>
+              <p className="text-lg font-extrabold text-[var(--brand-blue)]">
                 {fmt(investmentsSummary.currentEquity)}
               </p>
             </div>
@@ -286,7 +291,9 @@ export function DashboardTab() {
             <span
               className={cn(
                 'font-extrabold',
-                investmentsSummary.netReturn >= 0 ? 'text-[#58CC02]' : 'text-[#FF4B4B]',
+                investmentsSummary.netReturn >= 0
+                  ? 'text-[var(--brand-green)]'
+                  : 'text-[var(--brand-red)]',
               )}
             >
               {investmentsSummary.netReturn >= 0 ? '+' : ''}
@@ -300,7 +307,7 @@ export function DashboardTab() {
         <div className="rounded-3xl p-6 bg-card border border-b-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-[#FF9600]" />
+              <TrendingUp className="w-5 h-5 text-accent" />
               <h3 className="font-extrabold text-base">🎯 Metas Financeiras</h3>
             </div>
             <span className="text-xs font-bold text-muted-foreground">
@@ -310,7 +317,7 @@ export function DashboardTab() {
 
           <div className="relative w-full h-7 rounded-2xl bg-muted/60 p-1 border border-border">
             <div
-              className="h-full rounded-xl bg-[#58CC02] border-b-2 border-[#46A302] transition-all duration-500"
+              className="h-full rounded-xl bg-[var(--brand-green)] border-b-2 edge-primary transition-all duration-500"
               style={{ width: `${Math.max(goalsProgressSummary.pct, 4)}%` }}
             />
             <div className="absolute inset-0 flex items-center justify-center text-xs font-extrabold drop-shadow">
@@ -330,10 +337,10 @@ export function DashboardTab() {
         <div className="rounded-3xl p-6 bg-card border border-b-4 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Layers className="w-5 h-5 text-[#1CB0F6]" />
+              <Layers className="w-5 h-5 text-[var(--brand-blue)]" />
               <h3 className="font-extrabold text-lg">💳 Parcelas a Vencer no Período</h3>
             </div>
-            <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-[#1CB0F6]/10 text-[#1CB0F6]">
+            <span className="text-xs font-extrabold px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)]">
               {pendingInstallmentsInPeriod.length}{' '}
               {pendingInstallmentsInPeriod.length === 1 ? 'parcela' : 'parcelas'}
             </span>
@@ -352,7 +359,7 @@ export function DashboardTab() {
                     <div>
                       <p className="font-bold text-sm">
                         {inst.description || inst.category}{' '}
-                        <span className="text-xs text-[#1CB0F6] font-extrabold ml-1">
+                        <span className="text-xs text-[var(--brand-blue)] font-extrabold ml-1">
                           (Parcela {inst.installmentNumber}/{inst.totalInstallments})
                         </span>
                       </p>
@@ -362,7 +369,9 @@ export function DashboardTab() {
                       </p>
                     </div>
                   </div>
-                  <span className="font-extrabold text-sm text-[#FF4B4B]">-{fmt(inst.amount)}</span>
+                  <span className="font-extrabold text-sm text-[var(--brand-red)]">
+                    -{fmt(inst.amount)}
+                  </span>
                 </div>
               )
             })}
@@ -386,7 +395,7 @@ export function DashboardTab() {
               <button
                 type="button"
                 onClick={saveBudget}
-                className="px-3 py-1 rounded-lg bg-[#58CC02] text-white text-xs font-bold"
+                className="px-3 py-1 rounded-lg bg-[var(--brand-green)] text-white text-xs font-bold"
               >
                 OK
               </button>
@@ -458,13 +467,13 @@ export function DashboardTab() {
                     <Bar
                       dataKey="Receber"
                       name="Previsto a Receber"
-                      fill="#58CC02"
+                      fill="var(--brand-green)"
                       radius={[8, 8, 0, 0]}
                     />
                     <Bar
                       dataKey="Pagar"
                       name="Previsto a Pagar"
-                      fill="#FF4B4B"
+                      fill="var(--brand-red)"
                       radius={[8, 8, 0, 0]}
                     />
                   </BarChart>
@@ -472,15 +481,15 @@ export function DashboardTab() {
               </ChartContainer>
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl p-4 bg-[#58CC02]/10 border border-[#58CC02]/30">
+              <div className="rounded-2xl p-4 bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
                 <p className="text-xs font-bold text-muted-foreground">Total Previsto a Receber</p>
-                <p className="text-xl font-extrabold text-[#58CC02]">
+                <p className="text-xl font-extrabold text-[var(--brand-green)]">
                   {fmt(projectionData.totalReceive)}
                 </p>
               </div>
-              <div className="rounded-2xl p-4 bg-[#FF4B4B]/10 border border-[#FF4B4B]/30">
+              <div className="rounded-2xl p-4 bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)]">
                 <p className="text-xs font-bold text-muted-foreground">Total Previsto a Pagar</p>
-                <p className="text-xl font-extrabold text-[#FF4B4B]">
+                <p className="text-xl font-extrabold text-[var(--brand-red)]">
                   {fmt(projectionData.totalPay)}
                 </p>
               </div>
@@ -507,13 +516,13 @@ export function DashboardTab() {
         <h3 className="font-extrabold text-lg">🥧 Segmentações & Distribuições</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div>
-            <p className="text-sm font-extrabold text-[#FF4B4B] mb-2 text-center">
+            <p className="text-sm font-extrabold text-[var(--brand-red)] mb-2 text-center">
               Despesas por Categoria
             </p>
             <ExpenseDistributionChart transactions={filteredTx} />
           </div>
           <div>
-            <p className="text-sm font-extrabold text-[#58CC02] mb-2 text-center">
+            <p className="text-sm font-extrabold text-[var(--brand-green)] mb-2 text-center">
               Receitas por Categoria
             </p>
             <IncomeDistributionChart transactions={filteredTx} />
@@ -522,7 +531,7 @@ export function DashboardTab() {
 
         {paymentMethods.length > 0 && (
           <div className="pt-4 border-t">
-            <p className="text-sm font-extrabold text-[#1CB0F6] mb-3 text-center">
+            <p className="text-sm font-extrabold text-[var(--brand-blue)] mb-3 text-center">
               💳 Gastos por Método de Pagamento (Cartão, Pix, Boleto, etc.)
             </p>
             <ExpensesByPaymentMethodChart
@@ -536,7 +545,7 @@ export function DashboardTab() {
       {/* LEMBRANÇAS URGENTES */}
       <div className="rounded-3xl p-6 bg-card border space-y-3">
         <div className="flex items-center gap-2">
-          <AlertCircle className="w-5 h-5 text-[#FF4B4B]" />
+          <AlertCircle className="w-5 h-5 text-[var(--brand-red)]" />
           <h3 className="font-extrabold text-lg">⏰ Lembranças Urgentes (Próximos 3 dias)</h3>
         </div>
         {urgentReminders.length === 0 ? (
@@ -556,7 +565,7 @@ export function DashboardTab() {
                     <p className="font-bold text-sm">
                       {t.description || t.category}
                       {t.isInstallment && (
-                        <span className="text-xs text-[#1CB0F6] font-bold ml-1">
+                        <span className="text-xs text-[var(--brand-blue)] font-bold ml-1">
                           ({t.installmentNumber}/{t.totalInstallments})
                         </span>
                       )}
@@ -567,7 +576,7 @@ export function DashboardTab() {
                 <span
                   className={cn(
                     'font-extrabold text-sm',
-                    t.type === 'income' ? 'text-[#58CC02]' : 'text-[#FF4B4B]',
+                    t.type === 'income' ? 'text-[var(--brand-green)]' : 'text-[var(--brand-red)]',
                   )}
                 >
                   {t.type === 'income' ? '+' : '-'}
