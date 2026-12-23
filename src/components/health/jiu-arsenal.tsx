@@ -104,7 +104,7 @@ export function JiuArsenal() {
               <div
                 key={t.id}
                 onClick={() => setDetailTech(t)}
-                className="bg-card rounded-2xl p-4 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] flex items-center justify-between cursor-pointer hover:border-[#1CB0F6] transition-colors"
+                className="bg-card rounded-2xl p-4 border-2 border-b-4 border-border flex items-center justify-between cursor-pointer hover:border-[var(--brand-blue)] transition-colors"
               >
                 <div className="flex-1 min-w-0">
                   <span className="font-bold block truncate">{t.name}</span>
@@ -122,7 +122,7 @@ export function JiuArsenal() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-[#1CB0F6] hover:text-[#1899D6] text-sm"
+                      className="text-[var(--brand-blue)] hover:text-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-sm"
                     >
                       📺
                     </a>
@@ -151,7 +151,7 @@ export function JiuArsenal() {
 
       <button
         onClick={() => setModalOpen(true)}
-        className="fixed bottom-24 right-6 z-30 w-14 h-14 rounded-full bg-[#1CB0F6] text-white text-2xl font-bold border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all shadow-lg"
+        className="fixed bottom-24 right-6 z-30 w-14 h-14 rounded-full bg-[var(--brand-blue)] text-white text-2xl font-bold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all shadow-lg"
       >
         +
       </button>
@@ -228,7 +228,7 @@ export function JiuArsenal() {
             </div>
             <Button
               onClick={handleSubmit}
-              className="w-full py-6 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all"
+              className="w-full py-6 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all"
             >
               Adicionar
             </Button>

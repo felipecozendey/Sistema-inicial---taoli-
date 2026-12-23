@@ -153,16 +153,22 @@ export function NutritionOverview() {
         label: 'Proteínas',
         value: totals.protein,
         goal: macroGoals.protein,
-        color: '#FF4B4B',
+        color: 'var(--brand-red)',
       },
       {
         emoji: '🍞',
         label: 'Carboidratos',
         value: totals.carbs,
         goal: macroGoals.carbs,
-        color: '#FFC800',
+        color: 'var(--brand-amber)',
       },
-      { emoji: '🥑', label: 'Gorduras', value: totals.fat, goal: macroGoals.fat, color: '#1CB0F6' },
+      {
+        emoji: '🥑',
+        label: 'Gorduras',
+        value: totals.fat,
+        goal: macroGoals.fat,
+        color: 'var(--brand-blue)',
+      },
     ],
     [totals, macroGoals],
   )
@@ -171,7 +177,7 @@ export function NutritionOverview() {
     <div className="space-y-6">
       {/* Top Banner if no diet plans configured */}
       {dietPlans.length === 0 && (
-        <div className="bg-gradient-to-r from-[#1CB0F6]/10 to-[#58CC02]/10 border-2 border-dashed border-[#1CB0F6]/30 rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <div className="bg-gradient-to-r from-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] to-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-dashed border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] rounded-3xl p-4 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <span className="text-2xl">💡</span>
             <div>
@@ -183,7 +189,7 @@ export function NutritionOverview() {
           </div>
           <Button
             onClick={() => loadModelDietPlans()}
-            className="rounded-2xl font-extrabold text-xs py-4 px-4 bg-[#1CB0F6] hover:bg-[#1A9BE0] text-white border-b-4 border-[#1890D0] active:translate-y-1 active:border-b-0 shrink-0"
+            className="rounded-2xl font-extrabold text-xs py-4 px-4 bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 shrink-0"
           >
             <Sparkles className="w-4 h-4 mr-1.5" /> Começar com modelo
           </Button>
@@ -192,12 +198,12 @@ export function NutritionOverview() {
 
       <button
         onClick={handleOpenModal}
-        className="w-full py-5 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-lg border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
+        className="w-full py-5 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-lg border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
       >
         <Plus className="w-6 h-6" strokeWidth={3} /> Adicionar Refeição
       </button>
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <h3 className="text-lg font-extrabold">Painel Metabólico Diário</h3>
@@ -227,15 +233,15 @@ export function NutritionOverview() {
                 Distribuição do Plano
               </h4>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FFC800]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-amber)]" />
                 <span className="font-bold">Carbo: {planPct.carbs}%</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#FF4B4B]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-red)]" />
                 <span className="font-bold">Prot: {planPct.protein}%</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#1CB0F6]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-blue)]" />
                 <span className="font-bold">Gord: {planPct.fat}%</span>
               </div>
             </div>
@@ -279,7 +285,7 @@ export function NutritionOverview() {
           </div>
           <div className="w-full h-5 rounded-full bg-muted overflow-hidden">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-[#FF4B4B] to-[#FF8A4B] transition-all duration-500"
+              className="h-full rounded-full bg-gradient-to-r from-[var(--brand-red)] to-[var(--accent)] transition-all duration-500"
               style={{ width: `${caloriePct}%` }}
             />
           </div>
@@ -320,7 +326,7 @@ export function NutritionOverview() {
           <div className="grid grid-cols-2 gap-3 mt-4 pt-3 border-t border-muted/50 text-xs">
             <div className="bg-muted/30 p-2.5 rounded-xl text-center">
               <span className="font-bold text-muted-foreground block">🌾 Fibras hoje</span>
-              <span className="font-extrabold text-sm text-[#58CC02]">
+              <span className="font-extrabold text-sm text-[var(--brand-green)]">
                 {Math.round(totals.fibersG)}g
               </span>
             </div>
@@ -392,7 +398,7 @@ export function NutritionOverview() {
 
             <Button
               onClick={handleSaveGoals}
-              className="w-full py-5 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150"
+              className="w-full py-5 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
             >
               Salvar Metas
             </Button>

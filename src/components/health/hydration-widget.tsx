@@ -38,16 +38,16 @@ export function HydrationWidget() {
   const hasMultiple = todayLogs.length > 1
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col gap-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-2xl bg-[#1CB0F6]/15 flex items-center justify-center">
-          <Droplets className="w-5 h-5 text-[#1CB0F6]" strokeWidth={2.5} />
+        <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] flex items-center justify-center">
+          <Droplets className="w-5 h-5 text-[var(--brand-blue)]" strokeWidth={2.5} />
         </div>
         <h3 className="text-lg font-extrabold">Hidratação</h3>
       </div>
 
       <div className="flex items-baseline gap-2">
-        <span className="text-3xl font-extrabold text-[#1CB0F6]">{total}</span>
+        <span className="text-3xl font-extrabold text-[var(--brand-blue)]">{total}</span>
         <span className="text-sm font-bold text-muted-foreground">/ {waterGoal} ml</span>
         <Popover
           open={goalOpen}
@@ -75,7 +75,7 @@ export function HydrationWidget() {
               />
               <button
                 onClick={handleSaveGoal}
-                className="w-full py-2.5 rounded-2xl bg-[#1CB0F6] text-white font-extrabold border-b-4 border-[#0E8FCC] active:translate-y-1 active:border-b-0 transition-all duration-150"
+                className="w-full py-2.5 rounded-2xl bg-[var(--brand-blue)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
               >
                 Salvar
               </button>
@@ -89,13 +89,13 @@ export function HydrationWidget() {
       <div className="grid grid-cols-2 gap-3">
         <button
           onClick={() => addHydrationLog(today, 250)}
-          className="py-3 rounded-2xl bg-[#1CB0F6] text-white font-extrabold border-b-4 border-[#0E8FCC] active:translate-y-1 active:border-b-0 transition-all duration-150"
+          className="py-3 rounded-2xl bg-[var(--brand-blue)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
         >
           +250ml
         </button>
         <button
           onClick={() => addHydrationLog(today, 500)}
-          className="py-3 rounded-2xl bg-[#1CB0F6] text-white font-extrabold border-b-4 border-[#0E8FCC] active:translate-y-1 active:border-b-0 transition-all duration-150"
+          className="py-3 rounded-2xl bg-[var(--brand-blue)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
         >
           +500ml
         </button>
@@ -114,7 +114,7 @@ export function HydrationWidget() {
         />
         <button
           onClick={handleAddCustom}
-          className="px-4 py-2 rounded-2xl bg-[#1CB0F6] text-white font-extrabold border-b-4 border-[#0E8FCC] active:translate-y-1 active:border-b-0 transition-all duration-150 whitespace-nowrap"
+          className="px-4 py-2 rounded-2xl bg-[var(--brand-blue)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 whitespace-nowrap"
         >
           Add
         </button>
@@ -124,7 +124,7 @@ export function HydrationWidget() {
         <div className="space-y-2 mt-1">
           <div className="flex items-center justify-between bg-muted/40 rounded-xl px-3 py-2">
             <div className="flex items-center gap-2">
-              <Droplets className="w-4 h-4 text-[#1CB0F6]" strokeWidth={2.5} />
+              <Droplets className="w-4 h-4 text-[var(--brand-blue)]" strokeWidth={2.5} />
               <span className="text-sm font-bold">{mostRecent.amount}ml</span>
             </div>
             <div className="flex items-center gap-2">
@@ -136,7 +136,7 @@ export function HydrationWidget() {
               </span>
               <button
                 onClick={() => deleteHydrationLog(mostRecent.id)}
-                className="p-1 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors"
+                className="p-1 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
               </button>

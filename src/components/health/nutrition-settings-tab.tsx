@@ -82,8 +82,8 @@ export function NutritionSettingsTab() {
               className={cn(
                 'px-2.5 py-1 rounded-full text-[10px] font-bold border-2 transition-all duration-150',
                 selectedTags.includes(tag)
-                  ? 'bg-[#1CB0F6] text-white border-[#1CB0F6]'
-                  : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground',
+                  ? 'bg-[var(--brand-blue)] text-white border-[var(--brand-blue)]'
+                  : 'border-border text-muted-foreground',
               )}
             >
               {tag}
@@ -92,7 +92,7 @@ export function NutritionSettingsTab() {
         </div>
 
         {filtered.length === 0 ? (
-          <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-8 text-center">
+          <div className="bg-card border-2 border-dashed border-border rounded-3xl p-8 text-center">
             <p className="font-bold text-muted-foreground">Nenhum alimento encontrado</p>
           </div>
         ) : (
@@ -110,26 +110,32 @@ export function NutritionSettingsTab() {
               <div
                 key={f.id}
                 onClick={() => setDetailFoodId(f.id)}
-                className="grid grid-cols-[1fr_70px_55px_45px_45px_45px_32px] md:grid-cols-[1fr_80px_70px_60px_60px_60px_40px] gap-2 items-center bg-card border-2 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl px-4 py-2.5 cursor-pointer hover:border-[#1CB0F6]/50 hover:bg-[#1CB0F6]/5 transition-all duration-150"
+                className="grid grid-cols-[1fr_70px_55px_45px_45px_45px_32px] md:grid-cols-[1fr_80px_70px_60px_60px_60px_40px] gap-2 items-center bg-card border-2 border-border rounded-3xl px-4 py-2.5 cursor-pointer hover:border-[color-mix(in_srgb,var(--brand-blue)_50%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] transition-all duration-150"
               >
                 <span className="font-extrabold text-sm truncate">{f.name}</span>
                 <span className="font-bold text-xs text-muted-foreground text-center">
                   {f.baseUnit}
                 </span>
-                <span className="font-extrabold text-sm text-[#FF4B4B] text-center">
+                <span className="font-extrabold text-sm text-[var(--brand-red)] text-center">
                   {f.calories}
                 </span>
-                <span className="font-bold text-xs text-[#FFC800] text-center">{f.carbsG}g</span>
-                <span className="font-bold text-xs text-[#FF4B4B] text-center">{f.proteinG}g</span>
-                <span className="font-bold text-xs text-[#1CB0F6] text-center">{f.fatG}g</span>
+                <span className="font-bold text-xs text-[var(--brand-amber)] text-center">
+                  {f.carbsG}g
+                </span>
+                <span className="font-bold text-xs text-[var(--brand-red)] text-center">
+                  {f.proteinG}g
+                </span>
+                <span className="font-bold text-xs text-[var(--brand-blue)] text-center">
+                  {f.fatG}g
+                </span>
                 <button
                   onClick={(e) => {
                     e.stopPropagation()
                     setEditingFoodId(f.id)
                   }}
-                  className="p-1.5 rounded-lg hover:bg-[#1CB0F6]/10 transition-colors flex items-center justify-center"
+                  className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] transition-colors flex items-center justify-center"
                 >
-                  <Pencil className="w-3.5 h-3.5 text-[#1CB0F6]" />
+                  <Pencil className="w-3.5 h-3.5 text-[var(--brand-blue)]" />
                 </button>
               </div>
             ))}
@@ -167,7 +173,7 @@ export function NutritionSettingsTab() {
 
       <button
         onClick={() => setCreateModalOpen(true)}
-        className="fixed bottom-20 right-4 z-50 py-3.5 px-5 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 shadow-lg flex items-center gap-2"
+        className="fixed bottom-20 right-4 z-50 py-3.5 px-5 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 shadow-lg flex items-center gap-2"
       >
         <Plus className="w-5 h-5" strokeWidth={3} /> Novo Alimento
       </button>

@@ -71,21 +71,21 @@ export function MetActivityTable({ activities, onChange, weight }: MetActivityTa
               onChange={(e) => updateRow(a.id, 'weeklyFrequency', parseInt(e.target.value) || 0)}
               className={inputCls}
             />
-            <span className="text-xs font-extrabold text-[#FF9600] text-center">
+            <span className="text-xs font-extrabold text-[var(--accent)] text-center">
               {dailyKcal > 0 ? Math.round(dailyKcal) : '—'}
             </span>
             <button
               onClick={() => removeRow(a.id)}
-              className="w-7 h-7 rounded-lg bg-[#FF4B4B]/10 flex items-center justify-center hover:bg-[#FF4B4B]/20 transition-colors"
+              className="w-7 h-7 rounded-lg bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] flex items-center justify-center hover:bg-[color-mix(in_srgb,var(--brand-red)_20%,transparent)] transition-colors"
             >
-              <Trash2 className="w-3 h-3 text-[#FF4B4B]" />
+              <Trash2 className="w-3 h-3 text-[var(--brand-red)]" />
             </button>
           </div>
         )
       })}
       <button
         onClick={addRow}
-        className="w-full py-2 rounded-xl border-2 border-dashed border-[#1CB0F6]/40 text-[#1CB0F6] font-bold text-sm flex items-center justify-center gap-1 hover:bg-[#1CB0F6]/5 transition-colors"
+        className="w-full py-2 rounded-xl border-2 border-dashed border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] text-[var(--brand-blue)] font-bold text-sm flex items-center justify-center gap-1 hover:bg-[color-mix(in_srgb,var(--brand-blue)_5%,transparent)] transition-colors"
       >
         <Plus className="w-4 h-4" strokeWidth={3} />
         Adicionar Atividade

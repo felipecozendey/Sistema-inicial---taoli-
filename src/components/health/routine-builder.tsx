@@ -32,7 +32,7 @@ export function RoutineBuilder({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm space-y-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-extrabold">Nova Rotina</h3>
         <div className="flex gap-2">
@@ -44,7 +44,7 @@ export function RoutineBuilder({ onClose }: { onClose: () => void }) {
           </button>
           <button
             onClick={handleSave}
-            className="px-4 py-2 rounded-xl bg-[#58CC02] text-white font-bold text-sm border-b-4 border-[#46a302] active:translate-y-1 active:border-b-0 transition-all flex items-center gap-1"
+            className="px-4 py-2 rounded-xl bg-[var(--brand-green)] text-white font-bold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all flex items-center gap-1"
           >
             <Check className="w-4 h-4" strokeWidth={2.5} /> Salvar
           </button>
@@ -90,7 +90,7 @@ export function RoutineBuilder({ onClose }: { onClose: () => void }) {
             />
             <button
               onClick={() => removeExercise(ex.id)}
-              className="p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] transition-colors shrink-0"
+              className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] transition-colors shrink-0"
             >
               <Trash2 className="w-4 h-4" strokeWidth={2.5} />
             </button>
@@ -100,7 +100,7 @@ export function RoutineBuilder({ onClose }: { onClose: () => void }) {
 
       <button
         onClick={addExercise}
-        className="w-full py-3 rounded-2xl border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] font-bold text-sm hover:bg-muted/30 transition-colors flex items-center justify-center gap-2"
+        className="w-full py-3 rounded-2xl border-2 border-dashed border-border font-bold text-sm hover:bg-muted/30 transition-colors flex items-center justify-center gap-2"
       >
         <Plus className="w-4 h-4" strokeWidth={2.5} /> Adicionar Exercício
       </button>

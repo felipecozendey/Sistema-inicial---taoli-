@@ -54,10 +54,7 @@ export function JiuTrainingLog() {
         pageLogs.map((log) => {
           const isPlanned = log.date > today
           return (
-            <div
-              key={log.id}
-              className="bg-card rounded-3xl p-5 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]"
-            >
+            <div key={log.id} className="bg-card rounded-3xl p-5 border-2 border-b-4 border-border">
               <div className="flex items-start justify-between">
                 <div>
                   <div className="flex items-center gap-2">
@@ -68,14 +65,18 @@ export function JiuTrainingLog() {
                       })}
                     </p>
                     {isPlanned && (
-                      <span className="text-xs font-extrabold px-2 py-1 rounded-full border-b-2 bg-[#FF9600]/10 text-[#FF9600] border-[#FF9600]">
+                      <span className="text-xs font-extrabold px-2 py-1 rounded-full border-b-2 bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] border-[var(--accent)]">
                         ⏳ Planejado
                       </span>
                     )}
                   </div>
                   <div className="flex gap-4 mt-2 text-sm">
-                    <span className="font-bold text-[#1CB0F6]">⏱ {log.durationMinutes} min</span>
-                    <span className="font-bold text-[#58CC02]">🤼 {log.sparringRounds} rolas</span>
+                    <span className="font-bold text-[var(--brand-blue)]">
+                      ⏱ {log.durationMinutes} min
+                    </span>
+                    <span className="font-bold text-[var(--brand-green)]">
+                      🤼 {log.sparringRounds} rolas
+                    </span>
                   </div>
                 </div>
                 <button
@@ -105,7 +106,7 @@ export function JiuTrainingLog() {
               'px-5 py-2.5 rounded-2xl font-extrabold border-b-4 transition-all',
               page === 0
                 ? 'bg-muted text-muted-foreground/50 border-transparent'
-                : 'bg-[#1CB0F6] text-white border-[#1899D6] active:translate-y-1 active:border-b-0',
+                : 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0',
             )}
           >
             Anterior
@@ -120,7 +121,7 @@ export function JiuTrainingLog() {
               'px-5 py-2.5 rounded-2xl font-extrabold border-b-4 transition-all',
               page === totalPages - 1
                 ? 'bg-muted text-muted-foreground/50 border-transparent'
-                : 'bg-[#1CB0F6] text-white border-[#1899D6] active:translate-y-1 active:border-b-0',
+                : 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0',
             )}
           >
             Próxima
@@ -130,7 +131,7 @@ export function JiuTrainingLog() {
 
       <button
         onClick={() => setModalOpen(true)}
-        className="fixed bottom-24 right-6 z-30 w-14 h-14 rounded-full bg-[#58CC02] text-white text-2xl font-bold border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all shadow-lg"
+        className="fixed bottom-24 right-6 z-30 w-14 h-14 rounded-full bg-[var(--brand-green)] text-white text-2xl font-bold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all shadow-lg"
       >
         +
       </button>
@@ -183,7 +184,7 @@ export function JiuTrainingLog() {
             </div>
             <Button
               onClick={handleSubmit}
-              className="w-full py-6 rounded-3xl bg-[#58CC02] hover:bg-[#46A302] text-white font-extrabold border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all"
+              className="w-full py-6 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all"
             >
               Salvar Treino
             </Button>

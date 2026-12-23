@@ -2,10 +2,10 @@ import { PieChart, Pie, Cell, Tooltip } from 'recharts'
 import { ChartContainer, type ChartConfig } from '@/components/ui/chart'
 
 const chartConfig = {
-  muscular: { label: 'Muscular', color: '#1CB0F6' },
-  adiposo: { label: 'Adiposo', color: '#FF9600' },
-  osseo: { label: 'Ósseo', color: '#CE82FF' },
-  residual: { label: 'Residual', color: '#58CC02' },
+  muscular: { label: 'Muscular', color: 'var(--brand-blue)' },
+  adiposo: { label: 'Adiposo', color: 'hsl(var(--accent))' },
+  osseo: { label: 'Ósseo', color: 'var(--brand-purple)' },
+  residual: { label: 'Residual', color: 'var(--brand-green)' },
 } satisfies ChartConfig
 
 interface CompartmentData {
@@ -22,10 +22,10 @@ interface Props {
 
 export function FourCompartmentChart({ muscular, adiposo, osseo, residual }: Props) {
   const data = [
-    { name: 'Muscular', value: muscular.kg, percent: muscular.percent, fill: '#1CB0F6' },
-    { name: 'Adiposo', value: adiposo.kg, percent: adiposo.percent, fill: '#FF9600' },
-    { name: 'Ósseo', value: osseo.kg, percent: osseo.percent, fill: '#CE82FF' },
-    { name: 'Residual', value: residual.kg, percent: residual.percent, fill: '#58CC02' },
+    { name: 'Muscular', value: muscular.kg, percent: muscular.percent, fill: 'var(--brand-blue)' },
+    { name: 'Adiposo', value: adiposo.kg, percent: adiposo.percent, fill: 'hsl(var(--accent))' },
+    { name: 'Ósseo', value: osseo.kg, percent: osseo.percent, fill: 'var(--brand-purple)' },
+    { name: 'Residual', value: residual.kg, percent: residual.percent, fill: 'var(--brand-green)' },
   ].filter((d) => d.value > 0)
 
   const total = data.reduce((s, d) => s + d.value, 0)

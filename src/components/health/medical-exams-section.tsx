@@ -133,11 +133,11 @@ export function MedicalExamsSection() {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#FF4B4B]/15 flex items-center justify-center">
-            <FileText className="w-5 h-5 text-[#FF4B4B]" strokeWidth={2.5} />
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] flex items-center justify-center">
+            <FileText className="w-5 h-5 text-[var(--brand-red)]" strokeWidth={2.5} />
           </div>
           <h3 className="text-lg font-extrabold">Exames Médicos</h3>
         </div>
@@ -168,7 +168,7 @@ export function MedicalExamsSection() {
       />
 
       {medicalExams.length === 0 ? (
-        <div className="bg-muted/30 border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center space-y-2">
+        <div className="bg-muted/30 border-2 border-dashed border-border rounded-2xl p-8 text-center space-y-2">
           <span className="text-3xl block">📄</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -181,8 +181,8 @@ export function MedicalExamsSection() {
               key={exam.id}
               className="flex items-center gap-3 p-3 rounded-2xl bg-muted/40 hover:bg-muted/60 transition-colors"
             >
-              <div className="w-9 h-9 rounded-xl bg-[#FF4B4B]/10 flex items-center justify-center shrink-0">
-                <FileText className="w-4 h-4 text-[#FF4B4B]" strokeWidth={2} />
+              <div className="w-9 h-9 rounded-xl bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] flex items-center justify-center shrink-0">
+                <FileText className="w-4 h-4 text-[var(--brand-red)]" strokeWidth={2} />
               </div>
               <button
                 onClick={() => exam.fileUrl && window.open(exam.fileUrl, '_blank')}
@@ -213,10 +213,10 @@ export function MedicalExamsSection() {
               </button>
               <button
                 onClick={() => deleteMedicalExam(exam.id)}
-                className="p-2 rounded-xl hover:bg-[#FF4B4B]/10 transition-colors shrink-0"
+                className="p-2 rounded-xl hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors shrink-0"
                 title="Excluir exame"
               >
-                <Trash2 className="w-4 h-4 text-[#FF4B4B]" strokeWidth={2.5} />
+                <Trash2 className="w-4 h-4 text-[var(--brand-red)]" strokeWidth={2.5} />
               </button>
             </div>
           ))}
@@ -228,7 +228,7 @@ export function MedicalExamsSection() {
         <DialogContent className="sm:max-w-[420px] rounded-3xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-extrabold flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[#FF4B4B]" /> Novo Exame Médico
+              <FileText className="w-5 h-5 text-[var(--brand-red)]" /> Novo Exame Médico
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-2">
@@ -289,7 +289,7 @@ export function MedicalExamsSection() {
         <DialogContent className="sm:max-w-[420px] rounded-3xl">
           <DialogHeader>
             <DialogTitle className="text-xl font-extrabold flex items-center gap-2">
-              <Pencil className="w-5 h-5 text-[#1CB0F6]" /> Editar Exame Médico
+              <Pencil className="w-5 h-5 text-[var(--brand-blue)]" /> Editar Exame Médico
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 mt-2">

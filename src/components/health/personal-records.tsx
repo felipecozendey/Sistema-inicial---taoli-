@@ -25,10 +25,10 @@ export function PersonalRecords() {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#FFC800]/15 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)] flex items-center justify-center">
             <span className="text-xl">🏆</span>
           </div>
           <h3 className="text-lg font-extrabold">Recordes Pessoais</h3>
@@ -43,7 +43,7 @@ export function PersonalRecords() {
             </button>
             <button
               onClick={handleSave}
-              className="p-2 rounded-xl bg-[#58CC02] text-white hover:opacity-90 transition-opacity"
+              className="p-2 rounded-xl bg-[var(--brand-green)] text-white hover:opacity-90 transition-opacity"
             >
               <Check className="w-4 h-4" strokeWidth={2.5} />
             </button>

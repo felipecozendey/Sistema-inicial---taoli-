@@ -85,7 +85,7 @@ export function GlobalExercisesCatalog() {
               onClick={() => setSelectedMuscle(mg)}
               className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all border-b-2 active:border-b-0 whitespace-nowrap ${
                 selectedMuscle === mg
-                  ? 'bg-[#FF9600] text-white border-[#CC7800]'
+                  ? 'bg-[var(--accent)] text-white border-[color-mix(in_srgb,var(--accent)_75%,black)]'
                   : 'bg-muted text-muted-foreground hover:bg-muted/80'
               }`}
             >
@@ -124,7 +124,7 @@ export function GlobalExercisesCatalog() {
           {filtered.map((ex) => (
             <Card
               key={ex.id}
-              className="rounded-3xl border-2 border-b-4 border-b-[#FF9600]/40 p-4 bg-card shadow-sm transition-all hover:translate-y-[-2px] flex flex-col justify-between"
+              className="rounded-3xl border-2 border-b-4 border-b-[color-mix(in_srgb,var(--accent)_40%,transparent)] p-4 bg-card shadow-sm transition-all hover:translate-y-[-2px] flex flex-col justify-between"
             >
               <div>
                 <div className="flex items-start justify-between gap-2 mb-1.5">
@@ -158,7 +158,7 @@ export function GlobalExercisesCatalog() {
                     href={ex.videoUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[11px] font-bold text-[#1CB0F6] hover:underline flex items-center gap-1"
+                    className="text-[11px] font-bold text-[var(--brand-blue)] hover:underline flex items-center gap-1"
                   >
                     Vídeo demonstrativo <ExternalLink className="w-3 h-3" />
                   </a>

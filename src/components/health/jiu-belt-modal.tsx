@@ -63,7 +63,7 @@ export function JiuBeltModal({
                   className={cn(
                     'flex-1 py-3 rounded-xl font-extrabold border-b-4 transition-all',
                     stripes === n
-                      ? 'bg-[#1CB0F6] text-white border-[#1899D6]'
+                      ? 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
                       : 'bg-muted text-muted-foreground border-transparent',
                   )}
                 >
@@ -77,7 +77,7 @@ export function JiuBeltModal({
               updateJiuProfile({ belt: belt as any, stripes })
               onOpenChange(false)
             }}
-            className="w-full py-6 rounded-3xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-extrabold border-b-4 border-[#1899D6] active:translate-y-1 active:border-b-0 transition-all"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all"
           >
             Salvar
           </Button>

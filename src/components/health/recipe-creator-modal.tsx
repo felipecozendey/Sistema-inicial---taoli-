@@ -152,8 +152,8 @@ export function RecipeCreatorModal({ open, onOpenChange }: Props) {
                   className={cn(
                     'px-3 py-1 rounded-full text-xs font-bold border-2 transition-all duration-150',
                     tags.includes(tag)
-                      ? 'bg-[#CE82FF] text-white border-[#CE82FF]'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground',
+                      ? 'bg-[var(--brand-purple)] text-white border-[var(--brand-purple)]'
+                      : 'border-border text-muted-foreground',
                   )}
                 >
                   {tag}
@@ -173,13 +173,13 @@ export function RecipeCreatorModal({ open, onOpenChange }: Props) {
               />
             </div>
             {showNotFound && (
-              <p className="text-xs font-bold text-[#FF4B4B] bg-[#FF4B4B]/10 rounded-xl p-3">
+              <p className="text-xs font-bold text-[var(--brand-red)] bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] rounded-xl p-3">
                 Alimento não encontrado. Cadastre-o primeiro no banco individual para adicioná-lo à
                 receita.
               </p>
             )}
             {searchResults.length > 0 && (
-              <div className="max-h-[120px] overflow-y-auto space-y-1 rounded-2xl border-2 border-[#E5E5E5] dark:border-[#3B4A55] p-1">
+              <div className="max-h-[120px] overflow-y-auto space-y-1 rounded-2xl border-2 border-border p-1">
                 {searchResults.map((f) => (
                   <button
                     key={f.id}
@@ -192,7 +192,7 @@ export function RecipeCreatorModal({ open, onOpenChange }: Props) {
                         {f.baseUnit} · {f.calories} kcal
                       </p>
                     </div>
-                    <Plus className="w-4 h-4 text-[#1CB0F6]" />
+                    <Plus className="w-4 h-4 text-[var(--brand-blue)]" />
                   </button>
                 ))}
               </div>
@@ -230,9 +230,9 @@ export function RecipeCreatorModal({ open, onOpenChange }: Props) {
                     />
                     <button
                       onClick={() => removeIngredient(ing.foodId)}
-                      className="p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 transition-colors shrink-0"
+                      className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors shrink-0"
                     >
-                      <X className="w-4 h-4 text-[#FF4B4B]" />
+                      <X className="w-4 h-4 text-[var(--brand-red)]" />
                     </button>
                   </div>
                 )
@@ -240,12 +240,12 @@ export function RecipeCreatorModal({ open, onOpenChange }: Props) {
             </div>
           </div>
           {ingredients.length > 0 && (
-            <div className="grid grid-cols-4 gap-2 bg-[#CE82FF]/10 rounded-2xl p-3">
+            <div className="grid grid-cols-4 gap-2 bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] rounded-2xl p-3">
               {[
-                { l: 'kcal', v: totals.calories, c: '#FF4B4B' },
-                { l: 'Carbo', v: `${totals.carbsG}g`, c: '#FFC800' },
-                { l: 'Prot', v: `${totals.proteinG}g`, c: '#FF4B4B' },
-                { l: 'Gord', v: `${totals.fatG}g`, c: '#1CB0F6' },
+                { l: 'kcal', v: totals.calories, c: 'var(--brand-red)' },
+                { l: 'Carbo', v: `${totals.carbsG}g`, c: 'var(--brand-amber)' },
+                { l: 'Prot', v: `${totals.proteinG}g`, c: 'var(--brand-red)' },
+                { l: 'Gord', v: `${totals.fatG}g`, c: 'var(--brand-blue)' },
               ].map((m) => (
                 <div key={m.l} className="text-center">
                   <p className="text-[10px] font-bold text-muted-foreground">{m.l}</p>
@@ -258,7 +258,7 @@ export function RecipeCreatorModal({ open, onOpenChange }: Props) {
           )}
           <Button
             onClick={handleSubmit}
-            className="w-full py-5 rounded-3xl bg-[#CE82FF] hover:bg-[#B36BD9] text-white font-extrabold border-b-4 border-[#9B54BA] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-5 rounded-3xl bg-[var(--brand-purple)] hover:bg-[color-mix(in_srgb,var(--brand-purple)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Check className="w-5 h-5 mr-2" strokeWidth={3} />
             Criar Receita

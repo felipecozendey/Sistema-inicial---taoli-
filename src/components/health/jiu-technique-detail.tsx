@@ -45,7 +45,7 @@ export function JiuTechniqueDetail({
                 href={tech.videoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block w-full py-3 rounded-xl bg-[#1CB0F6] hover:bg-[#1899D6] text-white font-bold text-center text-sm transition-colors"
+                className="block w-full py-3 rounded-xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-bold text-center text-sm transition-colors"
               >
                 📺 Assistir Vídeo
               </a>

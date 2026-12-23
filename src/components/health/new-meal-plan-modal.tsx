@@ -64,7 +64,7 @@ export function NewMealPlanModal({ open, onOpenChange }: Props) {
           </div>
           <Button
             onClick={handleSubmit}
-            className="w-full py-6 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Plus className="w-5 h-5 mr-2" strokeWidth={3} />
             Criar Refeição

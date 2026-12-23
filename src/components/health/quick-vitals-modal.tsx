@@ -99,7 +99,7 @@ export function QuickVitalsModal({ open, onOpenChange, initialWeight, initialHei
                 <Button
                   type="button"
                   variant="outline"
-                  className="w-full justify-start border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl font-bold h-11"
+                  className="w-full justify-start border-2 border-b-4 border-border rounded-2xl font-bold h-11"
                 >
                   <CalendarIcon className="w-4 h-4 mr-2 text-muted-foreground" />
                   {format(date, "dd 'de' MMMM 'de' yyyy", { locale: ptBR })}
@@ -118,14 +118,14 @@ export function QuickVitalsModal({ open, onOpenChange, initialWeight, initialHei
           </div>
 
           {/* Medidas Corporais Básicas: Peso e Altura */}
-          <div className="bg-muted/40 p-3.5 rounded-2xl border-2 border-[#E5E5E5] dark:border-[#3B4A55] space-y-3">
+          <div className="bg-muted/40 p-3.5 rounded-2xl border-2 border-border space-y-3">
             <p className="text-xs font-black uppercase tracking-wider text-muted-foreground flex items-center gap-1.5">
               <span>📏</span> Medidas Básicas
             </p>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <Label className="text-xs font-extrabold flex items-center gap-1.5">
-                  <Scale className="w-3.5 h-3.5 text-[#58CC02]" /> Peso (kg)
+                  <Scale className="w-3.5 h-3.5 text-[var(--brand-green)]" /> Peso (kg)
                 </Label>
                 <Input
                   type="number"
@@ -141,7 +141,7 @@ export function QuickVitalsModal({ open, onOpenChange, initialWeight, initialHei
 
               <div className="space-y-1.5">
                 <Label className="text-xs font-extrabold flex items-center gap-1.5">
-                  <Ruler className="w-3.5 h-3.5 text-[#1CB0F6]" /> Altura (cm)
+                  <Ruler className="w-3.5 h-3.5 text-[var(--brand-blue)]" /> Altura (cm)
                 </Label>
                 <Input
                   type="number"
@@ -165,7 +165,8 @@ export function QuickVitalsModal({ open, onOpenChange, initialWeight, initialHei
             <div className="space-y-3">
               <div className="space-y-1.5">
                 <Label className="text-xs font-extrabold flex items-center gap-1.5">
-                  <Heart className="w-3.5 h-3.5 text-[#FF4B4B]" /> Frequência Cardíaca (BPM)
+                  <Heart className="w-3.5 h-3.5 text-[var(--brand-red)]" /> Frequência Cardíaca
+                  (BPM)
                 </Label>
                 <Input
                   type="number"
@@ -180,7 +181,8 @@ export function QuickVitalsModal({ open, onOpenChange, initialWeight, initialHei
 
               <div className="space-y-1.5">
                 <Label className="text-xs font-extrabold flex items-center gap-1.5">
-                  <Activity className="w-3.5 h-3.5 text-[#1CB0F6]" /> Pressão Arterial (mmHg)
+                  <Activity className="w-3.5 h-3.5 text-[var(--brand-blue)]" /> Pressão Arterial
+                  (mmHg)
                 </Label>
                 <Input
                   value={pressure}
@@ -192,7 +194,7 @@ export function QuickVitalsModal({ open, onOpenChange, initialWeight, initialHei
 
               <div className="space-y-1.5">
                 <Label className="text-xs font-extrabold flex items-center gap-1.5">
-                  <Droplet className="w-3.5 h-3.5 text-[#FF9600]" /> Glicose (mg/dL)
+                  <Droplet className="w-3.5 h-3.5 text-[var(--accent)]" /> Glicose (mg/dL)
                 </Label>
                 <Input
                   type="number"

@@ -17,10 +17,10 @@ import {
 } from '@/lib/date-utils'
 
 const TYPE_COLORS: Record<string, string> = {
-  hydration: '#1CB0F6',
-  mood: '#CE82FF',
-  digestion: '#FF9600',
-  urine: '#FFC800',
+  hydration: 'var(--brand-blue)',
+  mood: 'var(--brand-purple)',
+  digestion: 'var(--accent)',
+  urine: 'var(--brand-amber)',
 }
 
 const TYPE_LABELS: Record<string, string> = {

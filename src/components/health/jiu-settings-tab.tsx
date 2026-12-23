@@ -21,7 +21,7 @@ export function JiuSettingsTab() {
 
   return (
     <div className="space-y-6 pb-24">
-      <div className="bg-card rounded-3xl p-6 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+      <div className="bg-card rounded-3xl p-6 border-2 border-b-4 border-border">
         <h3 className="font-extrabold text-lg mb-2">⚙️ Gerenciar Categorias</h3>
         <p className="text-sm text-muted-foreground mb-4">
           Crie categorias personalizadas para organizar suas técnicas do "Arte Suave".
@@ -32,11 +32,11 @@ export function JiuSettingsTab() {
             onChange={(e) => setNewCat(e.target.value)}
             onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
             placeholder="Ex: Guarda De La Riva"
-            className="flex-1 px-4 py-3 rounded-xl bg-muted border-2 border-transparent focus:border-[#1CB0F6] outline-none font-bold text-sm"
+            className="flex-1 px-4 py-3 rounded-xl bg-muted border-2 border-transparent focus:border-[var(--brand-blue)] outline-none font-bold text-sm"
           />
           <button
             onClick={handleAdd}
-            className="flex items-center gap-1 px-4 py-3 rounded-xl bg-[#58CC02] hover:bg-[#46A302] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150 whitespace-nowrap"
+            className="flex items-center gap-1 px-4 py-3 rounded-xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 whitespace-nowrap"
           >
             <Plus className="w-4 h-4" strokeWidth={3} />
             Nova Categoria
@@ -52,7 +52,7 @@ export function JiuSettingsTab() {
                 <span className="font-bold text-sm">{cat.name}</span>
                 <button
                   onClick={() => deleteJiuCategory(cat.id)}
-                  className="text-muted-foreground hover:text-[#FF4B4B] transition-colors"
+                  className="text-muted-foreground hover:text-[var(--brand-red)] transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>

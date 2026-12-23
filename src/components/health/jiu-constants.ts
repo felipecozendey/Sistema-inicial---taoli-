@@ -1,3 +1,6 @@
+// Exceção D9e: as cores abaixo são dados canônicos de graduação/categoria de jiu-jitsu
+// (faixas e categorias de técnica têm cor própria, sem token no design system) —
+// preservadas 1:1 em hex, mesmo tratamento dos marrons da escala de Bristol.
 export const BELT_STYLES: Record<string, { bg: string; text: string; label: string }> = {
   White: {
     bg: 'bg-white border-2 border-gray-300 dark:border-gray-600',

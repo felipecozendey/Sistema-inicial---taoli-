@@ -25,18 +25,18 @@ export function RecipeSection() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-extrabold flex items-center gap-2">
-          <ChefHat className="w-5 h-5 text-[#CE82FF]" /> Minhas Receitas
+          <ChefHat className="w-5 h-5 text-[var(--brand-purple)]" /> Minhas Receitas
         </h3>
         <button
           onClick={() => setModalOpen(true)}
-          className="px-4 py-2 rounded-2xl bg-[#CE82FF] hover:bg-[#B36BD9] text-white font-extrabold text-sm border-b-4 border-[#9B54BA] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center gap-1"
+          className="px-4 py-2 rounded-2xl bg-[var(--brand-purple)] hover:bg-[color-mix(in_srgb,var(--brand-purple)_90%,black)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center gap-1"
         >
           <Plus className="w-4 h-4" strokeWidth={3} /> Nova Receita
         </button>
       </div>
 
       {nutritionRecipes.length === 0 ? (
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-8 text-center">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-8 text-center">
           <p className="text-sm font-bold text-muted-foreground">Nenhuma receita criada ainda</p>
         </div>
       ) : (
@@ -46,13 +46,13 @@ export function RecipeSection() {
             return (
               <div
                 key={recipe.id}
-                className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-4 relative"
+                className="bg-card border-2 border-b-4 border-border rounded-3xl p-4 relative"
               >
                 <button
                   onClick={() => deleteRecipe(recipe.id)}
-                  className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 transition-colors"
+                  className="absolute top-3 right-3 p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors"
                 >
-                  <Trash2 className="w-3.5 h-3.5 text-[#FF4B4B]" />
+                  <Trash2 className="w-3.5 h-3.5 text-[var(--brand-red)]" />
                 </button>
                 <div className="flex items-center gap-2 flex-wrap pr-8">
                   <h4 className="font-extrabold text-sm">{recipe.name}</h4>
@@ -63,7 +63,7 @@ export function RecipeSection() {
                     {recipe.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[#CE82FF]/15 text-[#CE82FF]"
+                        className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] text-[var(--brand-purple)]"
                       >
                         {tag}
                       </span>

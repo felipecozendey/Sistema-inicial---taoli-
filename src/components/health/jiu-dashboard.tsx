@@ -63,7 +63,10 @@ export function JiuDashboard() {
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className={cn('w-8 h-3 rounded-full', i < stripes ? 'bg-[#FF4B4B]' : 'bg-black/20')}
+              className={cn(
+                'w-8 h-3 rounded-full',
+                i < stripes ? 'bg-[var(--brand-red)]' : 'bg-black/20',
+              )}
             />
           ))}
         </div>
@@ -76,17 +79,19 @@ export function JiuDashboard() {
       </div>
 
       <div className="grid grid-cols-2 gap-4">
-        <div className="bg-card rounded-3xl p-5 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+        <div className="bg-card rounded-3xl p-5 border-2 border-b-4 border-border">
           <p className="text-sm font-bold text-muted-foreground">Rolas no mês</p>
-          <p className="text-3xl font-extrabold text-[#58CC02]">{monthlyRolas}</p>
+          <p className="text-3xl font-extrabold text-[var(--brand-green)]">{monthlyRolas}</p>
         </div>
-        <div className="bg-card rounded-3xl p-5 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+        <div className="bg-card rounded-3xl p-5 border-2 border-b-4 border-border">
           <p className="text-sm font-bold text-muted-foreground">Horas de tatame</p>
-          <p className="text-3xl font-extrabold text-[#1CB0F6]">{totalHours.toFixed(1)}</p>
+          <p className="text-3xl font-extrabold text-[var(--brand-blue)]">
+            {totalHours.toFixed(1)}
+          </p>
         </div>
       </div>
 
-      <div className="bg-card rounded-3xl p-6 border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55]">
+      <div className="bg-card rounded-3xl p-6 border-2 border-b-4 border-border">
         <h3 className="font-extrabold mb-4 text-lg">Distribuição de Técnicas</h3>
         <div className="h-56">
           {chartData.length > 0 ? (

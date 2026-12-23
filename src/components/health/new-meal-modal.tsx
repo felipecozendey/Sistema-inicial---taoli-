@@ -290,8 +290,8 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                 className={cn(
                   'flex-1 rounded-2xl font-extrabold border-2 border-b-4 transition-all duration-150 py-5 text-xs',
                   showPlanPicker
-                    ? 'border-[#1CB0F6] bg-[#1CB0F6]/10 text-[#1CB0F6]'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                    ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)]'
+                    : 'border-border',
                 )}
               >
                 <BookOpen className="w-4 h-4 mr-1.5" /> Registrar a partir do Plano
@@ -306,8 +306,8 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                 className={cn(
                   'flex-1 rounded-2xl font-extrabold border-2 border-b-4 transition-all duration-150 py-5 text-xs',
                   showFoodSearch
-                    ? 'border-[#58CC02] bg-[#58CC02]/10 text-[#58CC02]'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                    ? 'border-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)]'
+                    : 'border-border',
                 )}
               >
                 <Search className="w-4 h-4 mr-1.5" /> Buscar Alimento
@@ -317,9 +317,9 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
 
           {/* Plan Picker dropdown section */}
           {showPlanPicker && (
-            <div className="bg-muted/40 border-2 border-b-4 border-[#1CB0F6]/40 rounded-2xl p-4 space-y-3">
+            <div className="bg-muted/40 border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_40%,transparent)] rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#1CB0F6] uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-extrabold text-[var(--brand-blue)] uppercase tracking-wider flex items-center gap-1.5">
                   <BookOpen className="w-4 h-4" /> Escolha uma refeição do seu plano
                 </span>
                 <button
@@ -344,7 +344,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                         key={plan.id}
                         type="button"
                         onClick={() => handleSelectDietPlan(plan)}
-                        className="w-full text-left p-2.5 rounded-xl border-2 border-[#E5E5E5] dark:border-[#3B4A55] bg-card hover:border-[#1CB0F6] transition-colors flex items-center justify-between gap-2"
+                        className="w-full text-left p-2.5 rounded-xl border-2 border-border bg-card hover:border-[var(--brand-blue)] transition-colors flex items-center justify-between gap-2"
                       >
                         <div className="min-w-0">
                           <p className="font-extrabold text-sm truncate">{plan.name}</p>
@@ -353,7 +353,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                           </p>
                         </div>
                         <div className="text-right shrink-0">
-                          <span className="text-xs font-extrabold text-[#FF4B4B] block">
+                          <span className="text-xs font-extrabold text-[var(--brand-red)] block">
                             {Math.round(cals)} kcal
                           </span>
                           <span className="text-[10px] font-bold text-muted-foreground">
@@ -370,9 +370,9 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
 
           {/* Custom Food Autocomplete Search & Calculator */}
           {showFoodSearch && (
-            <div className="bg-muted/40 border-2 border-b-4 border-[#58CC02]/40 rounded-2xl p-4 space-y-3">
+            <div className="bg-muted/40 border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] rounded-2xl p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-extrabold text-[#58CC02] uppercase tracking-wider flex items-center gap-1.5">
+                <span className="text-xs font-extrabold text-[var(--brand-green)] uppercase tracking-wider flex items-center gap-1.5">
                   <Utensils className="w-4 h-4" /> Alimentos cadastrados
                 </span>
                 <button
@@ -405,7 +405,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                             setSelectedFood(f)
                             setFoodPortion(f.baseUnit)
                           }}
-                          className="w-full text-left p-2 rounded-xl border border-[#E5E5E5] dark:border-[#3B4A55] bg-card hover:border-[#58CC02] transition-colors flex items-center justify-between text-xs"
+                          className="w-full text-left p-2 rounded-xl border border-border bg-card hover:border-[var(--brand-green)] transition-colors flex items-center justify-between text-xs"
                         >
                           <div className="flex items-center gap-1.5 min-w-0 pr-2">
                             <span className="font-extrabold truncate">{f.name}</span>
@@ -424,7 +424,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                   )}
                 </>
               ) : (
-                <div className="space-y-3 bg-card p-3 rounded-xl border border-[#58CC02]">
+                <div className="space-y-3 bg-card p-3 rounded-xl border border-[var(--brand-green)]">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-extrabold text-sm">{selectedFood.name}</p>
@@ -454,7 +454,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                     <Button
                       type="button"
                       onClick={() => handleApplyFood(selectedFood, foodPortion)}
-                      className="rounded-xl font-extrabold bg-[#58CC02] hover:bg-[#46B302] text-white shrink-0 h-10"
+                      className="rounded-xl font-extrabold bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white shrink-0 h-10"
                     >
                       Preencher Macros
                     </Button>
@@ -495,7 +495,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
                 <div className="flex items-center gap-1.5">
-                  <Flame className="w-4 h-4 text-[#FF4B4B]" />
+                  <Flame className="w-4 h-4 text-[var(--brand-red)]" />
                   <span className="text-xs font-extrabold">Calorias (kcal)</span>
                 </div>
                 <Input
@@ -603,8 +603,8 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                   className={cn(
                     'flex flex-col items-center gap-1 p-3 rounded-2xl border-2 border-b-4 text-xs font-bold transition-all duration-150 active:translate-y-1 active:border-b-2',
                     adherence === opt.value
-                      ? 'border-[#1CB0F6] bg-[#1CB0F6]/10'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55]',
+                      ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]'
+                      : 'border-border',
                   )}
                 >
                   <span className="text-lg">{opt.emoji}</span>
@@ -626,13 +626,13 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
                 <button
                   type="button"
                   onClick={() => setPhotoUrl('')}
-                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#FF4B4B] text-white flex items-center justify-center"
+                  className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[var(--brand-red)] text-white flex items-center justify-center"
                 >
                   <X className="w-4 h-4" strokeWidth={3} />
                 </button>
               </div>
             ) : (
-              <label className="flex flex-col items-center justify-center gap-2 w-full h-28 rounded-2xl border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] cursor-pointer hover:bg-muted/30 transition-colors">
+              <label className="flex flex-col items-center justify-center gap-2 w-full h-28 rounded-2xl border-2 border-dashed border-border cursor-pointer hover:bg-muted/30 transition-colors">
                 {uploading ? (
                   <Loader2 className="w-6 h-6 text-muted-foreground animate-spin" />
                 ) : (
@@ -656,7 +656,7 @@ export function NewMealModal({ open, onOpenChange, mealToEdit }: NewMealModalPro
             type="button"
             onClick={handleSubmit}
             disabled={uploading}
-            className="w-full py-6 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-4 disabled:cursor-not-allowed"
+            className="w-full py-6 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 disabled:opacity-50 disabled:active:translate-y-0 disabled:active:border-b-4 disabled:cursor-not-allowed"
           >
             {uploading ? (
               <>

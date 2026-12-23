@@ -9,8 +9,8 @@ import {
 import type { MetabolicLog } from '@/stores/useAppStore'
 
 const chartConfig = {
-  tmb: { label: 'TMB (kcal)', color: '#1CB0F6' },
-  venta: { label: 'VENTA (kcal)', color: '#58CC02' },
+  tmb: { label: 'TMB (kcal)', color: 'var(--brand-blue)' },
+  venta: { label: 'VENTA (kcal)', color: 'var(--brand-green)' },
 } satisfies ChartConfig
 
 function safeFormatChartDate(dateStr: string): string {
@@ -40,7 +40,7 @@ export function MetabolicEvolutionChart({ logs }: { logs: MetabolicLog[] }) {
 
   if (chartData.length === 0) {
     return (
-      <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center space-y-2">
+      <div className="bg-card border-2 border-dashed border-border rounded-2xl p-8 text-center space-y-2">
         <span className="text-3xl block">📊</span>
         <p className="text-sm font-bold text-muted-foreground">
           Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -50,11 +50,11 @@ export function MetabolicEvolutionChart({ logs }: { logs: MetabolicLog[] }) {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-2xl p-4">
       <p className="text-sm font-extrabold mb-3">📈 Evolução Metabólica</p>
       <ChartContainer config={chartConfig} className="w-full h-[280px]">
         <LineChart data={chartData} margin={{ top: 8, right: 12, bottom: 8, left: -8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#E5E5E5" />
+          <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
           <XAxis dataKey="date" tick={{ fontSize: 11 }} />
           <YAxis tick={{ fontSize: 11 }} />
           <ChartTooltip content={<ChartTooltipContent />} />
@@ -70,11 +70,11 @@ export function MetabolicEvolutionChart({ logs }: { logs: MetabolicLog[] }) {
       </ChartContainer>
       <div className="flex justify-center gap-4 mt-2">
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-[#1CB0F6]" />
+          <div className="w-3 h-3 rounded-full bg-[var(--brand-blue)]" />
           <span className="text-[10px] font-bold">TMB</span>
         </div>
         <div className="flex items-center gap-1.5">
-          <div className="w-3 h-3 rounded-full bg-[#58CC02]" />
+          <div className="w-3 h-3 rounded-full bg-[var(--brand-green)]" />
           <span className="text-[10px] font-bold">VENTA</span>
         </div>
       </div>

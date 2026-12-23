@@ -310,7 +310,7 @@ export function MetabolicCalculatorModal({ open, onOpenChange, editLog }: Props)
       <DialogContent className="rounded-3xl max-h-[90vh] overflow-y-auto max-w-2xl">
         <DialogHeader>
           <DialogTitle className="text-xl font-extrabold flex items-center gap-2">
-            <Flame className="w-5 h-5 text-[#FF9600]" /> Calculadora Metabólica Avançada
+            <Flame className="w-5 h-5 text-[var(--accent)]" /> Calculadora Metabólica Avançada
           </DialogTitle>
         </DialogHeader>
 
@@ -384,7 +384,7 @@ export function MetabolicCalculatorModal({ open, onOpenChange, editLog }: Props)
               <ToggleGroupItem
                 key={p}
                 value={p}
-                className="rounded-2xl border-2 font-bold text-xs data-[state=on]:bg-[#1CB0F6] data-[state=on]:text-white data-[state=on]:border-[#1CB0F6]"
+                className="rounded-2xl border-2 font-bold text-xs data-[state=on]:bg-[var(--brand-blue)] data-[state=on]:text-white data-[state=on]:border-[var(--brand-blue)]"
               >
                 {PATIENT_PROFILE_LABELS[p]}
               </ToggleGroupItem>
@@ -468,14 +468,14 @@ export function MetabolicCalculatorModal({ open, onOpenChange, editLog }: Props)
 
         <div className="space-y-2">
           <Label className="font-bold text-sm flex items-center gap-1">
-            <Zap className="w-4 h-4 text-[#FF9600]" /> Atividades Físicas
+            <Zap className="w-4 h-4 text-[var(--accent)]" /> Atividades Físicas
           </Label>
           <MetabolicActivityList activities={activities} onChange={setActivities} weight={wNum} />
         </div>
 
         <div className="space-y-3 bg-muted/30 rounded-2xl p-3">
           <Label className="font-bold text-sm flex items-center gap-1">
-            <Target className="w-4 h-4 text-[#58CC02]" /> Meta e Planejamento de Peso
+            <Target className="w-4 h-4 text-[var(--brand-green)]" /> Meta e Planejamento de Peso
           </Label>
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
@@ -502,12 +502,14 @@ export function MetabolicCalculatorModal({ open, onOpenChange, editLog }: Props)
             </div>
           </div>
           {result && result.dailyAdjustment !== 0 && (
-            <div className="flex items-center justify-between bg-[#FF9600]/10 rounded-xl px-3 py-2">
+            <div className="flex items-center justify-between bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] rounded-xl px-3 py-2">
               <span className="text-xs font-bold text-muted-foreground">Ajuste Diário</span>
               <span
                 className={
                   'text-sm font-extrabold ' +
-                  (result.dailyAdjustment < 0 ? 'text-[#FF4B4B]' : 'text-[#58CC02]')
+                  (result.dailyAdjustment < 0
+                    ? 'text-[var(--brand-red)]'
+                    : 'text-[var(--brand-green)]')
                 }
               >
                 {result.dailyAdjustment > 0 ? '+' : ''}
@@ -520,27 +522,31 @@ export function MetabolicCalculatorModal({ open, onOpenChange, editLog }: Props)
         {result && (
           <div className="space-y-2">
             <div className="grid grid-cols-3 gap-3">
-              <div className="bg-[#1CB0F6]/10 rounded-2xl p-3 text-center">
+              <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] rounded-2xl p-3 text-center">
                 <p className="text-[10px] font-bold text-muted-foreground">TMB</p>
-                <p className="text-xl font-extrabold text-[#1CB0F6]">{result.tmb}</p>
+                <p className="text-xl font-extrabold text-[var(--brand-blue)]">{result.tmb}</p>
                 <p className="text-[9px] font-bold text-muted-foreground">kcal/dia</p>
               </div>
-              <div className="bg-[#FF9600]/10 rounded-2xl p-3 text-center">
+              <div className="bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] rounded-2xl p-3 text-center">
                 <p className="text-[10px] font-bold text-muted-foreground">GET</p>
-                <p className="text-xl font-extrabold text-[#FF9600]">{result.get}</p>
+                <p className="text-xl font-extrabold text-[var(--accent)]">{result.get}</p>
                 <p className="text-[9px] font-bold text-muted-foreground">kcal/dia</p>
               </div>
-              <div className="bg-[#58CC02]/10 rounded-2xl p-3 text-center">
+              <div className="bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] rounded-2xl p-3 text-center">
                 <p className="text-[10px] font-bold text-muted-foreground">VENTA</p>
-                <p className="text-xl font-extrabold text-[#58CC02]">{result.ventaFinal}</p>
+                <p className="text-xl font-extrabold text-[var(--brand-green)]">
+                  {result.ventaFinal}
+                </p>
                 <p className="text-[9px] font-bold text-muted-foreground">kcal/dia</p>
               </div>
             </div>
-            <div className="bg-[#58CC02]/10 rounded-2xl p-4 text-center border-2 border-[#58CC02]/30">
+            <div className="bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] rounded-2xl p-4 text-center border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
               <p className="text-xs font-bold text-muted-foreground mb-1">
                 VENTA Final (Alvo Calórico)
               </p>
-              <p className="text-4xl font-extrabold text-[#58CC02]">{result.ventaFinal}</p>
+              <p className="text-4xl font-extrabold text-[var(--brand-green)]">
+                {result.ventaFinal}
+              </p>
               <p className="text-[10px] font-bold text-muted-foreground mt-1">kcal/dia</p>
             </div>
           </div>
@@ -550,7 +556,7 @@ export function MetabolicCalculatorModal({ open, onOpenChange, editLog }: Props)
           <Button
             onClick={handleSubmit}
             disabled={!result}
-            className="w-full bg-[#58CC02] hover:bg-[#58CC02]/90 text-white border-b-4 border-[#58A300] rounded-2xl font-extrabold disabled:opacity-50"
+            className="w-full bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,transparent)] text-white border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] rounded-2xl font-extrabold disabled:opacity-50"
           >
             <Save className="w-4 h-4" /> Salvar Avaliação
           </Button>
