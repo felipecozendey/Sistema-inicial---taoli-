@@ -117,7 +117,7 @@ export function DecksTab({ onStudyDeck }: DecksTabProps) {
                         e.stopPropagation()
                         setDeleteId(deck.id)
                       }}
-                      className="p-1.5 bg-muted rounded-full hover:bg-red-100 hover:text-red-500 transition-colors"
+                      className="p-1.5 bg-muted rounded-full hover:bg-destructive/15 hover:text-destructive transition-colors"
                       title="Excluir baralho"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
@@ -127,12 +127,12 @@ export function DecksTab({ onStudyDeck }: DecksTabProps) {
 
                 <div className="mt-3">
                   {due > 0 ? (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#FF4B4B]/15 text-[#FF4B4B] text-xs font-bold border border-[#FF4B4B]/30">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] text-[var(--brand-red)] text-xs font-bold border border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)]">
                       <Clock className="w-3.5 h-3.5" /> {due}{' '}
                       {due === 1 ? 'cartão pendente' : 'cartões pendentes'}
                     </div>
                   ) : (
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#58CC02]/15 text-[#58CC02] text-xs font-bold border border-[#58CC02]/30">
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] text-xs font-bold border border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]">
                       Em dia
                     </div>
                   )}
@@ -180,7 +180,7 @@ export function DecksTab({ onStudyDeck }: DecksTabProps) {
               Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-2xl bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 font-bold border-2 border-b-4 border-[#FF4B4B]/80"
+              className="rounded-2xl bg-[var(--brand-red)] text-white hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] font-bold border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_80%,black)]"
               onClick={() => {
                 if (deleteId) deleteDeck(deleteId)
                 setDeleteId(null)

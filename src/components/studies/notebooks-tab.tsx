@@ -102,7 +102,7 @@ export function NotebooksTab({ onOpenNotebook }: NotebooksTabProps) {
               Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-2xl bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 font-bold border-2 border-b-4 border-[#FF4B4B]/80"
+              className="rounded-2xl bg-[var(--brand-red)] text-white hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] font-bold border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_80%,black)]"
               onClick={() => {
                 if (deleteId) deleteNotebook(deleteId)
                 setDeleteId(null)

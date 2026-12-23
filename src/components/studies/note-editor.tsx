@@ -296,7 +296,7 @@ export function NoteEditor({
           {editNote && (
             <button
               onClick={() => setShowDeleteConfirm(true)}
-              className="p-2.5 rounded-xl text-red-500 hover:bg-red-500/10 transition-colors border border-transparent hover:border-red-200"
+              className="p-2.5 rounded-xl text-destructive hover:bg-destructive/10 transition-colors border border-transparent hover:border-destructive/40"
               title="Excluir nota"
             >
               <Trash2 className="w-5 h-5" />
@@ -389,7 +389,7 @@ export function NoteEditor({
               Continuar Editando
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-2xl bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 font-bold border-2 border-b-4 border-[#FF4B4B]/80"
+              className="rounded-2xl bg-[var(--brand-red)] text-white hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] font-bold border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_80%,black)]"
               onClick={() => {
                 setShowExitConfirm(false)
                 onClose()
@@ -416,7 +416,7 @@ export function NoteEditor({
               Cancelar
             </AlertDialogCancel>
             <AlertDialogAction
-              className="rounded-2xl bg-[#FF4B4B] text-white hover:bg-[#FF4B4B]/90 font-bold border-2 border-b-4 border-[#FF4B4B]/80"
+              className="rounded-2xl bg-[var(--brand-red)] text-white hover:bg-[color-mix(in_srgb,var(--brand-red)_90%,black)] font-bold border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_80%,black)]"
               onClick={handleDeleteConfirmed}
             >
               Excluir Nota
