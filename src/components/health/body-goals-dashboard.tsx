@@ -86,7 +86,7 @@ export function BodyGoalsDashboard() {
       progress: weightCalc.progress,
       remaining: weightCalc.remaining,
       direction: weightCalc.direction,
-      color: '#1CB0F6',
+      color: 'var(--brand-blue)',
       emoji: '⚖️',
     },
     {
@@ -98,7 +98,7 @@ export function BodyGoalsDashboard() {
       progress: fatCalc.progress,
       remaining: fatCalc.remaining,
       direction: fatCalc.direction,
-      color: '#FF9600',
+      color: 'hsl(var(--accent))',
       emoji: '🔥',
     },
     {
@@ -110,7 +110,7 @@ export function BodyGoalsDashboard() {
       progress: leanCalc.progress,
       remaining: leanCalc.remaining,
       direction: leanCalc.direction,
-      color: '#10b981',
+      color: 'var(--brand-green)',
       emoji: '💪',
     },
   ]
@@ -119,12 +119,15 @@ export function BodyGoalsDashboard() {
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-lg font-extrabold">Metas Corporais</h3>
-        <button onClick={openEdit} className="text-sm font-bold text-[#1CB0F6] hover:underline">
+        <button
+          onClick={openEdit}
+          className="text-sm font-bold text-[var(--brand-blue)] hover:underline"
+        >
           Definir Metas
         </button>
       </div>
       {bodyMetrics.length === 0 && targetWeight === 0 && targetFat === 0 && targetLean === 0 ? (
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-8 text-center space-y-2">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-8 text-center space-y-2">
           <span className="text-3xl block">🎯</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -136,7 +139,10 @@ export function BodyGoalsDashboard() {
             <div
               key={card.title}
               className="bg-card border-2 border-b-4 rounded-3xl p-5 shadow-sm"
-              style={{ borderColor: card.color + '40', borderBottomColor: card.color }}
+              style={{
+                borderColor: `color-mix(in srgb, ${card.color} 25%, transparent)`,
+                borderBottomColor: card.color,
+              }}
             >
               <div className="flex items-center gap-2 mb-3">
                 <span className="text-2xl">{card.emoji}</span>

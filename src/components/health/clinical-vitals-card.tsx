@@ -62,7 +62,7 @@ export function ClinicalVitalsCard() {
       <div className="flex items-center justify-between">
         <div>
           <h3 className="text-xl font-black tracking-tight flex items-center gap-2">
-            <span className="flex items-center justify-center w-8 h-8 rounded-2xl bg-[#58CC02]/15 text-[#58CC02]">
+            <span className="flex items-center justify-center w-8 h-8 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)]">
               ⚡
             </span>
             Avaliação Rápida
@@ -74,7 +74,7 @@ export function ClinicalVitalsCard() {
 
         <Button
           onClick={() => setOpen(true)}
-          className="bg-[#58CC02] hover:bg-[#58CC02]/90 text-white border-b-4 border-[#46A302] rounded-3xl font-extrabold px-4 py-2 text-sm shadow-sm active:translate-y-0.5 active:border-b-2 transition-all select-none"
+          className="bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 edge-primary rounded-3xl font-extrabold px-4 py-2 text-sm shadow-sm active:translate-y-0.5 active:border-b-2 transition-all select-none"
           size="sm"
         >
           <Plus className="w-4 h-4 mr-1 stroke-[3]" /> Registrar
@@ -87,35 +87,35 @@ export function ClinicalVitalsCard() {
           icon={<Scale className="w-4 h-4" />}
           label="Peso"
           value={weightDisplay}
-          color="#58CC02"
+          color="var(--brand-green)"
           sub="Corporal"
         />
         <VitalTile
           icon={<Ruler className="w-4 h-4" />}
           label="Altura"
           value={heightDisplay}
-          color="#1CB0F6"
+          color="var(--brand-blue)"
           sub="Estatura"
         />
         <VitalTile
           icon={<HeartPulse className="w-4 h-4" />}
           label="BPM"
           value={bpmValue}
-          color="#FF4B4B"
+          color="var(--brand-red)"
           sub="Cardíaco"
         />
         <VitalTile
           icon={<Activity className="w-4 h-4" />}
           label="Pressão"
           value={bpValue}
-          color="#1CB0F6"
+          color="var(--brand-blue)"
           sub="mmHg"
         />
         <VitalTile
           icon={<Droplet className="w-4 h-4" />}
           label="Glicose"
           value={glucoseValue}
-          color="#FF9600"
+          color="hsl(var(--accent))"
           sub="mg/dL"
           className="col-span-2 sm:col-span-1"
         />
@@ -149,7 +149,7 @@ function VitalTile({
 }) {
   return (
     <div
-      className={`flex flex-col items-center justify-center gap-1 bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-3 shadow-xs hover:border-muted-foreground/30 transition-all ${className || ''}`}
+      className={`flex flex-col items-center justify-center gap-1 bg-card border-2 border-b-4 border-border rounded-3xl p-3 shadow-xs hover:border-muted-foreground/30 transition-all ${className || ''}`}
     >
       <div className="flex items-center gap-1.5" style={{ color }}>
         {icon}

@@ -66,7 +66,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
         <button
           disabled={page === 0}
           onClick={() => setPage((p) => Math.max(0, p - 1))}
-          className="flex-1 py-3 rounded-2xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] font-extrabold text-sm transition-all active:translate-y-0.5 active:border-b-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted/30"
+          className="flex-1 py-3 rounded-2xl bg-card border-2 border-b-4 border-border font-extrabold text-sm transition-all active:translate-y-0.5 active:border-b-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted/30"
         >
           ← Anterior
         </button>
@@ -76,7 +76,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
         <button
           disabled={page >= total - 1}
           onClick={() => setPage((p) => Math.min(total - 1, p + 1))}
-          className="flex-1 py-3 rounded-2xl bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] font-extrabold text-sm transition-all active:translate-y-0.5 active:border-b-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted/30"
+          className="flex-1 py-3 rounded-2xl bg-card border-2 border-b-4 border-border font-extrabold text-sm transition-all active:translate-y-0.5 active:border-b-2 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-muted/30"
         >
           Próxima →
         </button>
@@ -88,7 +88,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
     return (
       <div className="space-y-3">
         <h3 className="text-lg font-extrabold">Histórico de Avaliações</h3>
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-10 text-center space-y-2">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-10 text-center space-y-2">
           <span className="text-4xl block">📋</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -109,7 +109,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
 
         <TabsContent value="anthropometry" className="mt-3 space-y-3">
           {paginated.length === 0 ? (
-            <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center">
+            <div className="bg-card border-2 border-dashed border-border rounded-2xl p-8 text-center">
               <p className="text-sm font-bold text-muted-foreground">
                 Nenhuma avaliação ainda. Registre sua primeira medida!
               </p>
@@ -118,14 +118,14 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
             paginated.map((m) => (
               <div
                 key={m.id}
-                className="w-full flex items-center gap-3 bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-4 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                className="w-full flex items-center gap-3 bg-card border-2 border-b-4 border-border rounded-2xl p-4 hover:shadow-md hover:-translate-y-0.5 transition-all"
               >
                 <button
                   onClick={() => setSelected(m)}
                   className="flex items-center gap-3 flex-1 min-w-0 text-left"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#1CB0F6]/10 flex items-center justify-center shrink-0">
-                    <Scale className="w-6 h-6 text-[#1CB0F6]" />
+                  <div className="w-12 h-12 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] flex items-center justify-center shrink-0">
+                    <Scale className="w-6 h-6 text-[var(--brand-blue)]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -158,9 +158,9 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                   )}
                   <span
                     onClick={() => deleteAnthropometryLog(m.id)}
-                    className="p-2 rounded-lg hover:bg-[#FF4B4B]/10 transition-colors cursor-pointer"
+                    className="p-2 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors cursor-pointer"
                   >
-                    <Trash2 className="w-4 h-4 text-[#FF4B4B]" />
+                    <Trash2 className="w-4 h-4 text-[var(--brand-red)]" />
                   </span>
                   <ChevronRight
                     className="w-5 h-5 text-muted-foreground cursor-pointer"
@@ -175,7 +175,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
 
         <TabsContent value="metabolic" className="mt-3 space-y-3">
           {metabolicPaginated.length === 0 ? (
-            <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center">
+            <div className="bg-card border-2 border-dashed border-border rounded-2xl p-8 text-center">
               <p className="text-sm font-bold text-muted-foreground">
                 Nenhuma avaliação ainda. Registre sua primeira medida!
               </p>
@@ -184,14 +184,14 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
             metabolicPaginated.map((log) => (
               <div
                 key={log.id}
-                className="w-full flex items-center gap-3 bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-4 hover:shadow-md hover:-translate-y-0.5 transition-all"
+                className="w-full flex items-center gap-3 bg-card border-2 border-b-4 border-border rounded-2xl p-4 hover:shadow-md hover:-translate-y-0.5 transition-all"
               >
                 <button
                   onClick={() => setSelectedMetabolic(log)}
                   className="flex items-center gap-3 flex-1 min-w-0 text-left"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-[#FF9600]/10 flex items-center justify-center shrink-0">
-                    <Calculator className="w-6 h-6 text-[#FF9600]" />
+                  <div className="w-12 h-12 rounded-xl bg-[hsl(var(--accent)/0.1)] flex items-center justify-center shrink-0">
+                    <Calculator className="w-6 h-6 text-[hsl(var(--accent))]" />
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 flex-wrap">
@@ -210,7 +210,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                   </div>
                 </button>
                 <div className="shrink-0">
-                  <span className="inline-block bg-[#58CC02]/10 text-[#58CC02] font-extrabold text-base px-3 py-1.5 rounded-xl">
+                  <span className="inline-block bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] font-extrabold text-base px-3 py-1.5 rounded-xl">
                     {log.ventaTarget}
                     <span className="text-[10px] ml-0.5">kcal</span>
                   </span>
@@ -226,9 +226,9 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                   )}
                   <span
                     onClick={() => deleteMetabolicLog(log.id)}
-                    className="p-2 rounded-lg hover:bg-[#FF4B4B]/10 transition-colors cursor-pointer"
+                    className="p-2 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors cursor-pointer"
                   >
-                    <Trash2 className="w-4 h-4 text-[#FF4B4B]" />
+                    <Trash2 className="w-4 h-4 text-[var(--brand-red)]" />
                   </span>
                 </div>
               </div>
@@ -249,25 +249,25 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
               </DialogHeader>
               <div className="space-y-4 mt-2">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#1CB0F6]/10 border-2 border-b-4 border-[#1CB0F6]/30 rounded-2xl p-3 text-center">
-                    <Scale className="w-5 h-5 text-[#1CB0F6] mx-auto mb-1" />
+                  <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] rounded-2xl p-3 text-center">
+                    <Scale className="w-5 h-5 text-[var(--brand-blue)] mx-auto mb-1" />
                     <p className="text-lg font-extrabold">{selected.weight?.toFixed(1) || '—'}</p>
                     <p className="text-[10px] font-bold text-muted-foreground">Peso (kg)</p>
                   </div>
-                  <div className="bg-[#CE82FF]/10 border-2 border-b-4 border-[#CE82FF]/30 rounded-2xl p-3 text-center">
-                    <Ruler className="w-5 h-5 text-[#CE82FF] mx-auto mb-1" />
+                  <div className="bg-[color-mix(in_srgb,var(--brand-purple)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-purple)_30%,transparent)] rounded-2xl p-3 text-center">
+                    <Ruler className="w-5 h-5 text-[var(--brand-purple)] mx-auto mb-1" />
                     <p className="text-lg font-extrabold">{selected.height || '—'}</p>
                     <p className="text-[10px] font-bold text-muted-foreground">Altura (cm)</p>
                   </div>
-                  <div className="bg-[#58CC02]/10 border-2 border-b-4 border-[#58CC02]/30 rounded-2xl p-3 text-center">
-                    <Dumbbell className="w-5 h-5 text-[#58CC02] mx-auto mb-1" />
+                  <div className="bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] rounded-2xl p-3 text-center">
+                    <Dumbbell className="w-5 h-5 text-[var(--brand-green)] mx-auto mb-1" />
                     <p className="text-lg font-extrabold">
                       {selected.leanMass?.toFixed(1) || selected.muscleMass?.toFixed(1) || '—'}
                     </p>
                     <p className="text-[10px] font-bold text-muted-foreground">Massa Magra (kg)</p>
                   </div>
-                  <div className="bg-[#FF9600]/10 border-2 border-b-4 border-[#FF9600]/30 rounded-2xl p-3 text-center">
-                    <Flame className="w-5 h-5 text-[#FF9600] mx-auto mb-1" />
+                  <div className="bg-[hsl(var(--accent)/0.1)] border-2 border-b-4 border-[hsl(var(--accent)/0.3)] rounded-2xl p-3 text-center">
+                    <Flame className="w-5 h-5 text-[hsl(var(--accent))] mx-auto mb-1" />
                     <p className="text-lg font-extrabold">
                       {selected.bodyFatPercentage?.toFixed(1) || '—'}%
                     </p>
@@ -276,13 +276,17 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                 </div>
                 {selected.tmb && selected.get && (
                   <div className="grid grid-cols-2 gap-3">
-                    <div className="bg-[#1CB0F6]/10 rounded-2xl p-3 text-center">
+                    <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] rounded-2xl p-3 text-center">
                       <p className="text-[10px] font-bold text-muted-foreground">TMB</p>
-                      <p className="text-xl font-extrabold text-[#1CB0F6]">{selected.tmb} kcal</p>
+                      <p className="text-xl font-extrabold text-[var(--brand-blue)]">
+                        {selected.tmb} kcal
+                      </p>
                     </div>
-                    <div className="bg-[#FF9600]/10 rounded-2xl p-3 text-center">
+                    <div className="bg-[hsl(var(--accent)/0.1)] rounded-2xl p-3 text-center">
                       <p className="text-[10px] font-bold text-muted-foreground">GET</p>
-                      <p className="text-xl font-extrabold text-[#FF9600]">{selected.get} kcal</p>
+                      <p className="text-xl font-extrabold text-[hsl(var(--accent))]">
+                        {selected.get} kcal
+                      </p>
                     </div>
                   </div>
                 )}
@@ -295,7 +299,8 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                     {selected.heartRateRest && (
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-bold flex items-center gap-2">
-                          <Heart className="w-4 h-4 text-[#FF4B4B] animate-pulse" /> Freq. Cardíaca
+                          <Heart className="w-4 h-4 text-[var(--brand-red)] animate-pulse" /> Freq.
+                          Cardíaca
                         </span>
                         <span className="font-extrabold">{selected.heartRateRest} bpm</span>
                       </div>
@@ -309,7 +314,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                     {selected.sleepQuality && (
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-bold flex items-center gap-2">
-                          <Moon className="w-4 h-4 text-[#8B5CF6]" /> Sono
+                          <Moon className="w-4 h-4 text-violet-500" /> Sono
                         </span>
                         <span className="font-extrabold">{'⭐'.repeat(selected.sleepQuality)}</span>
                       </div>
@@ -317,7 +322,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                     {selected.stressLevel && (
                       <div className="flex items-center justify-between">
                         <span className="text-sm font-bold flex items-center gap-2">
-                          <Brain className="w-4 h-4 text-[#FF9600]" /> Estresse
+                          <Brain className="w-4 h-4 text-[hsl(var(--accent))]" /> Estresse
                         </span>
                         <span className="font-extrabold">{selected.stressLevel}/5</span>
                       </div>
@@ -356,25 +361,25 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
               </DialogHeader>
               <div className="space-y-4 mt-2">
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="bg-[#58CC02]/10 border-2 border-b-4 border-[#58CC02]/30 rounded-2xl p-3 text-center">
-                    <Flame className="w-5 h-5 text-[#58CC02] mx-auto mb-1" />
+                  <div className="bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] rounded-2xl p-3 text-center">
+                    <Flame className="w-5 h-5 text-[var(--brand-green)] mx-auto mb-1" />
                     <p className="text-lg font-extrabold">{selectedMetabolic.ventaTarget}</p>
                     <p className="text-[10px] font-bold text-muted-foreground">VENTA (kcal/dia)</p>
                   </div>
-                  <div className="bg-[#1CB0F6]/10 border-2 border-b-4 border-[#1CB0F6]/30 rounded-2xl p-3 text-center">
-                    <Calculator className="w-5 h-5 text-[#1CB0F6] mx-auto mb-1" />
+                  <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] rounded-2xl p-3 text-center">
+                    <Calculator className="w-5 h-5 text-[var(--brand-blue)] mx-auto mb-1" />
                     <p className="text-lg font-extrabold">{selectedMetabolic.tmb}</p>
                     <p className="text-[10px] font-bold text-muted-foreground">TMB (kcal)</p>
                   </div>
-                  <div className="bg-[#FF9600]/10 border-2 border-b-4 border-[#FF9600]/30 rounded-2xl p-3 text-center">
+                  <div className="bg-[hsl(var(--accent)/0.1)] border-2 border-b-4 border-[hsl(var(--accent)/0.3)] rounded-2xl p-3 text-center">
                     <p className="text-[10px] font-bold text-muted-foreground">Fórmula</p>
-                    <p className="text-sm font-extrabold text-[#FF9600] mt-1">
+                    <p className="text-sm font-extrabold text-[hsl(var(--accent))] mt-1">
                       {getFormulaLabel(selectedMetabolic.formula)}
                     </p>
                   </div>
-                  <div className="bg-[#FF4B4B]/10 border-2 border-b-4 border-[#FF4B4B]/30 rounded-2xl p-3 text-center">
+                  <div className="bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)] rounded-2xl p-3 text-center">
                     <p className="text-[10px] font-bold text-muted-foreground">Fator de Injúria</p>
-                    <p className="text-lg font-extrabold text-[#FF4B4B] mt-1">
+                    <p className="text-lg font-extrabold text-[var(--brand-red)] mt-1">
                       ×{selectedMetabolic.injuryFactor || 1.0}
                     </p>
                   </div>
@@ -390,7 +395,7 @@ export function AssessmentHistory({ onEdit, onEditMetabolic }: Props) {
                             className="flex items-center justify-between text-sm"
                           >
                             <span className="font-bold">{a.item_name || a.name || '—'}</span>
-                            <span className="font-extrabold text-[#FF9600]">
+                            <span className="font-extrabold text-[hsl(var(--accent))]">
                               {a.energy_kcal || 0} kcal
                             </span>
                           </div>
