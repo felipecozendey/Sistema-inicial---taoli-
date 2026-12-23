@@ -53,7 +53,7 @@ export function DailyEvaluationPanel({ selectedDate, onDateChange }: Props) {
           </PopoverContent>
         </Popover>
 
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-10 text-center">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-10 text-center">
           <span className="text-4xl block mb-3">📋</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -98,26 +98,26 @@ export function DailyEvaluationPanel({ selectedDate, onDateChange }: Props) {
       </Popover>
 
       <div className="grid grid-cols-3 gap-3">
-        <div className="bg-[#1CB0F6]/10 border-2 border-b-4 border-[#1CB0F6]/30 rounded-2xl p-3 text-center">
+        <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] rounded-2xl p-3 text-center">
           <p className="text-[10px] font-bold text-muted-foreground">⚖️ IMC</p>
-          <p className="text-lg font-extrabold text-[#1CB0F6]">{imc.value || '—'}</p>
+          <p className="text-lg font-extrabold text-[var(--brand-blue)]">{imc.value || '—'}</p>
           <p className="text-[9px] font-bold text-muted-foreground">{imc.classification}</p>
         </div>
-        <div className="bg-[#FF9600]/10 border-2 border-b-4 border-[#FF9600]/30 rounded-2xl p-3 text-center">
+        <div className="bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--accent)_30%,transparent)] rounded-2xl p-3 text-center">
           <p className="text-[10px] font-bold text-muted-foreground">📏 RCQ</p>
-          <p className="text-lg font-extrabold text-[#FF9600]">{rcq.index || '—'}</p>
+          <p className="text-lg font-extrabold text-[var(--accent)]">{rcq.index || '—'}</p>
           <p className="text-[9px] font-bold text-muted-foreground">{rcq.riskClassification}</p>
         </div>
-        <div className="bg-[#FF4B4B]/10 border-2 border-b-4 border-[#FF4B4B]/30 rounded-2xl p-3 text-center">
+        <div className="bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-red)_30%,transparent)] rounded-2xl p-3 text-center">
           <p className="text-[10px] font-bold text-muted-foreground">🩸 Gordura</p>
-          <p className="text-lg font-extrabold text-[#FF4B4B]">
+          <p className="text-lg font-extrabold text-[var(--brand-red)]">
             {bodyFat ? bodyFat.toFixed(1) : '—'}%
           </p>
           <p className="text-[9px] font-bold text-muted-foreground">Corporal</p>
         </div>
       </div>
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-4">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-4">
         <h4 className="text-sm font-extrabold mb-3">🧩 Composição Corporal (4 Compartimentos)</h4>
         <FourCompartmentChart
           muscular={compartment.muscular}

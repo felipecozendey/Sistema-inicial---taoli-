@@ -155,7 +155,7 @@ export function DietItemEditModal({ open, onOpenChange, planId, item }: Props) {
           </div>
           <Button
             onClick={handleSubmit}
-            className="w-full py-5 rounded-3xl bg-[#1CB0F6] hover:bg-[#1A9BE0] text-white font-extrabold border-b-4 border-[#1890D0] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-5 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 edge-secondary active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             <Check className="w-5 h-5 mr-2" strokeWidth={3} /> Salvar Alterações
           </Button>

@@ -6,19 +6,19 @@ import { toast } from 'sonner'
 import { cn } from '@/lib/utils'
 
 export const SADNESS_LEVELS = [
-  { level: 1, label: 'Profunda/Depressivo', emoji: '😭', color: '#FF4B4B' },
-  { level: 2, label: 'Grave', emoji: '😢', color: '#FF9600' },
-  { level: 3, label: 'Moderada', emoji: '😐', color: '#FFC800' },
-  { level: 4, label: 'Leve', emoji: '🙂', color: '#1CB0F6' },
-  { level: 5, label: 'Alegre/Sem Tristeza', emoji: '😄', color: '#58CC02' },
+  { level: 1, label: 'Profunda/Depressivo', emoji: '😭', color: 'var(--brand-red)' },
+  { level: 2, label: 'Grave', emoji: '😢', color: 'var(--accent)' },
+  { level: 3, label: 'Moderada', emoji: '😐', color: 'var(--brand-amber)' },
+  { level: 4, label: 'Leve', emoji: '🙂', color: 'var(--brand-blue)' },
+  { level: 5, label: 'Alegre/Sem Tristeza', emoji: '😄', color: 'var(--brand-green)' },
 ]
 
 export const ANXIETY_LEVELS = [
-  { level: 1, label: 'Crítico/Severo', emoji: '🔴', color: '#FF4B4B' },
-  { level: 2, label: 'Elevado', emoji: '🟠', color: '#FF9600' },
-  { level: 3, label: 'Moderado', emoji: '🟡', color: '#FFC800' },
-  { level: 4, label: 'Leve', emoji: '🔵', color: '#1CB0F6' },
-  { level: 5, label: 'Tranquilo/Paz', emoji: '🟢', color: '#58CC02' },
+  { level: 1, label: 'Crítico/Severo', emoji: '🔴', color: 'var(--brand-red)' },
+  { level: 2, label: 'Elevado', emoji: '🟠', color: 'var(--accent)' },
+  { level: 3, label: 'Moderado', emoji: '🟡', color: 'var(--brand-amber)' },
+  { level: 4, label: 'Leve', emoji: '🔵', color: 'var(--brand-blue)' },
+  { level: 5, label: 'Tranquilo/Paz', emoji: '🟢', color: 'var(--brand-green)' },
 ]
 
 export function MindEvaluation() {
@@ -51,10 +51,10 @@ export function MindEvaluation() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
-            <Brain className="w-5 h-5 text-[#CE82FF]" />
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
+            <Brain className="w-5 h-5 text-[var(--brand-purple)]" />
           </div>
           <div>
             <h3 className="text-lg font-extrabold">Tristeza (Depressão)</h3>
@@ -72,7 +72,7 @@ export function MindEvaluation() {
                   'flex flex-col items-center gap-1 py-4 rounded-2xl border-2 border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-0',
                   isActive
                     ? 'bg-muted/50 border-transparent scale-105'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/30',
+                    : 'border-border hover:bg-muted/30',
                 )}
                 style={isActive ? { borderBottomColor: f.color } : undefined}
               >
@@ -99,10 +99,10 @@ export function MindEvaluation() {
         )}
       </div>
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center gap-2 mb-4">
-          <div className="w-10 h-10 rounded-2xl bg-[#FF4B4B]/15 flex items-center justify-center">
-            <AlertTriangle className="w-5 h-5 text-[#FF4B4B]" />
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] flex items-center justify-center">
+            <AlertTriangle className="w-5 h-5 text-[var(--brand-red)]" />
           </div>
           <div>
             <h3 className="text-lg font-extrabold">Ansiedade & Estresse</h3>
@@ -120,7 +120,7 @@ export function MindEvaluation() {
                   'flex flex-col items-center gap-1 py-4 rounded-2xl border-2 border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-0',
                   isActive
                     ? 'bg-muted/50 border-transparent scale-105'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/30',
+                    : 'border-border hover:bg-muted/30',
                 )}
                 style={isActive ? { borderBottomColor: a.color } : undefined}
               >
@@ -139,7 +139,7 @@ export function MindEvaluation() {
         </div>
       </div>
 
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <h3 className="text-lg font-extrabold mb-3">Gatilhos & Sintomas</h3>
         <Textarea
           value={triggers}
@@ -152,14 +152,14 @@ export function MindEvaluation() {
       <button
         onClick={handleSave}
         disabled={sadnessLevel === null || anxietyLevel === null}
-        className="w-full py-5 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-lg border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="w-full py-5 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-lg border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
       >
         <Sparkles className="w-6 h-6" strokeWidth={3} />
         Registrar Avaliação
       </button>
 
       {todayLog && (
-        <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-4 shadow-sm animate-fade-in-up">
+        <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-4 shadow-sm animate-fade-in-up">
           <p className="text-sm font-bold text-muted-foreground mb-2">Último registro de hoje:</p>
           <div className="flex flex-wrap items-center gap-4 text-sm">
             {todayLog.sadnessLevel > 0 && (

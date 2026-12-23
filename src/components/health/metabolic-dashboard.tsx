@@ -71,9 +71,9 @@ export function MetabolicDashboard({ selectedDate }: Props) {
   }, [dashboardDate])
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm space-y-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm space-y-4">
       <h3 className="text-lg font-extrabold flex items-center gap-2">
-        <Flame className="w-5 h-5 text-[#FF9600]" /> Metabolismo e Gasto Energético
+        <Flame className="w-5 h-5 text-[var(--accent)]" /> Metabolismo e Gasto Energético
       </h3>
 
       <Tabs defaultValue="daily">
@@ -105,7 +105,7 @@ export function MetabolicDashboard({ selectedDate }: Props) {
           </Popover>
 
           {!log ? (
-            <div className="bg-muted/30 border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-8 text-center space-y-2">
+            <div className="bg-muted/30 border-2 border-dashed border-border rounded-2xl p-8 text-center space-y-2">
               <Flame className="w-10 h-10 text-muted-foreground mx-auto" />
               <p className="text-sm font-bold text-muted-foreground">
                 Nenhuma avaliação ainda. Registre sua primeira medida!
@@ -115,9 +115,9 @@ export function MetabolicDashboard({ selectedDate }: Props) {
             <>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <div className="bg-[#1CB0F6]/10 rounded-2xl p-3 flex items-center justify-between">
+                  <div className="bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] rounded-2xl p-3 flex items-center justify-between">
                     <span className="text-xs font-bold text-muted-foreground">TMB</span>
-                    <span className="text-lg font-extrabold text-[#1CB0F6]">
+                    <span className="text-lg font-extrabold text-[var(--brand-blue)]">
                       {log.tmb ?? 0} kcal
                     </span>
                   </div>
@@ -138,20 +138,22 @@ export function MetabolicDashboard({ selectedDate }: Props) {
                     <span className="text-sm font-extrabold">{log.naf || '—'}</span>
                   </div>
                   {log.injuryFactor != null && log.injuryFactor > 1.0 && (
-                    <div className="bg-[#FF9600]/10 rounded-2xl p-3 flex items-center justify-between">
+                    <div className="bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] rounded-2xl p-3 flex items-center justify-between">
                       <span className="text-xs font-bold text-muted-foreground flex items-center gap-1">
-                        <AlertTriangle className="w-3.5 h-3.5 text-[#FF9600]" /> Fator Injúria
+                        <AlertTriangle className="w-3.5 h-3.5 text-[var(--accent)]" /> Fator Injúria
                       </span>
-                      <span className="text-sm font-extrabold text-[#FF9600]">
+                      <span className="text-sm font-extrabold text-[var(--accent)]">
                         ×{log.injuryFactor}
                       </span>
                     </div>
                   )}
                 </div>
 
-                <div className="bg-[#58CC02]/10 border-2 border-[#58CC02]/30 rounded-3xl p-4 flex flex-col items-center justify-center gap-1">
+                <div className="bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] rounded-3xl p-4 flex flex-col items-center justify-center gap-1">
                   <p className="text-xs font-bold text-muted-foreground">VENTA Final</p>
-                  <p className="text-5xl font-extrabold text-[#58CC02]">{log.ventaTarget ?? 0}</p>
+                  <p className="text-5xl font-extrabold text-[var(--brand-green)]">
+                    {log.ventaTarget ?? 0}
+                  </p>
                   <p className="text-xs font-bold text-muted-foreground">kcal/dia</p>
                 </div>
               </div>
@@ -159,7 +161,7 @@ export function MetabolicDashboard({ selectedDate }: Props) {
               {Array.isArray(activities) && activities.length > 0 && (
                 <div className="border-t-2 border-muted pt-4">
                   <h4 className="text-sm font-extrabold mb-2 flex items-center gap-1">
-                    <Activity className="w-4 h-4 text-[#FF9600]" /> Atividades Físicas
+                    <Activity className="w-4 h-4 text-[var(--accent)]" /> Atividades Físicas
                   </h4>
                   <div className="space-y-1">
                     {activities.map((a: any, i: number) => (
@@ -171,7 +173,7 @@ export function MetabolicDashboard({ selectedDate }: Props) {
                         <div className="flex gap-3 text-xs font-bold text-muted-foreground">
                           <span>MET: {a.met_value || a.met || '—'}</span>
                           <span>{a.duration_min || a.duration || 0}min</span>
-                          <span className="text-[#FF9600]">{a.energy_kcal || 0} kcal</span>
+                          <span className="text-[var(--accent)]">{a.energy_kcal || 0} kcal</span>
                         </div>
                       </div>
                     ))}

@@ -2,9 +2,9 @@ import { PieChart, Pie, Cell } from 'recharts'
 import { ChartContainer, type ChartConfig } from '@/components/ui/chart'
 
 const chartConfig = {
-  carbs: { label: 'Carb', color: '#FFC800' },
-  protein: { label: 'Prot', color: '#FF4B4B' },
-  fat: { label: 'Gord', color: '#1CB0F6' },
+  carbs: { label: 'Carb', color: 'var(--brand-amber)' },
+  protein: { label: 'Prot', color: 'var(--brand-red)' },
+  fat: { label: 'Gord', color: 'var(--brand-blue)' },
 } satisfies ChartConfig
 
 interface Props {
@@ -16,9 +16,9 @@ interface Props {
 
 export function MacroPieChart({ carbsG, proteinG, fatG, size = 72 }: Props) {
   const data = [
-    { name: 'Carb', value: Math.max(carbsG, 0), fill: '#FFC800' },
-    { name: 'Prot', value: Math.max(proteinG, 0), fill: '#FF4B4B' },
-    { name: 'Gord', value: Math.max(fatG, 0), fill: '#1CB0F6' },
+    { name: 'Carb', value: Math.max(carbsG, 0), fill: 'var(--brand-amber)' },
+    { name: 'Prot', value: Math.max(proteinG, 0), fill: 'var(--brand-red)' },
+    { name: 'Gord', value: Math.max(fatG, 0), fill: 'var(--brand-blue)' },
   ].filter((d) => d.value > 0)
 
   const total = data.reduce((s, d) => s + d.value, 0)

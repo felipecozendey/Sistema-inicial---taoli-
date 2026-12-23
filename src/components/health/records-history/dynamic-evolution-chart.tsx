@@ -57,7 +57,7 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
 
   if (!selectedMetrics.length) {
     return (
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col items-center justify-center text-center py-10">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col items-center justify-center text-center py-10">
         <AlertCircle className="w-10 h-10 text-muted-foreground/50 mb-2" />
         <p className="text-sm font-extrabold text-foreground">Nenhuma métrica selecionada</p>
         <p className="text-xs text-muted-foreground max-w-sm mt-1">
@@ -69,9 +69,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
 
   if (!hasPlotData) {
     return (
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col items-center justify-center text-center py-10">
-        <div className="w-12 h-12 rounded-2xl bg-[#1CB0F6]/10 flex items-center justify-center mb-3">
-          <Droplets className="w-6 h-6 text-[#1CB0F6]" />
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col items-center justify-center text-center py-10">
+        <div className="w-12 h-12 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] flex items-center justify-center mb-3">
+          <Droplets className="w-6 h-6 text-[var(--brand-blue)]" />
         </div>
         <p className="text-sm font-extrabold text-foreground">Sem dados suficientes no período</p>
         <p className="text-xs text-muted-foreground max-w-sm mt-1">
@@ -87,7 +87,7 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
   const hasScaleMetrics = showUrine || showDigestion
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-5 shadow-sm space-y-3">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-5 shadow-sm space-y-3">
       <div className="flex items-center justify-between pb-1">
         <div className="flex items-center gap-2">
           <span className="text-lg">📈</span>
@@ -142,9 +142,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="heartRate"
                 name="Freq. Cardíaca (bpm)"
-                stroke="#FF4B4B"
+                stroke="var(--brand-red)"
                 strokeWidth={2.5}
-                dot={{ fill: '#FF4B4B', r: 3.5 }}
+                dot={{ fill: 'var(--brand-red)', r: 3.5 }}
                 activeDot={{ r: 5.5 }}
                 connectNulls
               />
@@ -157,9 +157,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="systolic"
                 name="PA Sistólica (mmHg)"
-                stroke="#0E8FCC"
+                stroke="var(--brand-blue)"
                 strokeWidth={2}
-                dot={{ fill: '#0E8FCC', r: 3 }}
+                dot={{ fill: 'var(--brand-blue)', r: 3 }}
                 activeDot={{ r: 5 }}
                 connectNulls
               />
@@ -172,10 +172,10 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="diastolic"
                 name="PA Diastólica (mmHg)"
-                stroke="#0A6A99"
+                stroke="color-mix(in srgb, var(--brand-blue) 70%, black)"
                 strokeWidth={1.5}
                 strokeDasharray="4 4"
-                dot={{ fill: '#0A6A99', r: 2.5 }}
+                dot={{ fill: 'color-mix(in srgb, var(--brand-blue) 70%, black)', r: 2.5 }}
                 activeDot={{ r: 4.5 }}
                 connectNulls
               />
@@ -188,10 +188,10 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="glucose"
                 name="Glicose (mg/dL)"
-                stroke="#CE82FF"
+                stroke="var(--brand-purple)"
                 strokeWidth={2}
                 strokeDasharray="3 3"
-                dot={{ fill: '#CE82FF', r: 3 }}
+                dot={{ fill: 'var(--brand-purple)', r: 3 }}
                 activeDot={{ r: 5 }}
                 connectNulls
               />
@@ -204,9 +204,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="weight"
                 name="Peso (kg)"
-                stroke="#58CC02"
+                stroke="var(--brand-green)"
                 strokeWidth={3}
-                dot={{ fill: '#58CC02', r: 4 }}
+                dot={{ fill: 'var(--brand-green)', r: 4 }}
                 activeDot={{ r: 6 }}
                 connectNulls
               />
@@ -219,9 +219,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="height"
                 name="Altura (cm)"
-                stroke="#1CB0F6"
+                stroke="var(--brand-blue)"
                 strokeWidth={2}
-                dot={{ fill: '#1CB0F6', r: 3 }}
+                dot={{ fill: 'var(--brand-blue)', r: 3 }}
                 activeDot={{ r: 5 }}
                 connectNulls
               />
@@ -234,9 +234,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="hydration"
                 name="Hidratação (ml)"
-                stroke="#1CB0F6"
+                stroke="var(--brand-blue)"
                 strokeWidth={3}
-                dot={{ fill: '#1CB0F6', r: 4 }}
+                dot={{ fill: 'var(--brand-blue)', r: 4 }}
                 activeDot={{ r: 6 }}
                 connectNulls
               />
@@ -249,10 +249,10 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="urineColor"
                 name="Urina (Escala 1-6)"
-                stroke="#FFC800"
+                stroke="var(--brand-amber)"
                 strokeWidth={2.5}
                 strokeDasharray="4 4"
-                dot={{ fill: '#FFC800', r: 4 }}
+                dot={{ fill: 'var(--brand-amber)', r: 4 }}
                 activeDot={{ r: 6 }}
                 connectNulls
               />
@@ -265,9 +265,9 @@ export function DynamicEvolutionChart({ data, selectedMetrics }: DynamicEvolutio
                 type="monotone"
                 dataKey="bristolType"
                 name="Digestão (Bristol 1-7)"
-                stroke="#FF9600"
+                stroke="var(--accent)"
                 strokeWidth={2.5}
-                dot={{ fill: '#FF9600', r: 4 }}
+                dot={{ fill: 'var(--accent)', r: 4 }}
                 activeDot={{ r: 6 }}
                 connectNulls
               />
@@ -285,7 +285,7 @@ function CustomHealthTooltip({ active, payload, label }: any) {
   const point: UnifiedChartPoint | undefined = payload[0]?.payload
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-3 shadow-xl text-xs space-y-2 min-w-[200px]">
+    <div className="bg-card border-2 border-b-4 border-border rounded-2xl p-3 shadow-xl text-xs space-y-2 min-w-[200px]">
       <p className="font-black text-foreground border-b border-muted pb-1">{label}</p>
       <div className="space-y-1.5">
         {payload.map((item: any) => {

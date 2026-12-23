@@ -65,12 +65,12 @@ export function MetabolicActivityList({ activities, onChange, weight }: Props) {
             <span className="text-xs font-bold text-center text-muted-foreground">
               {a.frequency}
             </span>
-            <span className="text-xs font-extrabold text-center text-[#FF9600]">{kcal}</span>
+            <span className="text-xs font-extrabold text-center text-[var(--accent)]">{kcal}</span>
             <button
               onClick={() => onChange(activities.filter((x) => x.id !== a.id))}
-              className="w-7 h-7 rounded-lg bg-[#FF4B4B]/10 flex items-center justify-center hover:bg-[#FF4B4B]/20 transition-colors"
+              className="w-7 h-7 rounded-lg bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] flex items-center justify-center hover:bg-[color-mix(in_srgb,var(--brand-red)_20%,transparent)] transition-colors"
             >
-              <Trash2 className="w-3 h-3 text-[#FF4B4B]" />
+              <Trash2 className="w-3 h-3 text-[var(--brand-red)]" />
             </button>
           </div>
         )
@@ -105,7 +105,7 @@ export function MetabolicActivityList({ activities, onChange, weight }: Props) {
         />
         <button
           onClick={add}
-          className="w-9 h-9 rounded-lg bg-[#1CB0F6] flex items-center justify-center hover:bg-[#1CB0F6]/80 transition-colors"
+          className="w-9 h-9 rounded-lg bg-[var(--brand-blue)] flex items-center justify-center hover:bg-[color-mix(in_srgb,var(--brand-blue)_80%,transparent)] transition-colors"
         >
           <Plus className="w-4 h-4 text-white" strokeWidth={3} />
         </button>

@@ -104,10 +104,10 @@ export function MindClinicalReport() {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+        <div className="lg:col-span-2 bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
-              <TrendingUp className="w-5 h-5 text-[#CE82FF]" />
+            <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
+              <TrendingUp className="w-5 h-5 text-[var(--brand-purple)]" />
             </div>
             <h3 className="text-lg font-extrabold">Médias de Humor & Performance</h3>
           </div>
@@ -153,7 +153,7 @@ export function MindClinicalReport() {
                   'flex items-center gap-1.5 px-4 py-2.5 rounded-xl border-2 border-b-4 text-sm font-bold transition-all active:translate-y-0.5 active:border-b-2',
                   activeMetrics[m.key]
                     ? 'text-white'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:bg-muted/50',
+                    : 'border-border text-muted-foreground hover:bg-muted/50',
                 )}
                 style={
                   activeMetrics[m.key]
@@ -218,10 +218,10 @@ export function MindClinicalReport() {
           )}
         </div>
 
-        <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+        <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
           <div className="flex items-center gap-2 mb-4">
-            <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
-              <BookOpen className="w-5 h-5 text-[#CE82FF]" />
+            <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
+              <BookOpen className="w-5 h-5 text-[var(--brand-purple)]" />
             </div>
             <h3 className="text-lg font-extrabold">📝 Linha do Tempo: Vivências e Desabafos</h3>
           </div>
@@ -285,7 +285,7 @@ export function MindClinicalReport() {
 
       <button
         onClick={() => window.print()}
-        className="w-full py-3.5 rounded-2xl bg-[#1CB0F6] text-white font-extrabold border-b-4 border-[#0E8FC7] active:translate-y-1 active:border-b-0 transition-all duration-150 print:hidden"
+        className="w-full py-3.5 rounded-2xl bg-[var(--brand-blue)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 print:hidden"
       >
         📄 Gerar Relatório para Impressão / PDF
       </button>

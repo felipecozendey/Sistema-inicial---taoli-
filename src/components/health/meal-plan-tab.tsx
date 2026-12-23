@@ -86,14 +86,14 @@ export function MealPlanTab() {
       <div className="flex gap-2">
         <button
           onClick={() => setMealModalOpen(true)}
-          className="flex-1 py-5 rounded-3xl bg-[#1CB0F6] hover:bg-[#1A9BE0] text-white font-extrabold text-base border-b-4 border-[#1890D0] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
+          className="flex-1 py-5 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold text-base border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
         >
           <Plus className="w-5 h-5" strokeWidth={3} /> Nova Refeição
         </button>
         {dietPlans.length === 0 && (
           <button
             onClick={() => loadModelDietPlans()}
-            className="py-5 px-4 rounded-3xl bg-[#58CC02] hover:bg-[#46B302] text-white font-extrabold text-sm border-b-4 border-[#46A602] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-1.5"
+            className="py-5 px-4 rounded-3xl bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-1.5"
           >
             <Sparkles className="w-4 h-4" /> Carregar Modelo
           </button>
@@ -101,7 +101,7 @@ export function MealPlanTab() {
       </div>
 
       {sortedPlans.length === 0 ? (
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-10 text-center space-y-3">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-10 text-center space-y-3">
           <span className="text-4xl block">🥗</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma refeição cadastrada no seu plano alimentar.
@@ -120,7 +120,7 @@ export function MealPlanTab() {
               <AccordionItem
                 key={plan.id}
                 value={plan.id}
-                className="border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl px-5 overflow-hidden bg-card"
+                className="border-2 border-b-4 border-border rounded-3xl px-5 overflow-hidden bg-card"
               >
                 <div className="flex items-center justify-between w-full">
                   <AccordionTrigger className="hover:no-underline flex-1 py-4">
@@ -141,7 +141,7 @@ export function MealPlanTab() {
                           <span className="text-xs font-bold text-muted-foreground">
                             {plan.time || 'Sem horário'}
                           </span>
-                          <span className="text-xs font-extrabold text-[#FF4B4B]">
+                          <span className="text-xs font-extrabold text-[var(--brand-red)]">
                             {Math.round(cals)} kcal
                           </span>
                         </div>
@@ -172,7 +172,7 @@ export function MealPlanTab() {
                     </button>
                     <button
                       onClick={(e) => handleStartEditPlan(e, plan)}
-                      className="p-1.5 rounded-lg hover:bg-[#1CB0F6]/10 text-[#1CB0F6] transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] transition-colors"
                       title="Editar nome e horário"
                     >
                       <Pencil className="w-3.5 h-3.5" />
@@ -183,13 +183,16 @@ export function MealPlanTab() {
                 <AccordionContent className="space-y-3 pt-2">
                   <div className="flex items-center justify-center gap-4 bg-muted/30 rounded-2xl py-2">
                     <span className="text-xs font-extrabold">
-                      <span className="text-[#FFC800]">●</span> Carb {Math.round(macros.carbsG)}g
+                      <span className="text-[var(--brand-amber)]">●</span> Carb{' '}
+                      {Math.round(macros.carbsG)}g
                     </span>
                     <span className="text-xs font-extrabold">
-                      <span className="text-[#FF4B4B]">●</span> Prot {Math.round(macros.proteinG)}g
+                      <span className="text-[var(--brand-red)]">●</span> Prot{' '}
+                      {Math.round(macros.proteinG)}g
                     </span>
                     <span className="text-xs font-extrabold">
-                      <span className="text-[#1CB0F6]">●</span> Gord {Math.round(macros.fatG)}g
+                      <span className="text-[var(--brand-blue)]">●</span> Gord{' '}
+                      {Math.round(macros.fatG)}g
                     </span>
                   </div>
                   {plan.items.map((item) => (
@@ -202,27 +205,27 @@ export function MealPlanTab() {
                         <p className="text-xs font-bold text-muted-foreground">{item.quantity}</p>
                       </div>
                       <div className="flex gap-1.5 shrink-0">
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FFC800]/15 text-[#FFC800]">
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)] text-[var(--brand-amber)]">
                           {item.carbsG}g
                         </span>
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#FF4B4B]/15 text-[#FF4B4B]">
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--brand-red)_15%,transparent)] text-[var(--brand-red)]">
                           {item.proteinG}g
                         </span>
-                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#1CB0F6]/15 text-[#1CB0F6]">
+                        <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)]">
                           {item.fatG}g
                         </span>
                       </div>
                       <button
                         onClick={() => setEditItem({ planId: plan.id, item })}
-                        className="p-1.5 rounded-lg hover:bg-[#1CB0F6]/10 transition-colors shrink-0"
+                        className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] transition-colors shrink-0"
                       >
-                        <Pencil className="w-4 h-4 text-[#1CB0F6]" />
+                        <Pencil className="w-4 h-4 text-[var(--brand-blue)]" />
                       </button>
                       <button
                         onClick={() => deleteDietPlanItem(plan.id, item.id)}
-                        className="p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 transition-colors shrink-0"
+                        className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors shrink-0"
                       >
-                        <Trash2 className="w-4 h-4 text-[#FF4B4B]" />
+                        <Trash2 className="w-4 h-4 text-[var(--brand-red)]" />
                       </button>
                     </div>
                   ))}
@@ -233,13 +236,13 @@ export function MealPlanTab() {
                   )}
                   <button
                     onClick={() => setFoodModalPlanId(plan.id)}
-                    className="w-full py-3 rounded-2xl bg-[#58CC02]/10 hover:bg-[#58CC02]/20 text-[#58CC02] font-extrabold border-2 border-b-4 border-[#58CC02]/30 active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
+                    className="w-full py-3 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-extrabold border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] active:translate-y-1 active:border-b-0 transition-all duration-150 flex items-center justify-center gap-2"
                   >
                     <Plus className="w-4 h-4" strokeWidth={3} /> Adicionar Alimento
                   </button>
                   <button
                     onClick={() => deleteDietPlan(plan.id)}
-                    className="w-full py-2 rounded-xl text-[#FF4B4B] font-bold text-xs hover:bg-[#FF4B4B]/10 transition-colors flex items-center justify-center gap-1"
+                    className="w-full py-2 rounded-xl text-[var(--brand-red)] font-bold text-xs hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors flex items-center justify-center gap-1"
                   >
                     <Trash2 className="w-3 h-3" /> Excluir Refeição
                   </button>
@@ -277,7 +280,7 @@ export function MealPlanTab() {
             </div>
             <Button
               onClick={handleSavePlanEdit}
-              className="w-full py-5 rounded-3xl bg-[#1CB0F6] hover:bg-[#1A9BE0] text-white font-extrabold border-b-4 border-[#1890D0] active:translate-y-1 active:border-b-0 transition-all duration-150"
+              className="w-full py-5 rounded-3xl bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
             >
               Salvar Alterações
             </Button>

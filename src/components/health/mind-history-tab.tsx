@@ -16,11 +16,11 @@ type HistoryRecord = {
 type DialogState = { title: string; content: string; isHtml?: boolean } | null
 
 const SCORE_META: Record<string, { label: string; color: string }> = {
-  mood: { label: 'Humor', color: '#CE82FF' },
-  stress: { label: 'Estresse', color: '#FF9600' },
-  anxiety: { label: 'Ansiedade', color: '#FF4B4B' },
-  sleep: { label: 'Sono', color: '#8B5CF6' },
-  sadness: { label: 'Tristeza', color: '#1CB0F6' },
+  mood: { label: 'Humor', color: 'var(--brand-purple)' },
+  stress: { label: 'Estresse', color: 'var(--accent)' },
+  anxiety: { label: 'Ansiedade', color: 'var(--brand-red)' },
+  sleep: { label: 'Sono', color: 'var(--brand-blue)' },
+  sadness: { label: 'Tristeza', color: 'var(--brand-blue)' },
 }
 
 const ITEMS_PER_PAGE = 5
@@ -98,7 +98,7 @@ export function MindHistoryTab() {
     <div className="space-y-4">
       <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
         <PopoverTrigger asChild>
-          <button className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
+          <button className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-b-4 border-border bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
             <CalendarIcon className="w-4 h-4" strokeWidth={2.5} />
             {selectedDate ? selectedDate.toLocaleDateString('pt-BR') : 'Todas as datas'}
           </button>
@@ -119,7 +119,7 @@ export function MindHistoryTab() {
                 setSelectedDate(undefined)
                 setCalendarOpen(false)
               }}
-              className="w-full py-2 text-sm font-bold text-[#FF4B4B] hover:bg-[#FF4B4B]/10 transition-colors rounded-b-2xl"
+              className="w-full py-2 text-sm font-bold text-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors rounded-b-2xl"
             >
               Limpar filtro
             </button>
@@ -128,7 +128,7 @@ export function MindHistoryTab() {
       </Popover>
 
       {paginatedRecords.length === 0 ? (
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-10 text-center">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-10 text-center">
           <span className="text-4xl block mb-3">📋</span>
           <p className="text-sm font-bold text-muted-foreground">Nenhum registro encontrado.</p>
         </div>
@@ -137,7 +137,7 @@ export function MindHistoryTab() {
           {paginatedRecords.map((rec) => (
             <div
               key={rec.date}
-              className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-4 shadow-sm"
+              className="bg-card border-2 border-b-4 border-border rounded-3xl p-4 shadow-sm"
             >
               <p className="font-extrabold text-sm mb-2">{fmtDate(rec.date)}</p>
               {rec.mentalLog && (
@@ -152,7 +152,7 @@ export function MindHistoryTab() {
                         content: rec.mentalLog!.mentalTriggers,
                       })
                     }
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FF9600]/10 text-[#FF9600] text-xs font-bold border border-[#FF9600]/20 hover:bg-[#FF9600]/20 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--accent)_10%,transparent)] text-[var(--accent)] text-xs font-bold border border-[color-mix(in_srgb,var(--accent)_20%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_20%,transparent)] transition-colors"
                   >
                     <FileText className="w-3.5 h-3.5" /> Notas
                   </button>
@@ -166,7 +166,7 @@ export function MindHistoryTab() {
                         isHtml: true,
                       })
                     }
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#58CC02]/10 text-[#58CC02] text-xs font-bold border border-[#58CC02]/20 hover:bg-[#58CC02]/20 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] text-xs font-bold border border-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] transition-colors"
                   >
                     <BookOpen className="w-3.5 h-3.5" /> Diário
                   </button>
@@ -181,7 +181,7 @@ export function MindHistoryTab() {
                           .join('\n\n'),
                       })
                     }
-                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#1CB0F6]/10 text-[#1CB0F6] text-xs font-bold border border-[#1CB0F6]/20 hover:bg-[#1CB0F6]/20 transition-colors"
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] text-xs font-bold border border-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] transition-colors"
                   >
                     <Zap className="w-3.5 h-3.5" /> Eventos ({rec.events.length})
                   </button>
@@ -199,8 +199,8 @@ export function MindHistoryTab() {
           className={cn(
             'flex items-center gap-1 px-4 py-2 rounded-xl border-2 border-b-4 font-bold text-sm transition-all active:translate-y-0.5',
             currentPage === 1
-              ? 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground/50 cursor-not-allowed'
-              : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/50',
+              ? 'border-border text-muted-foreground/50 cursor-not-allowed'
+              : 'border-border hover:bg-muted/50',
           )}
         >
           <ChevronLeft className="w-4 h-4" strokeWidth={2.5} /> Anterior
@@ -214,8 +214,8 @@ export function MindHistoryTab() {
           className={cn(
             'flex items-center gap-1 px-4 py-2 rounded-xl border-2 border-b-4 font-bold text-sm transition-all active:translate-y-0.5',
             currentPage === totalPages
-              ? 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground/50 cursor-not-allowed'
-              : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/50',
+              ? 'border-border text-muted-foreground/50 cursor-not-allowed'
+              : 'border-border hover:bg-muted/50',
           )}
         >
           Próxima <ChevronRight className="w-4 h-4" strokeWidth={2.5} />

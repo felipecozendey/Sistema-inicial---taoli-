@@ -47,10 +47,10 @@ export function MindEmotionalJournal() {
   })
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm space-y-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm space-y-4">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="w-10 h-10 rounded-2xl bg-[#58CC02]/15 flex items-center justify-center">
+          <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] flex items-center justify-center">
             <span className="text-xl">📖</span>
           </div>
           <div>
@@ -60,7 +60,7 @@ export function MindEmotionalJournal() {
         </div>
         <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
           <PopoverTrigger asChild>
-            <button className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
+            <button className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-b-4 border-border bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
               <CalendarIcon className="w-4 h-4" strokeWidth={2.5} />
               <span className="hidden sm:inline">Data</span>
             </button>
@@ -93,7 +93,7 @@ export function MindEmotionalJournal() {
       <button
         onClick={handleSave}
         disabled={saving}
-        className="w-full py-3.5 rounded-2xl bg-[#58CC02] text-white font-extrabold border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150 disabled:opacity-60"
+        className="w-full py-3.5 rounded-2xl bg-[var(--brand-green)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 disabled:opacity-60"
       >
         {saving ? 'Salvando...' : '💾 Gravar Diário'}
       </button>

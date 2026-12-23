@@ -38,7 +38,7 @@ function MetricSlider({
                 'py-2.5 rounded-xl border-2 border-b-4 text-[10px] font-bold transition-all duration-150 active:translate-y-0.5 active:border-b-2',
                 value === n
                   ? 'text-white'
-                  : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:bg-muted/50',
+                  : 'border-border text-muted-foreground hover:bg-muted/50',
               )}
               style={
                 value === n
@@ -103,10 +103,10 @@ export function MindDailyAssessment() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm space-y-5">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm space-y-5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
               <span className="text-xl">🧠</span>
             </div>
             <div>
@@ -116,7 +116,7 @@ export function MindDailyAssessment() {
           </div>
           <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
             <PopoverTrigger asChild>
-              <button className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
+              <button className="flex items-center gap-2 px-3 py-2 rounded-xl border-2 border-b-4 border-border bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
                 <CalendarIcon className="w-4 h-4" strokeWidth={2.5} />
                 <span className="hidden sm:inline">{dateLabel}</span>
               </button>
@@ -137,7 +137,7 @@ export function MindDailyAssessment() {
           </Popover>
         </div>
 
-        <p className="text-xs font-bold text-[#CE82FF]">Avaliando o dia: {dateLabel}</p>
+        <p className="text-xs font-bold text-[var(--brand-purple)]">Avaliando o dia: {dateLabel}</p>
 
         <div className="space-y-2">
           <label className="text-sm font-bold">Humor</label>
@@ -148,14 +148,12 @@ export function MindDailyAssessment() {
                 onClick={() => setMood(m.level)}
                 className={cn(
                   'flex flex-col items-center gap-1 py-2.5 rounded-xl border-2 border-b-4 transition-all duration-150 active:translate-y-0.5 active:border-b-2',
-                  mood === m.level
-                    ? 'scale-105'
-                    : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/30',
+                  mood === m.level ? 'scale-105' : 'border-border hover:bg-muted/30',
                 )}
                 style={
                   mood === m.level
                     ? {
-                        backgroundColor: `${m.color}20`,
+                        backgroundColor: `color-mix(in srgb, ${m.color} 12%, transparent)`,
                         borderColor: m.color,
                         borderBottomColor: m.color,
                       }
@@ -215,7 +213,7 @@ export function MindDailyAssessment() {
 
         <button
           onClick={handleSave}
-          className="w-full py-3.5 rounded-2xl bg-[#CE82FF] text-white font-extrabold border-b-4 border-[#A855F7] active:translate-y-1 active:border-b-0 transition-all duration-150"
+          className="w-full py-3.5 rounded-2xl bg-[var(--brand-purple)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-purple)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150"
         >
           💾 Registrar Avaliação
         </button>

@@ -56,10 +56,10 @@ export function MindTimeline() {
 
   return (
     <div className="space-y-4">
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
-            <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
               <span className="text-xl">🌀</span>
             </div>
             <div>
@@ -69,7 +69,7 @@ export function MindTimeline() {
           </div>
           <Popover open={calendarOpen} onOpenChange={setCalendarOpen}>
             <PopoverTrigger asChild>
-              <button className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
+              <button className="flex items-center gap-2 px-4 py-2.5 rounded-2xl border-2 border-b-4 border-border bg-card font-bold text-sm hover:bg-muted/50 transition-colors">
                 <CalendarIcon className="w-4 h-4" strokeWidth={2.5} />
                 {selectedDate ? selectedDate.toLocaleDateString('pt-BR') : 'Todas as datas'}
               </button>
@@ -90,7 +90,7 @@ export function MindTimeline() {
                     setSelectedDate(undefined)
                     setCalendarOpen(false)
                   }}
-                  className="w-full py-2 text-sm font-bold text-[#FF4B4B] hover:bg-[#FF4B4B]/10 transition-colors rounded-b-2xl"
+                  className="w-full py-2 text-sm font-bold text-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors rounded-b-2xl"
                 >
                   Limpar filtro
                 </button>
@@ -107,18 +107,15 @@ export function MindTimeline() {
         ) : (
           <div className="space-y-3">
             {filteredItems.map((item) => (
-              <div
-                key={item.id}
-                className="bg-muted/30 rounded-2xl p-4 border-2 border-[#E5E5E5] dark:border-[#3B4A55]"
-              >
+              <div key={item.id} className="bg-muted/30 rounded-2xl p-4 border-2 border-border">
                 <div className="flex items-center justify-between mb-2">
                   <div className="flex items-center gap-2">
                     {item.type === 'journal' ? (
-                      <span className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#58CC02]/10 text-[#58CC02] text-[10px] font-bold">
+                      <span className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)] text-[10px] font-bold">
                         <BookOpen className="w-3 h-3" /> Diário
                       </span>
                     ) : (
-                      <span className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#1CB0F6]/10 text-[#1CB0F6] text-[10px] font-bold">
+                      <span className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] text-[10px] font-bold">
                         <Zap className="w-3 h-3" /> Evento
                       </span>
                     )}
@@ -129,7 +126,7 @@ export function MindTimeline() {
                   {item.type === 'event' && (
                     <button
                       onClick={() => deleteMindEvent(item.id)}
-                      className="p-1 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors"
+                      className="p-1 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
                     </button>

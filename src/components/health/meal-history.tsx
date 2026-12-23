@@ -7,9 +7,21 @@ import { NewMealModal } from '@/components/health/new-meal-modal'
 import type { MealLog } from '@/stores/store-data'
 
 const ADHERENCE_STYLES: Record<string, { bg: string; text: string; label: string }> = {
-  perfect: { bg: 'bg-[#58CC02]/10', text: 'text-[#58CC02]', label: 'No Plano' },
-  adapted: { bg: 'bg-[#FFC800]/10', text: 'text-[#FFC800]', label: 'Adaptado' },
-  cheat: { bg: 'bg-[#FF4B4B]/10', text: 'text-[#FF4B4B]', label: 'Livre' },
+  perfect: {
+    bg: 'bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]',
+    text: 'text-[var(--brand-green)]',
+    label: 'No Plano',
+  },
+  adapted: {
+    bg: 'bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)]',
+    text: 'text-[var(--brand-amber)]',
+    label: 'Adaptado',
+  },
+  cheat: {
+    bg: 'bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)]',
+    text: 'text-[var(--brand-red)]',
+    label: 'Livre',
+  },
 }
 
 const MEAL_EMOJIS: Record<string, string> = {
@@ -171,8 +183,8 @@ export function MealHistory() {
             className={cn(
               'px-4 py-2 rounded-2xl text-xs font-bold whitespace-nowrap border-2 border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-2',
               filter === f.value
-                ? 'bg-[#1CB0F6] text-white border-[#1890D0]'
-                : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground bg-card',
+                ? 'bg-[var(--brand-blue)] text-white border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]'
+                : 'border-border text-muted-foreground bg-card',
             )}
           >
             {f.label}
@@ -195,8 +207,8 @@ export function MealHistory() {
             className={cn(
               'px-3 py-1.5 rounded-xl font-bold whitespace-nowrap border transition-all duration-150',
               period === p.value
-                ? 'bg-[#58CC02] text-white border-[#58CC02]'
-                : 'border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground bg-card hover:bg-muted/40',
+                ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                : 'border-border text-muted-foreground bg-card hover:bg-muted/40',
             )}
           >
             {p.label}
@@ -205,7 +217,7 @@ export function MealHistory() {
       </div>
 
       {filteredLogs.length === 0 ? (
-        <div className="bg-card border-2 border-dashed border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-10 text-center">
+        <div className="bg-card border-2 border-dashed border-border rounded-3xl p-10 text-center">
           <span className="text-4xl block mb-3">🍽️</span>
           <p className="text-sm font-bold text-muted-foreground">
             Nenhuma refeição encontrada no filtro selecionado.
@@ -225,10 +237,10 @@ export function MealHistory() {
                   return (
                     <div
                       key={log.id}
-                      className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-2xl p-4 shadow-sm"
+                      className="bg-card border-2 border-b-4 border-border rounded-2xl p-4 shadow-sm"
                     >
                       <div className="flex items-start gap-3">
-                        <div className="w-14 h-14 rounded-full overflow-hidden bg-[#1CB0F6]/10 flex items-center justify-center text-2xl shrink-0">
+                        <div className="w-14 h-14 rounded-full overflow-hidden bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] flex items-center justify-center text-2xl shrink-0">
                           {log.photoUrl ? (
                             <img
                               src={log.photoUrl}
@@ -256,7 +268,7 @@ export function MealHistory() {
                             <div className="flex items-center gap-1 shrink-0">
                               <button
                                 onClick={() => handleEdit(log)}
-                                className="p-1.5 rounded-xl text-[#1CB0F6] hover:bg-[#1CB0F6]/10 transition-colors duration-150"
+                                className="p-1.5 rounded-xl text-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] transition-colors duration-150"
                                 title="Editar refeição"
                               >
                                 <Pencil className="w-4 h-4" />
@@ -264,7 +276,7 @@ export function MealHistory() {
                               <button
                                 onClick={() => handleDelete(log.id)}
                                 disabled={deletingId === log.id}
-                                className="p-1.5 rounded-xl text-[#FF4B4B] hover:bg-[#FF4B4B]/10 transition-colors duration-150 disabled:opacity-50"
+                                className="p-1.5 rounded-xl text-[var(--brand-red)] hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] transition-colors duration-150 disabled:opacity-50"
                                 title="Excluir refeição"
                               >
                                 {deletingId === log.id ? (
@@ -317,7 +329,7 @@ export function MealHistory() {
                 size="sm"
                 disabled={currentPage === 0}
                 onClick={() => setPage((p) => Math.max(0, p - 1))}
-                className="rounded-2xl font-extrabold border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] active:translate-y-1 active:border-b-2 disabled:opacity-40"
+                className="rounded-2xl font-extrabold border-2 border-b-4 border-border active:translate-y-1 active:border-b-2 disabled:opacity-40"
               >
                 <ChevronLeft className="w-4 h-4 mr-1" /> Anterior
               </Button>
@@ -326,7 +338,7 @@ export function MealHistory() {
                 size="sm"
                 disabled={currentPage >= totalPages - 1}
                 onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
-                className="rounded-2xl font-extrabold border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] active:translate-y-1 active:border-b-2 disabled:opacity-40"
+                className="rounded-2xl font-extrabold border-2 border-b-4 border-border active:translate-y-1 active:border-b-2 disabled:opacity-40"
               >
                 Próximo <ChevronRight className="w-4 h-4 ml-1" />
               </Button>

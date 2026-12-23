@@ -68,7 +68,7 @@ export function MicroGoalsManagementModal({
                     />
                     <button
                       onClick={handleSaveEdit}
-                      className="p-2 rounded-lg bg-[#58CC02] text-white"
+                      className="p-2 rounded-lg bg-[var(--brand-green)] text-white"
                     >
                       <Check className="w-4 h-4" strokeWidth={3} />
                     </button>
@@ -84,7 +84,7 @@ export function MicroGoalsManagementModal({
                       className={cn(
                         'text-xs font-bold px-2 py-0.5 rounded-full',
                         goal.isActive
-                          ? 'text-[#58CC02] bg-[#58CC02]/10'
+                          ? 'text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]'
                           : 'text-muted-foreground bg-muted',
                       )}
                     >
@@ -94,7 +94,7 @@ export function MicroGoalsManagementModal({
                       onClick={() =>
                         updateNutritionMicroGoal(goal.id, { isActive: !goal.isActive })
                       }
-                      className="text-xs font-bold text-[#1CB0F6] hover:underline px-1"
+                      className="text-xs font-bold text-[var(--brand-blue)] hover:underline px-1"
                     >
                       {goal.isActive ? 'Desativar' : 'Ativar'}
                     </button>
@@ -109,7 +109,7 @@ export function MicroGoalsManagementModal({
                     </button>
                     <button
                       onClick={() => deleteNutritionMicroGoal(goal.id)}
-                      className="p-1.5 rounded-lg hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] transition-colors"
+                      className="p-1.5 rounded-lg hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] transition-colors"
                     >
                       <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
                     </button>

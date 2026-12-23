@@ -85,8 +85,8 @@ export function DateRangeFilter({
         className={cn(
           'px-3.5 py-1.5 rounded-3xl font-extrabold text-xs transition-all duration-150 select-none border-2 border-b-4',
           activePreset === 'all'
-            ? 'bg-[#1CB0F6] border-[#0E8FCC] text-white shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:border-[#1CB0F6]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? 'bg-[var(--brand-blue)] edge-secondary text-white shadow-sm active:translate-y-1 active:border-b-0'
+            : 'bg-card border-border text-muted-foreground hover:border-[color-mix(in_srgb,var(--brand-blue)_50%,transparent)] hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         Tudo
@@ -98,8 +98,8 @@ export function DateRangeFilter({
         className={cn(
           'px-3.5 py-1.5 rounded-3xl font-extrabold text-xs transition-all duration-150 select-none border-2 border-b-4',
           activePreset === 'today'
-            ? 'bg-[#58CC02] border-[#46A302] text-white shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:border-[#58CC02]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? 'bg-[var(--brand-green)] edge-primary text-white shadow-sm active:translate-y-1 active:border-b-0'
+            : 'bg-card border-border text-muted-foreground hover:border-[color-mix(in_srgb,var(--brand-green)_50%,transparent)] hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         Hoje
@@ -111,8 +111,8 @@ export function DateRangeFilter({
         className={cn(
           'px-3.5 py-1.5 rounded-3xl font-extrabold text-xs transition-all duration-150 select-none border-2 border-b-4',
           activePreset === '7days'
-            ? 'bg-[#CE82FF] border-[#9B54BA] text-white shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:border-[#CE82FF]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? 'bg-[var(--brand-purple)] edge-purple text-white shadow-sm active:translate-y-1 active:border-b-0'
+            : 'bg-card border-border text-muted-foreground hover:border-[color-mix(in_srgb,var(--brand-purple)_50%,transparent)] hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         Últimos 7 dias
@@ -124,8 +124,8 @@ export function DateRangeFilter({
         className={cn(
           'px-3.5 py-1.5 rounded-3xl font-extrabold text-xs transition-all duration-150 select-none border-2 border-b-4',
           activePreset === 'thisMonth'
-            ? 'bg-[#FF9600] border-[#CC7A00] text-white shadow-sm active:translate-y-1 active:border-b-0'
-            : 'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:border-[#FF9600]/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+            ? 'bg-[var(--accent)] text-white shadow-sm active:translate-y-1 active:border-b-0'
+            : 'bg-card border-border text-muted-foreground hover:border-[color-mix(in_srgb,var(--accent)_50%,transparent)] hover:text-foreground active:translate-y-0.5 active:border-b-2',
         )}
       >
         Mês Atual
@@ -141,7 +141,7 @@ export function DateRangeFilter({
               'px-3.5 py-1.5 rounded-3xl font-extrabold text-xs transition-all duration-150 flex items-center gap-1.5 select-none border-2 border-b-4',
               activePreset === 'custom'
                 ? 'bg-foreground text-background border-foreground/80 shadow-sm active:translate-y-1 active:border-b-0'
-                : 'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:border-foreground/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
+                : 'bg-card border-border text-muted-foreground hover:border-foreground/50 hover:text-foreground active:translate-y-0.5 active:border-b-2',
             )}
           >
             <CalendarIcon className="w-3.5 h-3.5" strokeWidth={2.5} />
@@ -149,13 +149,13 @@ export function DateRangeFilter({
           </button>
         </PopoverTrigger>
         <PopoverContent
-          className="w-auto p-3 rounded-3xl border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] shadow-xl"
+          className="w-auto p-3 rounded-3xl border-2 border-b-4 border-border shadow-xl"
           align="start"
         >
           <div className="space-y-3">
-            <div className="flex items-center justify-between pb-2 border-b border-[#E5E5E5] dark:border-[#3B4A55]/60">
+            <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-1.5">
-                <CalendarDays className="w-4 h-4 text-[#1CB0F6]" />
+                <CalendarDays className="w-4 h-4 text-[var(--brand-blue)]" />
                 <span className="text-xs font-black uppercase tracking-wider text-muted-foreground">
                   Selecione o Dia ou Período
                 </span>
@@ -168,7 +168,7 @@ export function DateRangeFilter({
                     onPresetChange('all')
                     setPopoverOpen(false)
                   }}
-                  className="text-xs font-bold text-muted-foreground hover:text-[#FF4B4B] flex items-center gap-1 transition-colors"
+                  className="text-xs font-bold text-muted-foreground hover:text-[var(--brand-red)] flex items-center gap-1 transition-colors"
                 >
                   <X className="w-3.5 h-3.5" /> Limpar
                 </button>
