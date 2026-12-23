@@ -116,35 +116,35 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
     if (phase === 'short') {
       return {
         name: 'Pausa Curta',
-        color: '#1CB0F6',
-        borderClass: 'border-[#1899D6]',
-        bgClass: 'bg-[#1CB0F6]',
-        textClass: 'text-[#1CB0F6]',
-        bgSoftClass: 'bg-[#1CB0F6]/10',
-        strokeColor: '#1CB0F6',
+        color: 'var(--brand-blue)',
+        borderClass: 'border-[color-mix(in_srgb,var(--brand-blue)_75%,black)]',
+        bgClass: 'bg-[var(--brand-blue)]',
+        textClass: 'text-[var(--brand-blue)]',
+        bgSoftClass: 'bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]',
+        strokeColor: 'var(--brand-blue)',
         lightBg: 'bg-sky-50 dark:bg-sky-950/20',
       }
     }
     if (phase === 'long') {
       return {
         name: 'Pausa Longa',
-        color: '#FFC800',
-        borderClass: 'border-[#E5B400]',
-        bgClass: 'bg-[#FFC800]',
-        textClass: 'text-[#FFC800]',
-        bgSoftClass: 'bg-[#FFC800]/10',
-        strokeColor: '#FFC800',
+        color: 'var(--brand-amber)',
+        borderClass: 'border-[color-mix(in_srgb,var(--brand-amber)_75%,black)]',
+        bgClass: 'bg-[var(--brand-amber)]',
+        textClass: 'text-[var(--brand-amber)]',
+        bgSoftClass: 'bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)]',
+        strokeColor: 'var(--brand-amber)',
         lightBg: 'bg-amber-50 dark:bg-amber-950/20',
       }
     }
     return {
       name: 'Foco Total',
-      color: '#58CC02',
-      borderClass: 'border-[#46A302]',
-      bgClass: 'bg-[#58CC02]',
-      textClass: 'text-[#58CC02]',
-      bgSoftClass: 'bg-[#58CC02]/10',
-      strokeColor: '#58CC02',
+      color: 'var(--brand-green)',
+      borderClass: 'border-[color-mix(in_srgb,var(--brand-green)_75%,black)]',
+      bgClass: 'bg-[var(--brand-green)]',
+      textClass: 'text-[var(--brand-green)]',
+      bgSoftClass: 'bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)]',
+      strokeColor: 'var(--brand-green)',
       lightBg: 'bg-emerald-50 dark:bg-emerald-950/20',
     }
   }
@@ -261,9 +261,11 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >
-              <Radio className="w-3.5 h-3.5 text-[#58CC02]" />
+              <Radio className="w-3.5 h-3.5 text-[var(--brand-green)]" />
               <span>Ada Focus</span>
-              {adaFocus.enabled && <span className="w-1.5 h-1.5 rounded-full bg-[#58CC02]" />}
+              {adaFocus.enabled && (
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--brand-green)]" />
+              )}
             </button>
             <button
               onClick={() => setActiveTab('settings')}
@@ -313,10 +315,10 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       'flex-1 py-2.5 px-2 rounded-2xl font-black text-xs sm:text-sm transition-all text-center',
                       isActive
                         ? p === 'focus'
-                          ? 'bg-[#58CC02] text-white shadow-md'
+                          ? 'bg-[var(--brand-green)] text-white shadow-md'
                           : p === 'short'
-                            ? 'bg-[#1CB0F6] text-white shadow-md'
-                            : 'bg-[#FFC800] text-black shadow-md'
+                            ? 'bg-[var(--brand-blue)] text-white shadow-md'
+                            : 'bg-[var(--brand-amber)] text-black shadow-md'
                         : 'text-muted-foreground hover:text-foreground',
                     )}
                   >
@@ -347,9 +349,9 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       className={cn(
                         'w-3.5 h-3.5 rounded-full transition-all border-2',
                         isDone
-                          ? 'bg-[#58CC02] border-[#46A302]'
+                          ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
                           : isCurrent
-                            ? 'bg-[#58CC02]/30 border-[#58CC02] scale-125'
+                            ? 'bg-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] border-[var(--brand-green)] scale-125'
                             : 'bg-muted border-border',
                       )}
                     />
@@ -365,11 +367,11 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                   htmlFor="focus-task-select"
                   className="text-xs font-bold text-muted-foreground flex items-center gap-1.5"
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#58CC02]" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[var(--brand-green)]" />
                   <span>Focando em:</span>
                 </label>
                 {currentSelectedTask && (
-                  <span className="text-[11px] font-extrabold text-[#58CC02] bg-[#58CC02]/10 px-2 py-0.5 rounded-md">
+                  <span className="text-[11px] font-extrabold text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] px-2 py-0.5 rounded-md">
                     🍅 {currentTaskSessions} {currentTaskSessions === 1 ? 'sessão' : 'sessões'}
                   </span>
                 )}
@@ -379,7 +381,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                 aria-label="Selecionar tarefa para a sessão de foco"
                 value={selectedTaskId || ''}
                 onChange={(e) => setSelectedTaskId(e.target.value ? e.target.value : null)}
-                className="w-full bg-muted/60 text-foreground font-semibold text-xs sm:text-sm rounded-xl p-2 border border-border focus:outline-none focus:ring-2 focus:ring-[#58CC02]"
+                className="w-full bg-muted/60 text-foreground font-semibold text-xs sm:text-sm rounded-xl p-2 border border-border focus:outline-none focus:ring-2 focus:ring-[var(--brand-green)]"
               >
                 <option value="">(Nenhuma tarefa selecionada — foco livre)</option>
                 {pendingTasks.map((t) => (
@@ -407,7 +409,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                   cx="50%"
                   cy="50%"
                   r={circleRadius}
-                  stroke={phaseTheme.strokeColor}
+                  style={{ stroke: phaseTheme.strokeColor }}
                   strokeWidth="14"
                   strokeDasharray={circleCircumference}
                   strokeDashoffset={strokeDashoffset}
@@ -457,8 +459,8 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                 className={cn(
                   'flex-1 py-3.5 sm:py-4 px-6 rounded-2xl border-2 font-black text-base sm:text-lg flex items-center justify-center gap-2 shadow-lg transition-all active:translate-y-1 active:border-b-0',
                   isRunning
-                    ? 'bg-[#FFC800] border-[#E5B400] border-b-4 text-black hover:brightness-105'
-                    : 'bg-[#58CC02] border-[#46A302] border-b-4 text-white hover:brightness-105',
+                    ? 'bg-[var(--brand-amber)] border-[color-mix(in_srgb,var(--brand-amber)_75%,black)] border-b-4 text-black hover:brightness-105'
+                    : 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-b-4 text-white hover:brightness-105',
                 )}
               >
                 {isRunning ? (
@@ -506,7 +508,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               {/* Estatísticas do dia (total minutos focados) */}
               <div className="p-4 rounded-3xl bg-card border-2 border-border flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-[#58CC02]/10 flex items-center justify-center text-[#58CC02]">
+                  <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] flex items-center justify-center text-[var(--brand-green)]">
                     <Flame className="w-5 h-5" />
                   </div>
                   <div>
@@ -519,7 +521,9 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
 
                 <div className="text-right">
                   <p className="text-xs font-bold text-muted-foreground">Sessões concluídas</p>
-                  <p className="text-xl font-black text-[#58CC02]">{todayStats.sessions} 🍅</p>
+                  <p className="text-xl font-black text-[var(--brand-green)]">
+                    {todayStats.sessions} 🍅
+                  </p>
                 </div>
               </div>
 
@@ -527,7 +531,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               {adaFocus.enabled && (
                 <button
                   onClick={() => setActiveTab('ada')}
-                  className="w-full p-2.5 rounded-2xl bg-[#58CC02]/10 border-2 border-[#58CC02]/30 flex items-center justify-center gap-2 text-xs font-bold text-[#58CC02] hover:bg-[#58CC02]/20 transition-all active:scale-95"
+                  className="w-full p-2.5 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center gap-2 text-xs font-bold text-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] transition-all active:scale-95"
                 >
                   <Radio className="w-4 h-4 animate-pulse shrink-0" />
                   <span>Ada Focus: alerta a cada {adaFocus.intervalMinutes} min</span>
@@ -546,7 +550,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
           <div className="space-y-6 max-w-lg mx-auto w-full pb-6">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
-                <div className="w-8 h-8 rounded-xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center">
+                <div className="w-8 h-8 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center">
                   <Radio className="w-4 h-4" />
                 </div>
                 <div>
@@ -558,7 +562,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               </div>
               <button
                 onClick={triggerAdaFocusPreview}
-                className="px-3 py-1.5 rounded-xl bg-[#58CC02]/15 text-[#58CC02] border-2 border-[#58CC02]/30 font-extrabold text-xs hover:bg-[#58CC02]/25 transition-all active:scale-95 flex items-center gap-1.5"
+                className="px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] font-extrabold text-xs hover:bg-[color-mix(in_srgb,var(--brand-green)_25%,transparent)] transition-all active:scale-95 flex items-center gap-1.5"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Testar alerta</span>
@@ -572,7 +576,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                   <span
                     className={cn(
                       'w-2.5 h-2.5 rounded-full transition-colors',
-                      adaFocus.enabled ? 'bg-[#58CC02]' : 'bg-muted-foreground',
+                      adaFocus.enabled ? 'bg-[var(--brand-green)]' : 'bg-muted-foreground',
                     )}
                   />
                   <span>Ada Focus ativo</span>
@@ -600,7 +604,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               <div className="flex items-center justify-between">
                 <Label className="font-extrabold text-sm">
                   Intervalo entre alertas:{' '}
-                  <span className="text-[#58CC02]">{adaFocus.intervalMinutes} min</span>
+                  <span className="text-[var(--brand-green)]">{adaFocus.intervalMinutes} min</span>
                 </Label>
               </div>
               <div className="grid grid-cols-3 gap-2">
@@ -618,7 +622,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                     className={cn(
                       'py-2.5 rounded-2xl font-black text-xs border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                       adaFocus.intervalMinutes === min
-                        ? 'bg-[#58CC02] border-[#46A302] text-white'
+                        ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white'
                         : 'bg-muted/60 border-border text-foreground hover:bg-muted',
                     )}
                   >
@@ -642,7 +646,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                     setCustomAdaInterval('')
                   }}
                   disabled={!customAdaInterval}
-                  className="px-4 py-2 rounded-2xl bg-[#58CC02] border-2 border-[#46A302] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
+                  className="px-4 py-2 rounded-2xl bg-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
                 >
                   <Check className="w-4 h-4" />
                 </button>
@@ -686,7 +690,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                     className={cn(
                       'flex flex-col items-center gap-1 p-3 rounded-2xl border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                       adaFocus.soundProfile === sound.value
-                        ? 'border-[#58CC02] bg-[#58CC02]/10 text-foreground'
+                        ? 'border-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-foreground'
                         : 'border-border bg-muted/40 text-muted-foreground hover:bg-muted',
                     )}
                   >
@@ -725,7 +729,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                     className={cn(
                       'py-2 px-1 rounded-2xl font-black text-xs border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0 text-center truncate',
                       adaFocus.autoDismissSeconds === p.seconds
-                        ? 'bg-[#1CB0F6] border-[#1899D6] text-white'
+                        ? 'bg-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white'
                         : 'bg-muted/60 border-border text-foreground hover:bg-muted',
                     )}
                   >
@@ -749,7 +753,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                     setCustomAutoDismiss('')
                   }}
                   disabled={!customAutoDismiss}
-                  className="px-4 py-2 rounded-2xl bg-[#1CB0F6] border-2 border-[#1899D6] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
+                  className="px-4 py-2 rounded-2xl bg-[var(--brand-blue)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
                 >
                   <Check className="w-4 h-4" />
                 </button>
@@ -784,7 +788,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
             <div className="pt-2">
               <button
                 onClick={() => setActiveTab('timer')}
-                className="w-full py-3.5 rounded-2xl bg-[#58CC02] border-2 border-[#46A302] border-b-4 text-white font-black text-sm active:translate-y-1 active:border-b-0 shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl bg-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-b-4 text-white font-black text-sm active:translate-y-1 active:border-b-0 shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Salvar e Voltar ao Timer</span>
@@ -796,12 +800,12 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
           <div className="space-y-6 max-w-lg mx-auto w-full pb-6">
             <div className="flex items-center justify-between pb-2 border-b border-border">
               <div className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-[#1CB0F6]" />
+                <Settings className="w-5 h-5 text-[var(--brand-blue)]" />
                 <h2 className="text-lg font-black">Ajustes do Pomodoro</h2>
               </div>
               <button
                 onClick={applyClassicPomodoro}
-                className="px-3 py-1.5 rounded-xl bg-[#1CB0F6]/10 text-[#1CB0F6] border-2 border-[#1CB0F6]/30 font-bold text-xs hover:bg-[#1CB0F6]/20 transition-all active:scale-95"
+                className="px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-[var(--brand-blue)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_30%,transparent)] font-bold text-xs hover:bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] transition-all active:scale-95"
               >
                 Pomodoro Clássico (25/5/15)
               </button>
@@ -813,9 +817,9 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               <div className="p-4 rounded-3xl bg-card border-2 border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <Label className="font-extrabold text-sm flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#58CC02]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-green)]" />
                     Duração do Foco:{' '}
-                    <span className="text-[#58CC02]">{focusRadar.focusMinutes} min</span>
+                    <span className="text-[var(--brand-green)]">{focusRadar.focusMinutes} min</span>
                   </Label>
                 </div>
                 <div className="grid grid-cols-4 gap-2">
@@ -826,7 +830,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       className={cn(
                         'py-2 rounded-2xl font-black text-xs border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                         focusRadar.focusMinutes === m
-                          ? 'bg-[#58CC02] border-[#46A302] text-white'
+                          ? 'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white'
                           : 'bg-muted/60 border-border text-foreground hover:bg-muted',
                       )}
                     >
@@ -850,7 +854,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       setCustomFocus('')
                     }}
                     disabled={!customFocus}
-                    className="px-4 py-2 rounded-2xl bg-[#58CC02] border-2 border-[#46A302] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
+                    className="px-4 py-2 rounded-2xl bg-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -861,9 +865,11 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               <div className="p-4 rounded-3xl bg-card border-2 border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <Label className="font-extrabold text-sm flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#1CB0F6]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-blue)]" />
                     Pausa Curta:{' '}
-                    <span className="text-[#1CB0F6]">{focusRadar.shortBreakMinutes} min</span>
+                    <span className="text-[var(--brand-blue)]">
+                      {focusRadar.shortBreakMinutes} min
+                    </span>
                   </Label>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -874,7 +880,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       className={cn(
                         'py-2 rounded-2xl font-black text-xs border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                         focusRadar.shortBreakMinutes === m
-                          ? 'bg-[#1CB0F6] border-[#1899D6] text-white'
+                          ? 'bg-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white'
                           : 'bg-muted/60 border-border text-foreground hover:bg-muted',
                       )}
                     >
@@ -898,7 +904,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       setCustomShort('')
                     }}
                     disabled={!customShort}
-                    className="px-4 py-2 rounded-2xl bg-[#1CB0F6] border-2 border-[#1899D6] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
+                    className="px-4 py-2 rounded-2xl bg-[var(--brand-blue)] border-2 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] border-b-4 text-white font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -909,9 +915,11 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
               <div className="p-4 rounded-3xl bg-card border-2 border-border space-y-3">
                 <div className="flex items-center justify-between">
                   <Label className="font-extrabold text-sm flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#FFC800]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[var(--brand-amber)]" />
                     Pausa Longa:{' '}
-                    <span className="text-[#FFC800]">{focusRadar.longBreakMinutes} min</span>
+                    <span className="text-[var(--brand-amber)]">
+                      {focusRadar.longBreakMinutes} min
+                    </span>
                   </Label>
                 </div>
                 <div className="grid grid-cols-3 gap-2">
@@ -922,7 +930,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       className={cn(
                         'py-2 rounded-2xl font-black text-xs border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                         focusRadar.longBreakMinutes === m
-                          ? 'bg-[#FFC800] border-[#E5B400] text-black'
+                          ? 'bg-[var(--brand-amber)] border-[color-mix(in_srgb,var(--brand-amber)_75%,black)] text-black'
                           : 'bg-muted/60 border-border text-foreground hover:bg-muted',
                       )}
                     >
@@ -946,7 +954,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       setCustomLong('')
                     }}
                     disabled={!customLong}
-                    className="px-4 py-2 rounded-2xl bg-[#FFC800] border-2 border-[#E5B400] border-b-4 text-black font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
+                    className="px-4 py-2 rounded-2xl bg-[var(--brand-amber)] border-2 border-[color-mix(in_srgb,var(--brand-amber)_75%,black)] border-b-4 text-black font-black text-xs disabled:opacity-50 active:translate-y-1 active:border-b-0"
                   >
                     <Check className="w-4 h-4" />
                   </button>
@@ -1030,7 +1038,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
                       className={cn(
                         'flex flex-col items-center gap-1 p-3 rounded-2xl border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                         focusRadar.soundProfile === sound.value
-                          ? 'border-[#1CB0F6] bg-[#1CB0F6]/10 text-foreground'
+                          ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)] text-foreground'
                           : 'border-border bg-muted/40 text-muted-foreground hover:bg-muted',
                       )}
                     >
@@ -1046,7 +1054,7 @@ export function FocusStudio({ open, onClose, initialTab = 'timer' }: FocusStudio
             <div className="pt-2">
               <button
                 onClick={() => setActiveTab('timer')}
-                className="w-full py-3.5 rounded-2xl bg-[#58CC02] border-2 border-[#46A302] border-b-4 text-white font-black text-sm active:translate-y-1 active:border-b-0 shadow-md transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-2xl bg-[var(--brand-green)] border-2 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] border-b-4 text-white font-black text-sm active:translate-y-1 active:border-b-0 shadow-md transition-all flex items-center justify-center gap-2"
               >
                 <Sparkles className="w-4 h-4" />
                 <span>Salvar e Voltar ao Timer</span>

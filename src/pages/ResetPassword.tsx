@@ -114,13 +114,16 @@ export function ResetPassword() {
       <div className="w-full max-w-sm space-y-6 my-auto">
         {checking ? (
           <div className="flex flex-col items-center gap-3 text-center py-10">
-            <Loader2 className="w-8 h-8 animate-spin text-[#58CC02]" aria-hidden="true" />
+            <Loader2
+              className="w-8 h-8 animate-spin text-[var(--brand-green)]"
+              aria-hidden="true"
+            />
             <p className="text-sm font-semibold text-muted-foreground">Validando seu link...</p>
           </div>
         ) : !hasSession ? (
           <div className="bg-card rounded-3xl p-6 border-2 shadow-sm space-y-4 text-center">
-            <div className="w-14 h-14 rounded-3xl bg-[#FF4B4B]/10 border-2 border-[#FF4B4B]/20 flex items-center justify-center mx-auto">
-              <AlertTriangle className="w-7 h-7 text-[#FF4B4B]" aria-hidden="true" />
+            <div className="w-14 h-14 rounded-3xl bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-red)_20%,transparent)] flex items-center justify-center mx-auto">
+              <AlertTriangle className="w-7 h-7 text-[var(--brand-red)]" aria-hidden="true" />
             </div>
             <h1 className="text-xl font-black tracking-tight text-foreground">
               Link inválido ou expirado
@@ -141,8 +144,8 @@ export function ResetPassword() {
         ) : (
           <>
             <div className="text-center space-y-2">
-              <div className="w-16 h-16 rounded-3xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center mx-auto shadow-sm">
-                <KeyRound className="w-8 h-8 text-[#58CC02]" aria-hidden="true" />
+              <div className="w-16 h-16 rounded-3xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center mx-auto shadow-sm">
+                <KeyRound className="w-8 h-8 text-[var(--brand-green)]" aria-hidden="true" />
               </div>
               <h1 className="text-2xl font-black tracking-tight text-foreground">
                 Criar nova senha

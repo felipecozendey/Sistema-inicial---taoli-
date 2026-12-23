@@ -9,7 +9,7 @@ export function RequireAuth({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <div className="w-8 h-8 rounded-full border-4 border-[#58CC02] border-t-transparent animate-spin" />
+        <div className="w-8 h-8 rounded-full border-4 border-[var(--brand-green)] border-t-transparent animate-spin" />
       </div>
     )
   }

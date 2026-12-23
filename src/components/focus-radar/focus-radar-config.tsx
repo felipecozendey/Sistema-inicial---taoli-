@@ -56,7 +56,7 @@ export function FocusRadarConfig({
           <div className="flex items-center justify-between p-4 rounded-2xl bg-muted/50">
             <div className="flex items-center gap-3">
               {adaSettings.enabled ? (
-                <Bell className="w-5 h-5 text-[#58CC02]" strokeWidth={2.5} />
+                <Bell className="w-5 h-5 text-[var(--brand-green)]" strokeWidth={2.5} />
               ) : (
                 <BellOff className="w-5 h-5 text-muted-foreground" strokeWidth={2.5} />
               )}
@@ -103,8 +103,8 @@ export function FocusRadarConfig({
                   className={cn(
                     'p-3 rounded-2xl text-sm font-bold border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                     adaSettings.intervalMinutes === min
-                      ? 'border-[#58CC02] bg-[#58CC02]/10 text-[#58CC02]'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50',
+                      ? 'border-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] text-[var(--brand-green)]'
+                      : 'border-border bg-muted/50',
                   )}
                 >
                   {min === 60 ? '1 hora' : `${min} min`}
@@ -149,8 +149,8 @@ export function FocusRadarConfig({
                   className={cn(
                     'flex flex-col items-center gap-1 p-3 rounded-2xl border-2 border-b-4 transition-all active:translate-y-1 active:border-b-0',
                     adaSettings.soundProfile === sound.value
-                      ? 'border-[#1CB0F6] bg-[#1CB0F6]/10'
-                      : 'border-[#E5E5E5] dark:border-[#3B4A55] bg-muted/50',
+                      ? 'border-[var(--brand-blue)] bg-[color-mix(in_srgb,var(--brand-blue)_10%,transparent)]'
+                      : 'border-border bg-muted/50',
                   )}
                 >
                   <span className="text-2xl">{sound.emoji}</span>

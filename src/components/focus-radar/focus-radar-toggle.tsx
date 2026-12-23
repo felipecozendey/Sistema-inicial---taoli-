@@ -19,8 +19,7 @@ export function FocusRadarToggle() {
   const getButtonStyles = () => {
     if (!isRunning) {
       return {
-        classes:
-          'bg-card border-[#E5E5E5] dark:border-[#3B4A55] text-muted-foreground hover:bg-muted shadow-md',
+        classes: 'bg-card border-border text-muted-foreground hover:bg-muted shadow-md',
         badge: 'OFF',
         badgeClass: 'text-xs opacity-70',
         label: 'Foco',
@@ -29,7 +28,8 @@ export function FocusRadarToggle() {
 
     if (phase === 'short') {
       return {
-        classes: 'bg-[#1CB0F6] border-[#1899D6] text-white shadow-lg animate-pulse',
+        classes:
+          'bg-[var(--brand-blue)] border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] text-white shadow-lg animate-pulse',
         badge: formatTime(timeRemaining),
         badgeClass: 'bg-white/20 px-2 py-0.5 rounded-lg tabular-nums text-xs',
         label: 'Pausa',
@@ -38,7 +38,8 @@ export function FocusRadarToggle() {
 
     if (phase === 'long') {
       return {
-        classes: 'bg-[#FFC800] border-[#E5B400] text-black shadow-lg animate-pulse',
+        classes:
+          'bg-[var(--brand-amber)] border-[color-mix(in_srgb,var(--brand-amber)_75%,black)] text-black shadow-lg animate-pulse',
         badge: formatTime(timeRemaining),
         badgeClass: 'bg-black/15 px-2 py-0.5 rounded-lg tabular-nums text-xs',
         label: 'Pausa Longa',
@@ -47,7 +48,8 @@ export function FocusRadarToggle() {
 
     // Foco normal
     return {
-      classes: 'bg-[#58CC02] border-[#46A302] text-white shadow-lg animate-pulse',
+      classes:
+        'bg-[var(--brand-green)] border-[color-mix(in_srgb,var(--brand-green)_75%,black)] text-white shadow-lg animate-pulse',
       badge: formatTime(timeRemaining),
       badgeClass: 'bg-white/20 px-2 py-0.5 rounded-lg tabular-nums text-xs',
       label: 'Foco',
@@ -76,7 +78,7 @@ export function FocusRadarToggle() {
           {adaFocus.enabled && (
             <span
               title="Ada Focus Ativo"
-              className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#58CC02] border-2 border-background ring-1 ring-[#46A302]"
+              className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[var(--brand-green)] border-2 border-background ring-1 ring-[color-mix(in_srgb,var(--brand-green)_75%,black)]"
             />
           )}
         </div>

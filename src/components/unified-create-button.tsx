@@ -46,21 +46,21 @@ export function UnifiedCreateButton() {
           <div className="grid grid-cols-2 gap-4 mt-4">
             <button
               onClick={() => handleSelect('task')}
-              className="flex flex-col items-center gap-3 p-6 rounded-3xl border-2 border-b-4 border-[#58CC02] bg-[#58CC02]/10 hover:bg-[#58CC02]/20 transition-all active:translate-y-1 active:border-b-0"
+              className="flex flex-col items-center gap-3 p-6 rounded-3xl border-2 border-b-4 border-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] transition-all active:translate-y-1 active:border-b-0"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#58CC02] flex items-center justify-center">
+              <div className="w-14 h-14 rounded-2xl bg-[var(--brand-green)] flex items-center justify-center">
                 <CheckSquare className="w-7 h-7 text-white" strokeWidth={2.5} />
               </div>
-              <span className="font-extrabold text-[#58CC02]">Nova Tarefa</span>
+              <span className="font-extrabold text-[var(--brand-green)]">Nova Tarefa</span>
             </button>
             <button
               onClick={() => handleSelect('habit')}
-              className="flex flex-col items-center gap-3 p-6 rounded-3xl border-2 border-b-4 border-[#FFC800] bg-[#FFC800]/10 hover:bg-[#FFC800]/20 transition-all active:translate-y-1 active:border-b-0"
+              className="flex flex-col items-center gap-3 p-6 rounded-3xl border-2 border-b-4 border-[var(--brand-amber)] bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)] hover:bg-[color-mix(in_srgb,var(--brand-amber)_20%,transparent)] transition-all active:translate-y-1 active:border-b-0"
             >
-              <div className="w-14 h-14 rounded-2xl bg-[#FFC800] flex items-center justify-center">
-                <Repeat className="w-7 h-7 text-[#374151]" strokeWidth={2.5} />
+              <div className="w-14 h-14 rounded-2xl bg-[var(--brand-amber)] flex items-center justify-center">
+                <Repeat className="w-7 h-7 text-black" strokeWidth={2.5} />
               </div>
-              <span className="font-extrabold text-[#374151]">Novo Hábito</span>
+              <span className="font-extrabold text-foreground">Novo Hábito</span>
             </button>
           </div>
         </DialogContent>

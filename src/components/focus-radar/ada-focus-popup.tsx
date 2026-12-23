@@ -64,7 +64,7 @@ export function AdaFocusPopup({
       >
         <div className="flex items-start justify-between gap-3">
           {/* Ícone ilustrado SVG estilo Duolingo (radar / olho) */}
-          <div className="shrink-0 w-11 h-11 rounded-2xl bg-[#58CC02]/15 border-2 border-[#58CC02]/30 flex items-center justify-center text-[#58CC02] shadow-sm">
+          <div className="shrink-0 w-11 h-11 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-green)_30%,transparent)] flex items-center justify-center text-[var(--brand-green)] shadow-sm">
             <svg
               className="w-6 h-6 animate-pulse"
               viewBox="0 0 24 24"
@@ -85,7 +85,7 @@ export function AdaFocusPopup({
 
           <div className="flex-1 min-w-0 pr-1">
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-black uppercase tracking-wider text-[#58CC02]">
+              <span className="text-[11px] font-black uppercase tracking-wider text-[var(--brand-green)]">
                 Ada Focus
               </span>
               {isTesting && (
@@ -107,7 +107,7 @@ export function AdaFocusPopup({
             className={cn(
               'w-11 h-11 -mr-2 -mt-2 shrink-0 rounded-2xl flex items-center justify-center',
               'text-muted-foreground hover:text-foreground hover:bg-muted/60',
-              'active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[#58CC02]',
+              'active:scale-95 transition-all focus:outline-none focus:ring-2 focus:ring-[var(--brand-green)]',
             )}
           >
             <X className="w-5 h-5" strokeWidth={2.5} />
@@ -128,7 +128,7 @@ export function AdaFocusPopup({
         {autoDismissSeconds > 0 && (
           <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-muted overflow-hidden">
             <div
-              className="h-full bg-[#58CC02] transition-all duration-1000 ease-linear rounded-r-full"
+              className="h-full bg-[var(--brand-green)] transition-all duration-1000 ease-linear rounded-r-full"
               style={{ width: `${progressPercent}%` }}
             />
           </div>

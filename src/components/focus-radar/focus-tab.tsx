@@ -136,15 +136,15 @@ export function FocusTab() {
           onKeyDown={(e) => {
             if (e.key === 'Enter' || e.key === ' ') openStudio('ada')
           }}
-          className="bg-emerald-500/10 border-2 border-b-4 border-[#58CC02]/40 hover:border-[#58CC02] text-foreground rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer transition-all active:translate-y-[2px] active:border-b-2"
+          className="bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] border-2 border-b-4 border-[color-mix(in_srgb,var(--brand-green)_40%,transparent)] hover:border-[var(--brand-green)] text-foreground rounded-3xl p-4 flex items-center justify-between gap-3 cursor-pointer transition-all active:translate-y-[2px] active:border-b-2"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-10 h-10 rounded-2xl bg-[#58CC02] text-white flex items-center justify-center shrink-0 shadow-sm">
+            <div className="w-10 h-10 rounded-2xl bg-[var(--brand-green)] text-white flex items-center justify-center shrink-0 shadow-sm">
               <Radio className="w-5 h-5 animate-pulse" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-black uppercase text-[#46A302] dark:text-[#58CC02] tracking-wider flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#58CC02] inline-block" />
+              <div className="text-xs font-black uppercase text-[color-mix(in_srgb,var(--brand-green)_75%,black)] dark:text-[var(--brand-green)] tracking-wider flex items-center gap-1.5">
+                <span className="w-2 h-2 rounded-full bg-[var(--brand-green)] inline-block" />
                 Ada Focus ativo
               </div>
               <p className="text-sm font-extrabold text-foreground truncate">
@@ -152,7 +152,7 @@ export function FocusTab() {
               </p>
             </div>
           </div>
-          <span className="text-xs font-bold text-[#58CC02] shrink-0 flex items-center gap-1 hover:underline">
+          <span className="text-xs font-bold text-[var(--brand-green)] shrink-0 flex items-center gap-1 hover:underline">
             Ver detalhes <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </div>
@@ -161,7 +161,7 @@ export function FocusTab() {
       {/* Card "Hoje" em destaque */}
       <div className="bg-card border-2 border-b-4 rounded-3xl p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-4 w-full sm:w-auto">
-          <div className="w-14 h-14 rounded-3xl bg-[#58CC02]/15 text-[#58CC02] flex items-center justify-center shrink-0 text-3xl font-black">
+          <div className="w-14 h-14 rounded-3xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] text-[var(--brand-green)] flex items-center justify-center shrink-0 text-3xl font-black">
             🍅
           </div>
           <div>
@@ -175,7 +175,7 @@ export function FocusTab() {
               </span>
             </div>
             {isRunning && (
-              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#58CC02] animate-pulse mt-0.5">
+              <span className="inline-flex items-center gap-1 text-[11px] font-extrabold text-[var(--brand-green)] animate-pulse mt-0.5">
                 ● Timer Pomodoro em execução ({Math.floor(timeRemaining / 60)}:
                 {String(timeRemaining % 60).padStart(2, '0')})
               </span>
@@ -186,7 +186,7 @@ export function FocusTab() {
         <button
           type="button"
           onClick={() => openStudio('timer')}
-          className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[#58CC02] text-white font-extrabold text-sm border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-2 shadow-sm shrink-0"
+          className="w-full sm:w-auto px-5 py-3 rounded-2xl bg-[var(--brand-green)] text-white font-extrabold text-sm border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all flex items-center justify-center gap-2 shadow-sm shrink-0"
         >
           <Play className="w-4 h-4 fill-white" />
           <span>Abrir Estúdio de Foco</span>
@@ -207,7 +207,7 @@ export function FocusTab() {
 
         <div className="bg-card border-2 rounded-3xl p-4 text-center space-y-1 shadow-sm">
           <span className="text-2xl">🍅</span>
-          <div className="text-xl sm:text-2xl font-black text-[#58CC02]">
+          <div className="text-xl sm:text-2xl font-black text-[var(--brand-green)]">
             {summary.totalSessions}
           </div>
           <div className="text-[11px] font-bold text-muted-foreground uppercase">
@@ -225,26 +225,26 @@ export function FocusTab() {
 
         <div className="bg-card border-2 rounded-3xl p-4 text-center space-y-1 shadow-sm">
           <span className="text-2xl">🏆</span>
-          <div className="text-base sm:text-lg font-black text-[#FFC800] truncate">
+          <div className="text-base sm:text-lg font-black text-[var(--brand-amber)] truncate">
             {summary.best.dayLabel} ({summary.best.minutes}m)
           </div>
           <div className="text-[11px] font-bold text-muted-foreground uppercase">Melhor Dia</div>
         </div>
       </div>
 
-      {/* Gráfico de BARRAS dos últimos 7 dias (minutos focados por dia, verde #58CC02) */}
+      {/* Gráfico de BARRAS dos últimos 7 dias (minutos focados por dia, verde da marca) */}
       <div className="bg-card rounded-3xl p-5 sm:p-6 shadow-sm border-2 space-y-3">
         <div className="flex items-center justify-between">
           <div>
             <h3 className="font-extrabold text-base sm:text-lg flex items-center gap-2">
-              <TrendingUp className="w-5 h-5 text-[#58CC02]" />
+              <TrendingUp className="w-5 h-5 text-[var(--brand-green)]" />
               Minutos de Foco (Últimos 7 dias)
             </h3>
             <p className="text-xs text-muted-foreground mt-0.5">
               Tempo investido em blocos produtivos a cada dia.
             </p>
           </div>
-          <span className="text-xs font-black text-[#58CC02] bg-[#58CC02]/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-black text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] px-3 py-1 rounded-full">
             7 Dias
           </span>
         </div>
@@ -278,7 +278,7 @@ export function FocusTab() {
                         </div>
                         <div className="flex items-center justify-between gap-3">
                           <span className="font-semibold text-muted-foreground">Minutos:</span>
-                          <span className="font-black text-[#58CC02]">
+                          <span className="font-black text-[var(--brand-green)]">
                             {item?.focusMinutes} min
                           </span>
                         </div>
@@ -290,7 +290,12 @@ export function FocusTab() {
                     )
                   }}
                 />
-                <Bar dataKey="focusMinutes" name="Minutos" fill="#58CC02" radius={[8, 8, 0, 0]} />
+                <Bar
+                  dataKey="focusMinutes"
+                  name="Minutos"
+                  fill="var(--brand-green)"
+                  radius={[8, 8, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </ChartContainer>
@@ -302,7 +307,7 @@ export function FocusTab() {
         <div className="bg-card rounded-3xl p-5 sm:p-6 shadow-sm border-2 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-extrabold text-base flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-[#58CC02]" />
+              <CheckCircle2 className="w-5 h-5 text-[var(--brand-green)]" />
               Tarefas Mais Focadas
             </h3>
             <span className="text-[11px] font-bold text-muted-foreground">Top 3</span>
@@ -315,7 +320,7 @@ export function FocusTab() {
                 className="flex items-center justify-between bg-muted/40 p-3 rounded-2xl border"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="w-6 h-6 rounded-full bg-[#58CC02]/20 text-[#58CC02] font-black text-xs flex items-center justify-center shrink-0">
+                  <span className="w-6 h-6 rounded-full bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs flex items-center justify-center shrink-0">
                     {idx + 1}
                   </span>
                   <span
@@ -327,7 +332,7 @@ export function FocusTab() {
                     {t.title}
                   </span>
                 </div>
-                <span className="text-xs font-black text-[#58CC02] bg-[#58CC02]/10 px-2.5 py-1 rounded-xl shrink-0">
+                <span className="text-xs font-black text-[var(--brand-green)] bg-[color-mix(in_srgb,var(--brand-green)_10%,transparent)] px-2.5 py-1 rounded-xl shrink-0">
                   🍅 {t.sessions} {t.sessions === 1 ? 'sessão' : 'sessões'}
                 </span>
               </div>
