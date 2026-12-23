@@ -42,13 +42,13 @@ export function WeeklyComparisonChart({ tasks, habits }: { tasks: Task[]; habits
               <Bar
                 dataKey="tarefas"
                 name="Tarefas Concluídas"
-                fill="#1CB0F6"
+                fill="var(--brand-blue)"
                 radius={[8, 8, 0, 0]}
               />
               <Bar
                 dataKey="habitos"
                 name="Hábitos Concluídos"
-                fill="#58CC02"
+                fill="var(--brand-green)"
                 radius={[8, 8, 0, 0]}
               />
             </BarChart>

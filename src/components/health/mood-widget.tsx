@@ -11,12 +11,14 @@ import {
 import { Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+/* Cores só de apresentação (borda inferior ativa) — tokens de marca.
+   Laranja usa hsl(var(--accent)) pois --accent guarda tripla HSL. */
 const MOODS: { level: MoodLevel; emoji: string; label: string; color: string }[] = [
-  { level: 1, emoji: '😩', label: 'Péssimo', color: '#FF4B4B' },
-  { level: 2, emoji: '😕', label: 'Ruim', color: '#FF9600' },
-  { level: 3, emoji: '😐', label: 'Neutro', color: '#FFC800' },
-  { level: 4, emoji: '🙂', label: 'Bom', color: '#1CB0F6' },
-  { level: 5, emoji: '😄', label: 'Excelente', color: '#58CC02' },
+  { level: 1, emoji: '😩', label: 'Péssimo', color: 'var(--brand-red)' },
+  { level: 2, emoji: '😕', label: 'Ruim', color: 'hsl(var(--accent))' },
+  { level: 3, emoji: '😐', label: 'Neutro', color: 'var(--brand-amber)' },
+  { level: 4, emoji: '🙂', label: 'Bom', color: 'var(--brand-blue)' },
+  { level: 5, emoji: '😄', label: 'Excelente', color: 'var(--brand-green)' },
 ]
 
 export function MoodWidget() {
@@ -38,9 +40,9 @@ export function MoodWidget() {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col gap-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-2xl bg-[#CE82FF]/15 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-purple)_15%,transparent)] flex items-center justify-center">
           <span className="text-xl">🧠</span>
         </div>
         <h3 className="text-lg font-extrabold">Humor</h3>
@@ -57,7 +59,7 @@ export function MoodWidget() {
                 'flex flex-col items-center gap-1 py-3 rounded-2xl border-2 border-b-4 transition-all duration-150 active:translate-y-1 active:border-b-0',
                 isActive
                   ? 'bg-muted/50 border-transparent scale-105'
-                  : 'border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/30',
+                  : 'border-border hover:bg-muted/30',
               )}
               style={isActive ? { borderBottomColor: mood.color } : undefined}
             >
@@ -99,7 +101,7 @@ export function MoodWidget() {
           )}
           <button
             onClick={handleSubmit}
-            className="w-full py-3 rounded-2xl bg-[#CE82FF] text-white font-extrabold border-b-4 border-[#A855F7] active:translate-y-1 active:border-b-0 transition-all duration-150"
+            className="w-full py-3 rounded-2xl bg-[var(--brand-purple)] text-white font-extrabold border-b-4 edge-purple active:translate-y-1 active:border-b-0 transition-all duration-150"
           >
             Registrar Humor
           </button>
@@ -140,7 +142,7 @@ export function MoodWidget() {
                   </span>
                   <button
                     onClick={() => deleteMoodLog(log.id)}
-                    className="p-1 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors"
+                    className="p-1 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
                   </button>
