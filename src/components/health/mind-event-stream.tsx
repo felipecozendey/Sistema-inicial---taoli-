@@ -15,10 +15,10 @@ export function MindEventStream({ dateStr }: { dateStr: string }) {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm space-y-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm space-y-4">
       <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-2xl bg-[#58CC02]/15 flex items-center justify-center">
-          <Zap className="w-5 h-5 text-[#58CC02]" />
+        <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-green)_15%,transparent)] flex items-center justify-center">
+          <Zap className="w-5 h-5 text-[var(--brand-green)]" />
         </div>
         <div>
           <h3 className="text-lg font-extrabold">O que aconteceu?</h3>
@@ -34,11 +34,11 @@ export function MindEventStream({ dateStr }: { dateStr: string }) {
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === 'Enter' && handleAdd()}
           placeholder="O que aconteceu hoje?"
-          className="flex-1 px-4 py-3 rounded-2xl bg-muted/50 border-transparent font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[#58CC02]/30"
+          className="flex-1 px-4 py-3 rounded-2xl bg-muted/50 border-transparent font-semibold text-sm focus:outline-none focus:ring-2 focus:ring-[color-mix(in_srgb,var(--brand-green)_30%,transparent)]"
         />
         <button
           onClick={handleAdd}
-          className="px-4 py-3 rounded-2xl bg-[#58CC02] text-white font-extrabold border-b-4 border-[#46A302] active:translate-y-1 active:border-b-0 transition-all duration-150 whitespace-nowrap text-sm"
+          className="px-4 py-3 rounded-2xl bg-[var(--brand-green)] text-white font-extrabold border-b-4 border-[color-mix(in_srgb,var(--brand-green)_75%,black)] active:translate-y-1 active:border-b-0 transition-all duration-150 whitespace-nowrap text-sm"
         >
           ⚡ Registrar
         </button>
@@ -60,7 +60,7 @@ export function MindEventStream({ dateStr }: { dateStr: string }) {
               </span>
               <button
                 onClick={() => deleteMindEvent(event.id)}
-                className="p-1 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors shrink-0"
+                className="p-1 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors shrink-0"
               >
                 <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
               </button>
