@@ -33,6 +33,9 @@ interface RichTextEditorProps {
   enableCloze?: boolean
 }
 
+// NÃO MIGRAR (dado salvo): estas paletas são aplicadas ao CONTEÚDO da nota via
+// execCommand foreColor/hiliteColor e aos estilos inline dos note-links, e
+// PERSISTEM no HTML gravado no banco — os hex devem ficar 1:1.
 const TEXT_COLORS = ['#1a1a1a', '#FF4B4B', '#1CB0F6', '#58CC02', '#FF9600', '#CE82FF']
 const HIGHLIGHT_COLORS = ['#FFF700', '#58CC02', '#1CB0F6', '#FF9600', '#FF4B4B', 'transparent']
 const LINK_BG = [
@@ -378,7 +381,7 @@ export function RichTextEditor({
                     onClick={() => exec('hiliteColor', c)}
                     className="w-6 h-6 rounded-full border-2 border-border"
                     style={{
-                      backgroundColor: c === 'transparent' ? 'white' : c,
+                      backgroundColor: c === 'transparent' ? 'hsl(var(--muted))' : c,
                       opacity: c === 'transparent' ? 0.3 : 1,
                     }}
                   />
