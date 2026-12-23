@@ -11,6 +11,9 @@ import { BarChart, Bar, XAxis, YAxis, ResponsiveContainer, Tooltip, Legend } fro
 import { ChartContainer } from '@/components/ui/chart'
 import { TrendingUp, Layers } from 'lucide-react'
 
+// Fase D10c: toda a apresentação desta aba usa tokens de tema (var(--brand-*), hsl(var(--accent)),
+// color-mix). Os únicos hex permitidos em finance/ são paletas de DADO SALVO (COLOR_PRESETS,
+// presets de categoria/método e defaults de account.color), que permanecem 1:1.
 interface GroupItem {
   name: string
   value: number
