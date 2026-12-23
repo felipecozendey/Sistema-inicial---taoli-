@@ -51,20 +51,22 @@ export function ActiveWorkout({
           <ChevronLeft className="w-5 h-5" strokeWidth={2.5} />
         </button>
         <h3 className="text-lg font-extrabold flex-1">{routine.title}</h3>
-        <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FFC800]/15">
-          <Coins className="w-4 h-4 text-[#FFC800]" strokeWidth={2.5} />
-          <span className="text-sm font-extrabold text-[#FFC800]">{user.coins || 0}</span>
+        <div className="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[color-mix(in_srgb,var(--brand-amber)_15%,transparent)]">
+          <Coins className="w-4 h-4 text-[var(--brand-amber)]" strokeWidth={2.5} />
+          <span className="text-sm font-extrabold text-[var(--brand-amber)]">
+            {user.coins || 0}
+          </span>
         </div>
       </div>
 
       <div className="flex items-center gap-2 p-3 rounded-2xl bg-muted/40">
-        <Flame className="w-5 h-5 text-[#FF9600] shrink-0" strokeWidth={2.5} />
+        <Flame className="w-5 h-5 text-[hsl(var(--accent))] shrink-0" strokeWidth={2.5} />
         <span className="text-sm font-bold shrink-0">
           {doneCount}/{totalSets}
         </span>
         <div className="flex-1 h-2 rounded-full bg-muted ml-2 overflow-hidden">
           <div
-            className="h-full bg-[#58CC02] rounded-full transition-all duration-300"
+            className="h-full bg-[var(--brand-green)] rounded-full transition-all duration-300"
             style={{ width: `${totalSets > 0 ? (doneCount / totalSets) * 100 : 0}%` }}
           />
         </div>
@@ -73,7 +75,7 @@ export function ActiveWorkout({
       {routine.exercises.map((ex) => (
         <div
           key={ex.id}
-          className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-5 shadow-sm"
+          className="bg-card border-2 border-b-4 border-border rounded-3xl p-5 shadow-sm"
         >
           <div className="flex items-center justify-between mb-3">
             <h4 className="font-extrabold">{ex.name}</h4>
@@ -92,8 +94,8 @@ export function ActiveWorkout({
                   className={cn(
                     'w-14 h-14 rounded-full border-2 border-b-4 font-extrabold text-lg flex items-center justify-center transition-all duration-150 active:translate-y-1 active:border-b-0',
                     isDone
-                      ? 'bg-[#58CC02] text-white border-[#46a302]'
-                      : 'bg-muted/40 border-[#E5E5E5] dark:border-[#3B4A55] hover:bg-muted/60',
+                      ? 'bg-[var(--brand-green)] text-white border-[color-mix(in_srgb,var(--brand-green)_75%,black)]'
+                      : 'bg-muted/40 border-border hover:bg-muted/60',
                   )}
                 >
                   {isDone ? <Check className="w-6 h-6" strokeWidth={3} /> : i + 1}
@@ -107,7 +109,7 @@ export function ActiveWorkout({
       {allDone && (
         <button
           onClick={handleFinish}
-          className="w-full py-4 rounded-2xl bg-[#FF9600] text-white font-extrabold border-b-4 border-[#cc7a00] active:translate-y-1 active:border-b-0 transition-all duration-150"
+          className="w-full py-4 rounded-2xl bg-[hsl(var(--accent))] text-white font-extrabold border-b-4 edge-accent active:translate-y-1 active:border-b-0 transition-all duration-150"
         >
           🔥 Concluir Treino!
         </button>

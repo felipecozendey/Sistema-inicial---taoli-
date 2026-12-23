@@ -10,47 +10,50 @@ import {
 import { Trash2, HelpCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+// Fase D9a: cores de apresentação da escala de Bristol em tokens de tema
+// (--brand-* guardam valores CSS completos; laranja usa hsl(var(--accent))
+// pois --accent guarda TRIPLETAS HSL — padrão de mind-evolution/hydration).
 const BRISTOL_TYPES: { type: BowelType; label: string; color: string; description: string }[] = [
   {
     type: 1,
     label: 'Tipo 1',
-    color: '#FF4B4B',
+    color: 'var(--brand-red)',
     description: 'Pélotas duras separadas (como nozes). Constipação severa.',
   },
   {
     type: 2,
     label: 'Tipo 2',
-    color: '#FF9600',
+    color: 'hsl(var(--accent))',
     description: 'Formato de salsicha, mas granulado. Constipação.',
   },
   {
     type: 3,
     label: 'Tipo 3',
-    color: '#58CC02',
+    color: 'var(--brand-green)',
     description: 'Como salsicha mas com rachaduras. Normal.',
   },
   {
     type: 4,
     label: 'Tipo 4',
-    color: '#58CC02',
+    color: 'var(--brand-green)',
     description: 'Salsicha ou cobra, lisa e macia. Ideal!',
   },
   {
     type: 5,
     label: 'Tipo 5',
-    color: '#FFC800',
+    color: 'var(--brand-amber)',
     description: 'Blobes macios com bordas claras. Falta de fibras.',
   },
   {
     type: 6,
     label: 'Tipo 6',
-    color: '#FF9600',
+    color: 'hsl(var(--accent))',
     description: 'Pedaços fofos com bordas irregulares. Diarreia leve.',
   },
   {
     type: 7,
     label: 'Tipo 7',
-    color: '#FF4B4B',
+    color: 'var(--brand-red)',
     description: 'Aquoso, sem pedaços sólidos. Diarreia severa.',
   },
 ]
@@ -68,9 +71,9 @@ export function BowelWidget() {
   }
 
   return (
-    <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-6 shadow-sm flex flex-col gap-4">
+    <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-6 shadow-sm flex flex-col gap-4">
       <div className="flex items-center gap-2">
-        <div className="w-10 h-10 rounded-2xl bg-[#FF9600]/15 flex items-center justify-center">
+        <div className="w-10 h-10 rounded-2xl bg-[hsl(var(--accent)/0.15)] flex items-center justify-center">
           <span className="text-xl">🚽</span>
         </div>
         <h3 className="text-lg font-extrabold">Digestão</h3>
@@ -147,7 +150,7 @@ export function BowelWidget() {
                   </span>
                   <button
                     onClick={() => deleteDigestionLog(log.id)}
-                    className="p-1 hover:bg-[#FF4B4B]/10 hover:text-[#FF4B4B] rounded-full transition-colors"
+                    className="p-1 hover:bg-[color-mix(in_srgb,var(--brand-red)_10%,transparent)] hover:text-[var(--brand-red)] rounded-full transition-colors"
                   >
                     <Trash2 className="w-3.5 h-3.5" strokeWidth={2.5} />
                   </button>

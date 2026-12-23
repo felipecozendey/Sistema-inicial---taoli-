@@ -58,12 +58,12 @@ export function BodyXrayTab() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-card border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl p-5 space-y-4">
+      <div className="bg-card border-2 border-b-4 border-border rounded-3xl p-5 space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="text-xl font-extrabold">📈 Evolução e Composição Corporal</h3>
           <Button
             onClick={handleOpenNew}
-            className="bg-[#1CB0F6] hover:bg-[#1CB0F6]/90 text-white border-b-4 border-[#1899D6] rounded-2xl font-bold"
+            className="bg-[var(--brand-blue)] hover:bg-[color-mix(in_srgb,var(--brand-blue)_90%,black)] text-white border-b-4 edge-secondary rounded-2xl font-bold"
             size="sm"
           >
             <Plus className="w-4 h-4" /> Registrar Medidas
@@ -88,7 +88,7 @@ export function BodyXrayTab() {
       <Accordion type="single" collapsible defaultValue="metabolic">
         <AccordionItem
           value="metabolic"
-          className="border-2 border-b-4 border-[#E5E5E5] dark:border-[#3B4A55] rounded-3xl overflow-hidden"
+          className="border-2 border-b-4 border-border rounded-3xl overflow-hidden"
         >
           <div className="flex items-center gap-2 px-4 pt-4">
             <AccordionTrigger className="text-lg sm:text-xl font-extrabold text-left flex-1 hover:no-underline">
@@ -99,7 +99,7 @@ export function BodyXrayTab() {
                 e.stopPropagation()
                 handleOpenCalc()
               }}
-              className="bg-[#58CC02] hover:bg-[#58CC02]/90 text-white border-b-4 border-[#58A300] rounded-2xl font-bold text-xs shrink-0"
+              className="bg-[var(--brand-green)] hover:bg-[color-mix(in_srgb,var(--brand-green)_90%,black)] text-white border-b-4 edge-primary rounded-2xl font-bold text-xs shrink-0"
               size="sm"
             >
               <Plus className="w-4 h-4" /> <span className="hidden sm:inline">Novo Gasto</span>
