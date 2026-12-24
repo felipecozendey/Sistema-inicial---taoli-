@@ -64,21 +64,21 @@ export function UserSearchSection() {
                     {u.avatar_url ? (
                       <img
                         src={u.avatar_url}
-                        alt={u.display_name || u.username}
+                        alt={u.display_name || u.username || 'usuário'}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform"
                       />
                     ) : (
                       <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-sm">
-                        {(u.display_name || u.username).charAt(0).toUpperCase()}
+                        {(u.display_name || u.username || 'U').charAt(0).toUpperCase()}
                       </div>
                     )}
                   </div>
                   <div className="min-w-0">
                     <div className="text-xs sm:text-sm font-black truncate text-foreground group-hover:text-primary transition-colors">
-                      {u.display_name || u.username}
+                      {u.display_name || u.username || 'usuário'}
                     </div>
                     <div className="text-xs font-bold text-[var(--brand-blue)] truncate">
-                      @{u.username}
+                      @{u.username || 'usuario'}
                     </div>
                   </div>
                 </Link>

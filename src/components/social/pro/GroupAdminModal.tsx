@@ -322,8 +322,8 @@ export function GroupAdminModal({ open, onOpenChange, groupId, groupName }: Grou
                                 ))}
                               </div>
                               <span className="text-[10px] text-muted-foreground font-semibold block">
-                                @{u.username} • {member.post_count} posts • {member.vote_count}{' '}
-                                votos
+                                @{u.username || 'usuario'} • {member.post_count} posts •{' '}
+                                {member.vote_count} votos
                               </span>
                             </div>
                           </div>

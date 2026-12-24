@@ -169,23 +169,23 @@ export function PollReportModal({ open, onOpenChange, poll }: PollReportModalPro
                         {voters.map((voter) => (
                           <Link
                             key={voter.id}
-                            to={`/u/@${voter.username}`}
+                            to={`/u/@${voter.username || 'usuario'}`}
                             className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-muted/70 hover:bg-muted border text-xs font-bold text-foreground transition-colors"
                           >
                             <div className="w-4 h-4 rounded-full overflow-hidden bg-background shrink-0">
                               {voter.avatar_url ? (
                                 <img
                                   src={voter.avatar_url}
-                                  alt={voter.username}
+                                  alt={voter.username || 'usuário'}
                                   className="w-full h-full object-cover"
                                 />
                               ) : (
                                 <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-blue)_20%,transparent)] text-[var(--brand-blue)] text-[9px] font-black">
-                                  {voter.username.charAt(0).toUpperCase()}
+                                  {(voter.username || 'U').charAt(0).toUpperCase()}
                                 </div>
                               )}
                             </div>
-                            <span>@{voter.username}</span>
+                            <span>@{voter.username || 'usuario'}</span>
                           </Link>
                         ))}
                       </div>

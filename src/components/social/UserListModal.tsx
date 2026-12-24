@@ -33,22 +33,25 @@ export function UserListModal({ open, onOpenChange, title, users, emptyText }: U
             users.map((u) => (
               <Link
                 key={u.id}
-                to={`/u/@${u.username}`}
+                to={`/u/@${u.username || 'usuario'}`}
                 onClick={() => onOpenChange(false)}
                 className="flex items-center gap-3 py-3 px-2 rounded-2xl hover:bg-muted/50 transition-colors"
               >
                 <Avatar className="w-10 h-10 border-2 border-primary/20">
-                  <AvatarImage src={u.avatar_url || ''} />
+                  <AvatarImage
+                    src={u.avatar_url || ''}
+                    alt={u.display_name || u.username || 'usuário'}
+                  />
                   <AvatarFallback className="font-black bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)]">
-                    {(u.display_name || u.username).charAt(0).toUpperCase()}
+                    {(u.display_name || u.username || 'U').charAt(0).toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
                 <div className="flex-1 min-w-0">
                   <div className="font-extrabold text-sm truncate">
-                    {u.display_name || u.username}
+                    {u.display_name || u.username || 'usuário'}
                   </div>
                   <div className="text-xs font-bold text-[var(--brand-blue)] truncate">
-                    @{u.username}
+                    @{u.username || 'usuario'}
                   </div>
                 </div>
               </Link>

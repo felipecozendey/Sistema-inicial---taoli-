@@ -227,7 +227,7 @@ export function GroupDetailView({ groupId, onBack }: GroupDetailViewProps) {
                   <span className="text-[11px] text-muted-foreground">
                     Criado por{' '}
                     <span className="font-bold text-[var(--brand-blue)]">
-                      @{currentGroup.owner.username}
+                      @{currentGroup.owner.username || 'usuario'}
                     </span>
                   </span>
                 )}
