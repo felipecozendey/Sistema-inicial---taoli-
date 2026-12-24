@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback } from 'react'
+import { memo, useState, useMemo, useCallback } from 'react'
 import { useStudiesStore } from '@/stores/useStudiesStore'
 import { GameButton } from '@/components/ui/game-button'
 import { ArrowLeft, Check, X, TrendingUp, Sparkles, Shuffle, BookOpen } from 'lucide-react'
@@ -10,7 +10,52 @@ interface StudyModeProps {
   onExit: () => void
 }
 
-export function StudyMode({ deckId, onExit }: StudyModeProps) {
+const Flashcard3D = memo(function Flashcard3D({
+  card,
+  isFlipped,
+  onFlip,
+}: {
+  card: { front: string; back: string }
+  isFlipped: boolean
+  onFlip: () => void
+}) {
+  return (
+    <div className="[perspective:1000px] min-h-[380px] h-[400px]">
+      <div
+        className={cn(
+          'relative w-full h-full [transform-style:preserve-3d] transition-transform duration-500 cursor-pointer',
+          isFlipped && '[transform:rotateY(180deg)]',
+        )}
+        onClick={onFlip}
+      >
+        {/* Front */}
+        <div className="absolute inset-0 [backface-visibility:hidden] bg-card rounded-3xl border-2 border-b-4 border-border p-8 flex flex-col items-center justify-center text-center shadow-sm">
+          <span className="text-xs font-bold text-muted-foreground uppercase tracking-wide mb-4">
+            Pergunta
+          </span>
+          <div
+            className="cloze-front text-xl font-extrabold leading-relaxed prose prose-sm max-w-none text-card-foreground"
+            dangerouslySetInnerHTML={{ __html: card.front }}
+          />
+          <p className="text-xs text-muted-foreground font-semibold mt-6">Toque para virar</p>
+        </div>
+
+        {/* Back */}
+        <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-card rounded-3xl border-2 border-b-4 border-primary p-8 flex flex-col items-center justify-center text-center shadow-sm">
+          <span className="text-xs font-bold text-primary uppercase tracking-wide mb-4">
+            Resposta
+          </span>
+          <div
+            className="cloze-back text-lg font-bold leading-relaxed prose prose-sm max-w-none text-card-foreground"
+            dangerouslySetInnerHTML={{ __html: card.back }}
+          />
+        </div>
+      </div>
+    </div>
+  )
+})
+
+function StudyMode({ deckId, onExit }: StudyModeProps) {
   const { decks, flashcards, reviewCard } = useStudiesStore()
   const deck = decks.find((d) => d.id === deckId)
 
@@ -248,38 +293,11 @@ export function StudyMode({ deckId, onExit }: StudyModeProps) {
 
       {/* 3D Flip Card */}
       {currentCard && (
-        <div className="[perspective:1000px] min-h-[380px] h-[400px]">
-          <div
-            className={cn(
-              'relative w-full h-full [transform-style:preserve-3d] transition-transform duration-500 cursor-pointer',
-              isFlipped && '[transform:rotateY(180deg)]',
-            )}
-            onClick={() => setIsFlipped(!isFlipped)}
-          >
-            {/* Front */}
-            <div className="absolute inset-0 [backface-visibility:hidden] bg-card rounded-3xl border-2 border-b-4 border-border p-8 flex flex-col items-center justify-center text-center shadow-sm">
-              <span className="text-xs font-bold text-muted-foreground uppercase tracking-wide mb-4">
-                Pergunta
-              </span>
-              <div
-                className="cloze-front text-xl font-extrabold leading-relaxed prose prose-sm max-w-none text-card-foreground"
-                dangerouslySetInnerHTML={{ __html: currentCard.front }}
-              />
-              <p className="text-xs text-muted-foreground font-semibold mt-6">Toque para virar</p>
-            </div>
-
-            {/* Back */}
-            <div className="absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] bg-card rounded-3xl border-2 border-b-4 border-primary p-8 flex flex-col items-center justify-center text-center shadow-sm">
-              <span className="text-xs font-bold text-primary uppercase tracking-wide mb-4">
-                Resposta
-              </span>
-              <div
-                className="cloze-back text-lg font-bold leading-relaxed prose prose-sm max-w-none text-card-foreground"
-                dangerouslySetInnerHTML={{ __html: currentCard.back }}
-              />
-            </div>
-          </div>
-        </div>
+        <Flashcard3D
+          card={currentCard}
+          isFlipped={isFlipped}
+          onFlip={() => setIsFlipped(!isFlipped)}
+        />
       )}
 
       {/* Feedback buttons */}
@@ -312,3 +330,6 @@ export function StudyMode({ deckId, onExit }: StudyModeProps) {
     </div>
   )
 }
+
+export { StudyMode }
+export default memo(StudyMode)

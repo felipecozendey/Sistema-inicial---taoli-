@@ -494,6 +494,7 @@ export async function getUserPosts(authorId: string): Promise<SocialPost[]> {
     .eq('author_id', authorId)
     .eq('is_deleted', false)
     .order('created_at', { ascending: false })
+    .limit(100)
 
   if (error || !data) return []
   return data as SocialPost[]

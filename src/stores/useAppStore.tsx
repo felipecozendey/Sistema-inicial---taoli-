@@ -977,7 +977,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!isUserSynced && !isLegacySynced) {
       const { data: dbTasks } = await (supabase as any)
         .from('tasks')
-        .select('*')
+        .select(
+          'id, title, due_date, scheduled_date, energy_level, priority, estimated_time, tag_id, tag_ids, completed, subtasks, created_by',
+        )
         .eq('user_id', authUser.id)
         .order('created_at', { ascending: false })
 
@@ -1017,7 +1019,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
           const { data: inserted } = await (supabase as any)
             .from('tasks')
             .insert(toInsert)
-            .select('*')
+            .select(
+              'id, title, due_date, scheduled_date, energy_level, priority, estimated_time, tag_id, tag_ids, completed, subtasks, created_by',
+            )
 
           if (inserted && inserted.length > 0) {
             const mappedInserted: Task[] = inserted.map((d: any) => ({
@@ -1066,7 +1070,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     // Leitura normal
     const { data } = await (supabase as any)
       .from('tasks')
-      .select('*')
+      .select(
+        'id, title, due_date, scheduled_date, energy_level, priority, estimated_time, tag_id, tag_ids, completed, subtasks, created_by',
+      )
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
 
@@ -1120,7 +1126,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!isUserSynced && !isLegacySynced) {
       const { data: dbHabits } = await (supabase as any)
         .from('habits')
-        .select('*')
+        .select(
+          'id, title, frequency, week_days, weekly_goal, target_completions, tag_id, completions, escudos, frozen_dates, created_by',
+        )
         .eq('user_id', authUser.id)
         .order('created_at', { ascending: false })
 
@@ -1145,7 +1153,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
           const { data: inserted } = await (supabase as any)
             .from('habits')
             .insert(toInsert)
-            .select('*')
+            .select(
+              'id, title, frequency, week_days, weekly_goal, target_completions, tag_id, completions, escudos, frozen_dates, created_by',
+            )
 
           if (inserted && inserted.length > 0) {
             const mappedInserted: Habit[] = inserted.map((d: any) => ({
@@ -1189,7 +1199,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     // Leitura normal
     const { data } = await (supabase as any)
       .from('habits')
-      .select('*')
+      .select(
+        'id, title, frequency, week_days, weekly_goal, target_completions, tag_id, completions, escudos, frozen_dates, created_by',
+      )
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
 
@@ -1742,9 +1754,12 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('meal_logs')
-      .select('*')
+      .select(
+        'id, created_at, meal_type, description, calories, protein, carbs, fat, fibers_g, sodium_mg, adherence, photo_url',
+      )
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
+      .limit(90)
     if (data)
       setMealLogs(
         data.map((d: any) => ({
@@ -1772,7 +1787,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     const today = todayStr()
     const { data } = await (supabase as any)
       .from('daily_checklist')
-      .select('*')
+      .select('items')
       .eq('user_id', authUser.id)
       .eq('date', today)
       .maybeSingle()
@@ -1837,7 +1852,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('workout_routines')
-      .select('*')
+      .select('id, title, exercises, description, created_by')
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
     if (data)
@@ -1882,9 +1897,11 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('workout_history')
-      .select('*')
+      .select('id, routine_id, completed_at, data, duration_minutes, total_volume_kg')
       .eq('user_id', authUser.id)
+      .gte('completed_at', new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString())
       .order('completed_at', { ascending: false })
+      .limit(200)
     if (data)
       setWorkoutHistory(
         data.map((d: any) => ({
@@ -1946,9 +1963,13 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('body_metrics')
-      .select('*')
+      .select(
+        'id, date, weight, body_fat_percentage, muscle_mass, measurements, photo_urls, heart_rate_rest, blood_pressure, sleep_quality, stress_level, primary_goal, gender, age, height, activity_level, tmb, get, lean_mass, fat_mass, met_activities, patient_profile, calc_formula, methodology_used, injury_factor, venta_target, target_weight, days_for_goal, sadness_level, anxiety_level, mental_triggers, glucose, sitting_height, knee_height, arm_relaxed_left, arm_relaxed_right, arm_contracted_left, arm_contracted_right, forearm_left, forearm_right, wrist_circ_left, wrist_circ_right, neck_circ, shoulder_circ, chest_circ, waist_circ, abdomen_circ, hip_circ, calf_left, calf_right, thigh_left, thigh_right, proximal_thigh_left, proximal_thigh_right, wrist_diameter, femur_diameter, humerus_diameter, composition_method, calc_protocol, skinfold_biceps, skinfold_triceps, skinfold_subscapular, skinfold_chest, skinfold_midaxillary, skinfold_suprailiac, skinfold_supraspinal, skinfold_abdominal, skinfold_thigh, skinfold_calf, photo_front, photo_back, photo_right, photo_left, attachments, observations, created_by',
+      )
       .eq('user_id', authUser.id)
+      .gte('date', new Date(Date.now() - 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0])
       .order('date', { ascending: true })
+      .limit(200)
     if (data)
       setBodyMetrics(
         data.map((d: any) => ({

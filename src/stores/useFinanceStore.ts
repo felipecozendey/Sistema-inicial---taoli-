@@ -445,9 +445,12 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await supabase
       .from('transactions')
-      .select('*')
+      .select(
+        'id, type, amount, category, subcategory, description, date, status, is_recurring, recurrence_period, parent_id, is_fixed, is_installment, installment_number, total_installments, payment_method_id, bank_account_id',
+      )
       .eq('user_id', session.user.id)
       .order('date', { ascending: false })
+      .limit(300)
     if (data) {
       setState({ transactions: data.map(mapTransaction) })
     }
@@ -462,9 +465,10 @@ let state: FinanceStoreState = {
     // segue a convenção do projeto (ver use-professional-patient-write.ts).
     const { data } = await (supabase as any)
       .from('passwords')
-      .select('*')
+      .select('id, title, username, password, url, category, created_at')
       .eq('user_id', session.user.id)
       .order('created_at', { ascending: false })
+      .limit(200)
     if (data) {
       setState({ passwords: data.map(mapPassword) })
     }
@@ -477,9 +481,10 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await supabase
       .from('finance_categories')
-      .select('*')
+      .select('id, name, icon, color, parent_id, created_at')
       .eq('user_id', session.user.id)
       .order('created_at', { ascending: false })
+      .limit(300)
     if (data) {
       setState({ financeCategories: data.map(mapCategory) })
     }
@@ -492,9 +497,10 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await (supabase as any)
       .from('payment_methods')
-      .select('*')
+      .select('id, name, type, color, created_at')
       .eq('user_id', session.user.id)
       .order('created_at', { ascending: true })
+      .limit(100)
     if (data) {
       setState({ paymentMethods: data.map(mapPaymentMethod) })
     }
@@ -507,9 +513,10 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await (supabase as any)
       .from('bank_accounts')
-      .select('*')
+      .select('id, name, account_type, initial_balance, color, created_at')
       .eq('user_id', session.user.id)
       .order('created_at', { ascending: true })
+      .limit(100)
     if (data) {
       setState({ bankAccounts: data.map(mapBankAccount) })
     }
@@ -522,9 +529,10 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await (supabase as any)
       .from('investment_transactions')
-      .select('*')
+      .select('id, user_id, investment_id, goal_id, kind, amount, date, notes, created_at')
       .eq('user_id', session.user.id)
       .order('date', { ascending: false })
+      .limit(500)
     if (data) {
       const txs = data.map(mapInvestmentTransaction)
       setState({
@@ -542,9 +550,12 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await (supabase as any)
       .from('investments')
-      .select('*')
+      .select(
+        'id, name, type, initial_amount, invested_amount, yield_rate, yield_frequency, date, bank_account_id, goal_id, notes, created_at',
+      )
       .eq('user_id', session.user.id)
       .order('date', { ascending: false })
+      .limit(200)
     if (data) {
       setState({
         investments: data.map((d: any) =>
@@ -561,9 +572,10 @@ let state: FinanceStoreState = {
     if (!session) return
     const { data } = await (supabase as any)
       .from('investment_goals')
-      .select('*')
+      .select('id, name, target_amount, initial_amount, deadline, created_at')
       .eq('user_id', session.user.id)
       .order('created_at', { ascending: true })
+      .limit(100)
     if (data) {
       setState({
         investmentGoals: data.map((d: any) => computeDerivedGoal(d, state.investmentTransactions)),
