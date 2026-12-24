@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { memo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { SocialPost } from '@/services/social'
 import { useSocialStore } from '@/stores/useSocialStore'
@@ -34,7 +34,7 @@ interface PostCardProps {
   onDeleteGroupPost?: (postId: string) => Promise<void>
 }
 
-export function PostCard({
+export const PostCard = memo(function PostCard({
   post,
   isGroupPost = false,
   isGroupOwner = false,
@@ -247,4 +247,4 @@ export function PostCard({
       </AlertDialog>
     </article>
   )
-}
+})

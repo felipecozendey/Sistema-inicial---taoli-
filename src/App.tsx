@@ -25,6 +25,9 @@ import { toast } from 'sonner'
 
 import Layout from './components/Layout'
 
+// Perf Parte 2: stale-time — refetch em foco/visibilidade só se os dados têm mais de 60s
+const DATA_STALE_MS = 60_000
+
 // Perf Parte 1: rotas lazy — React.lazy + Suspense (fallback em lazy-route.tsx)
 const Landing = lazy(() => import('./pages/Landing'))
 const Login = lazy(() => import('./pages/Login'))
@@ -152,6 +155,7 @@ function BootLoader() {
     if (user?.id) {
       if (lastFetchedUserIdRef.current !== user.id) {
         lastFetchedUserIdRef.current = user.id
+        lastFocusFetchTimeRef.current = Date.now()
         checkAccountReset(user.id).then(() => {
           fetchTasks()
           fetchHabits()
@@ -169,8 +173,8 @@ function BootLoader() {
     const handleFreshen = () => {
       if (document.visibilityState === 'hidden') return
       const now = Date.now()
-      // Debounce de 15 segundos entre refetches acionados por visibilidade/foco
-      if (now - lastFocusFetchTimeRef.current < 15000) return
+      // Stale-time (Perf Parte 2): só refetch se a última busca tem mais de DATA_STALE_MS (60s)
+      if (now - lastFocusFetchTimeRef.current < DATA_STALE_MS) return
       lastFocusFetchTimeRef.current = now
       checkAccountReset(user.id)
       fetchTasks()

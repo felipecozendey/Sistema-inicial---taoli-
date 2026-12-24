@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Check, Clock, Trash2, Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { Task, useAppStore } from '@/stores/useAppStore'
@@ -18,7 +19,7 @@ function EnergyLevelDisplay({ level }: { level: number }) {
   )
 }
 
-export function TaskItem({ task }: { task: Task }) {
+export const TaskItem = memo(function TaskItem({ task }: { task: Task }) {
   const { toggleTask, deleteTask, toggleSubtask, tags } = useAppStore()
   const tag = tags.find((c) => c.id === task.tagId)
   const completedSubtasks = task.subtasks.filter((s) => s.completed).length
@@ -118,4 +119,4 @@ export function TaskItem({ task }: { task: Task }) {
       )}
     </div>
   )
-}
+})

@@ -2360,7 +2360,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('mind_journals')
-      .select('*')
+      .select('id, content, created_at')
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
     if (data)
@@ -2408,7 +2408,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('mind_events')
-      .select('*')
+      .select('id, description, created_at')
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
     if (data)
@@ -2458,7 +2458,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('patient_goals')
-      .select('*')
+      .select('target_weight, target_body_fat, target_lean_mass, height')
       .eq('user_id', authUser.id)
       .limit(1)
       .maybeSingle()
@@ -2512,7 +2512,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('medical_exams')
-      .select('*')
+      .select('id, date, title, file_url')
       .eq('user_id', authUser.id)
       .order('date', { ascending: false })
     if (data)
@@ -2629,7 +2629,9 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data, error } = await (supabase as any)
       .from('metabolic_logs')
-      .select('*')
+      .select(
+        'id, date, formula, tmb, naf, injury_factor, venta_target, extra_activities, weight_goal, goal_days, created_at, created_by',
+      )
       .eq('user_id', authUser.id)
       .order('date', { ascending: true })
     if (error || !data) return
@@ -2769,7 +2771,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('nutrition_micro_goals')
-      .select('*')
+      .select('id, title, is_active')
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: true })
     if (data)
@@ -2878,7 +2880,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('fasting_logs')
-      .select('*')
+      .select('id, start_time, end_time, target_hours, actual_hours, feeling, completed')
       .eq('user_id', authUser.id)
       .order('end_time', { ascending: false })
     if (data)
@@ -2901,7 +2903,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('jiu_profiles')
-      .select('*')
+      .select('belt, stripes')
       .eq('user_id', authUser.id)
       .maybeSingle()
     if (data) setJiuProfile({ belt: data.belt, stripes: data.stripes })
@@ -2930,7 +2932,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('jiu_techniques')
-      .select('*')
+      .select('id, name, category, proficiency, notes, video_url')
       .eq('user_id', authUser.id)
       .order('created_at', { ascending: false })
     if (data)
@@ -3005,7 +3007,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('jiu_logs')
-      .select('*')
+      .select('id, date, duration_minutes, sparring_rounds, notes')
       .eq('user_id', authUser.id)
       .order('date', { ascending: false })
     if (data)
@@ -3066,7 +3068,7 @@ export const AppStoreProvider = ({ children }: { children: ReactNode }) => {
     if (!authUser) return
     const { data } = await (supabase as any)
       .from('jiu_categories')
-      .select('*')
+      .select('id, name')
       .eq('user_id', authUser.id)
       .order('name', { ascending: true })
     if (data) setJiuCategories(data.map((d: any) => ({ id: d.id, name: d.name })))
