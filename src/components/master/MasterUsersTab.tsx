@@ -290,9 +290,9 @@ export function MasterUsersTab() {
                                 : 'bg-primary/10 text-primary border-primary/30'
                             }`}
                           >
-                            {p.displayName
-                              ? p.displayName.charAt(0).toUpperCase()
-                              : p.email.charAt(0).toUpperCase()}
+                            {(p.displayName || p.email.split('@')[0] || 'U')
+                              .charAt(0)
+                              .toUpperCase()}
                           </div>
                           <div className="min-w-0">
                             <div className="font-bold text-foreground text-sm flex items-center gap-1.5 truncate">

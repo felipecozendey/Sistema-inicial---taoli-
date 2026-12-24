@@ -54,11 +54,12 @@ export function SmartReminders({
     // A. Tarefas atrasadas (dueDate < todayStr && !completed)
     const overdueTasks = tasks.filter((t) => !t.completed && t.dueDate && t.dueDate < todayStr)
     if (overdueTasks.length > 0) {
+      const firstOverdueTitle = overdueTasks.find((t) => !!t.title)?.title || 'Tarefa pendente'
       list.push({
         id: 'overdue-tasks',
         type: 'danger',
         title: `${overdueTasks.length} ${overdueTasks.length === 1 ? 'tarefa atrasada' : 'tarefas atrasadas'}`,
-        description: `Exige sua atenção: "${overdueTasks[0].title}"${overdueTasks.length > 1 ? ` e +${overdueTasks.length - 1}` : ''}.`,
+        description: `Exige sua atenção: "${firstOverdueTitle}"${overdueTasks.length > 1 ? ` e +${overdueTasks.length - 1}` : ''}.`,
         icon: AlertTriangle,
         actionLabel: 'Resolver',
         actionTo: '/tasks',

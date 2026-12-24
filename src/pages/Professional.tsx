@@ -558,7 +558,10 @@ export default function ProfessionalPage() {
                   >
                     <div className="flex items-center gap-3 min-w-0">
                       <div className="w-10 h-10 rounded-2xl bg-[color-mix(in_srgb,var(--brand-blue)_15%,transparent)] text-[var(--brand-blue)] flex items-center justify-center font-black text-sm shrink-0">
-                        {(p.patient_name || p.patient_email || 'P')[0].toUpperCase()}
+                        {(p.patient_name || p.patient_email || 'P')
+                          .trim()
+                          .charAt(0)
+                          .toUpperCase() || 'P'}
                       </div>
                       <div className="min-w-0">
                         <div className="font-bold text-sm text-foreground flex items-center gap-1.5 flex-wrap">

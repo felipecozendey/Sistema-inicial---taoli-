@@ -295,7 +295,7 @@ export function ProfilePanel({
                 />
               ) : (
                 <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-3xl">
-                  {(profile.display_name || profile.username).charAt(0).toUpperCase()}
+                  {(profile.display_name || profile.username || 'U').charAt(0).toUpperCase()}
                 </div>
               )}
               {isOwnProfile && (
@@ -462,7 +462,9 @@ export function ProfilePanel({
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center bg-[color-mix(in_srgb,var(--brand-green)_20%,transparent)] text-[var(--brand-green)] font-black text-xs">
-                          {(profile.display_name || profile.username).charAt(0).toUpperCase()}
+                          {(profile.display_name || profile.username || 'U')
+                            .charAt(0)
+                            .toUpperCase()}
                         </div>
                       )}
                     </div>
