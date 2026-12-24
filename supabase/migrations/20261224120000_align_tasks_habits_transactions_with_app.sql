@@ -3,6 +3,10 @@
 -- Regra: NENHUMA coluna antiga ou linha é apagada — só adições + backfill.
 
 -- ============ TASKS ============
+-- Domínio de priority PRIMEIRO: o CHECK antigo só aceita 'baixa/media/alta' e é
+-- validado a cada UPDATE do backfill — sem derrubá-lo primeiro, o backfill viola.
+alter table public.tasks drop constraint if exists tasks_priority_check;
+
 alter table public.tasks
   add column if not exists due_date timestamptz,
   add column if not exists scheduled_date timestamptz,
@@ -36,13 +40,7 @@ update public.tasks
 set energy_level = case priority when 'high' then 3 when 'low' then 1 else 2 end
 where energy_level is null;
 
--- Domínio de priority: aceitar também o domínio do app antes do backfill ter rodado
--- em algum cliente ativo, e apertar para o domínio do app depois do backfill.
-alter table public.tasks drop constraint if exists tasks_priority_check;
-alter table public.tasks add constraint tasks_priority_check
-  check (priority in ('baixa', 'media', 'alta', 'high', 'medium', 'low'));
-
-alter table public.tasks drop constraint tasks_priority_check;
+-- Com as linhas já backfilladas, aperta o domínio para o do app
 alter table public.tasks alter column priority set default 'medium';
 alter table public.tasks add constraint tasks_priority_check
   check (priority in ('high', 'medium', 'low'));
@@ -66,6 +64,10 @@ update public.habits
 set week_days = days_of_week
 where week_days = '{}'::integer[] and days_of_week is not null and days_of_week <> '{}'::integer[];
 
+-- O app só escreve `title`; `name` fica nullable para não bloquear novos INSERTs
+-- (a coluna legada continua existindo com os dados preservados).
+alter table public.habits alter column name drop not null;
+
 -- ============ TRANSACTIONS ============
 alter table public.transactions
   add column if not exists status text not null default 'pending',
@@ -86,6 +88,10 @@ where installments is not null and installments > 0 and total_installments is nu
 
 -- O app trata description como opcional (interface Description?: string)
 alter table public.transactions alter column description drop not null;
+
+-- ============ FINANCE_CATEGORIES (pai hierárquico usado pelo useFinanceStore) ============
+alter table public.finance_categories add column if not exists parent_id uuid
+  references public.finance_categories(id) on delete set null;
 
 -- ============ REVIEW_LOGS (Estudos: feedback do SRS) ============
 alter table public.review_logs add column if not exists feedback text;
@@ -137,4 +143,61 @@ create policy "payment_methods_owner_all" on public.payment_methods
 
 drop policy if exists "passwords_owner_all" on public.passwords;
 create policy "passwords_owner_all" on public.passwords
+  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- ============ TABELAS DE INVESTIMENTOS AUSENTES (contrato do useFinanceStore) ============
+create table if not exists public.investments (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  name text not null,
+  type text not null default 'other',
+  initial_amount numeric not null default 0,
+  invested_amount numeric not null default 0,
+  current_amount numeric not null default 0,
+  yield_rate numeric,
+  yield_frequency text,
+  date date not null default CURRENT_DATE,
+  bank_account_id uuid,
+  goal_id uuid,
+  notes text,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.investment_goals (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  name text not null,
+  target_amount numeric not null default 0,
+  initial_amount numeric not null default 0,
+  current_amount numeric not null default 0,
+  deadline date,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists public.investment_transactions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  investment_id uuid references public.investments(id) on delete cascade,
+  goal_id uuid references public.investment_goals(id) on delete set null,
+  kind text not null,
+  amount numeric not null default 0,
+  date date not null default CURRENT_DATE,
+  notes text,
+  created_at timestamptz not null default now()
+);
+
+alter table public.investments enable row level security;
+alter table public.investment_goals enable row level security;
+alter table public.investment_transactions enable row level security;
+
+drop policy if exists "investments_owner_all" on public.investments;
+create policy "investments_owner_all" on public.investments
+  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "investment_goals_owner_all" on public.investment_goals;
+create policy "investment_goals_owner_all" on public.investment_goals
+  for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+drop policy if exists "investment_transactions_owner_all" on public.investment_transactions;
+create policy "investment_transactions_owner_all" on public.investment_transactions
   for all to authenticated using (auth.uid() = user_id) with check (auth.uid() = user_id);
