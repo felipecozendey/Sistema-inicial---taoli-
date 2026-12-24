@@ -1,11 +1,17 @@
 // AVOID UPDATING THIS FILE DIRECTLY. It is automatically generated.
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: '17.2'
+    PostgrestVersion: "17.2"
   }
   public: {
     Tables: {
@@ -427,11 +433,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'diet_plan_items_plan_id_fkey'
-            columns: ['plan_id']
+            foreignKeyName: "diet_plan_items_plan_id_fkey"
+            columns: ["plan_id"]
             isOneToOne: false
-            referencedRelation: 'diet_plans'
-            referencedColumns: ['id']
+            referencedRelation: "diet_plans"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -577,11 +583,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'flashcards_deck_id_fkey'
-            columns: ['deck_id']
+            foreignKeyName: "flashcards_deck_id_fkey"
+            columns: ["deck_id"]
             isOneToOne: false
-            referencedRelation: 'decks'
-            referencedColumns: ['id']
+            referencedRelation: "decks"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -696,6 +702,449 @@ export type Database = {
         }
         Relationships: []
       }
+      group_member_events: {
+        Row: {
+          actor_id: string | null
+          created_at: string
+          event: string
+          group_id: string
+          id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          actor_id?: string | null
+          created_at?: string
+          event: string
+          group_id: string
+          id?: string
+          user_id: string
+        }
+        Update: {
+          actor_id?: string | null
+          created_at?: string
+          event?: string
+          group_id?: string
+          id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_member_events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_events_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_events_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_events_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_member_tags: {
+        Row: {
+          color: string
+          created_at: string
+          created_by: string
+          expires_at: string | null
+          group_id: string
+          id: string
+          label: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          color?: string
+          created_at?: string
+          created_by: string
+          expires_at?: string | null
+          group_id: string
+          id?: string
+          label: string
+          user_id: string
+        }
+        Update: {
+          color?: string
+          created_at?: string
+          created_by?: string
+          expires_at?: string | null
+          group_id?: string
+          id?: string
+          label?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_member_tags_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_tags_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_tags_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_tags_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_member_tags_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_members: {
+        Row: {
+          group_id: string
+          joined_at: string
+          role: string
+          status: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          group_id: string
+          joined_at?: string
+          role?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          group_id?: string
+          joined_at?: string
+          role?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_members_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_members_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_poll_options: {
+        Row: {
+          created_at: string
+          id: string
+          option_text: string
+          poll_id: string
+          position: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          option_text: string
+          poll_id: string
+          position?: number
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          option_text?: string
+          poll_id?: string
+          position?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_poll_options_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "group_polls"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_poll_votes: {
+        Row: {
+          created_at: string
+          option_id: string
+          poll_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          option_id: string
+          poll_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          option_id?: string
+          poll_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_poll_votes_option_id_fkey"
+            columns: ["option_id"]
+            isOneToOne: false
+            referencedRelation: "group_poll_options"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_poll_votes_poll_id_fkey"
+            columns: ["poll_id"]
+            isOneToOne: false
+            referencedRelation: "group_polls"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_poll_votes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_poll_votes_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_polls: {
+        Row: {
+          closes_at: string | null
+          created_at: string
+          created_by: string
+          group_id: string
+          id: string
+          is_deleted: boolean
+          question: string
+        }
+        ComputedFields: never
+        Insert: {
+          closes_at?: string | null
+          created_at?: string
+          created_by: string
+          group_id: string
+          id?: string
+          is_deleted?: boolean
+          question: string
+        }
+        Update: {
+          closes_at?: string | null
+          created_at?: string
+          created_by?: string
+          group_id?: string
+          id?: string
+          is_deleted?: boolean
+          question?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_polls_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_polls_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_polls_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      group_posts: {
+        Row: {
+          author_id: string
+          content: string | null
+          created_at: string
+          group_id: string
+          id: string
+          image_url: string | null
+          is_deleted: boolean
+          kind: string
+          pinned_at: string | null
+          pinned_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          author_id: string
+          content?: string | null
+          created_at?: string
+          group_id: string
+          id?: string
+          image_url?: string | null
+          is_deleted?: boolean
+          kind?: string
+          pinned_at?: string | null
+          pinned_by?: string | null
+        }
+        Update: {
+          author_id?: string
+          content?: string | null
+          created_at?: string
+          group_id?: string
+          id?: string
+          image_url?: string | null
+          is_deleted?: boolean
+          kind?: string
+          pinned_at?: string | null
+          pinned_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "group_posts_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_posts_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_posts_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "groups"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_posts_pinned_by_fkey"
+            columns: ["pinned_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "group_posts_pinned_by_fkey"
+            columns: ["pinned_by"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      groups: {
+        Row: {
+          cover_url: string | null
+          created_at: string
+          created_by: string
+          description: string | null
+          id: string
+          is_closed: boolean
+          is_deleted: boolean
+          name: string
+        }
+        ComputedFields: never
+        Insert: {
+          cover_url?: string | null
+          created_at?: string
+          created_by: string
+          description?: string | null
+          id?: string
+          is_closed?: boolean
+          is_deleted?: boolean
+          name: string
+        }
+        Update: {
+          cover_url?: string | null
+          created_at?: string
+          created_by?: string
+          description?: string | null
+          id?: string
+          is_closed?: boolean
+          is_deleted?: boolean
+          name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "groups_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "groups_created_by_fkey"
+            columns: ["created_by"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       habits: {
         Row: {
           created_at: string
@@ -792,11 +1241,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'jiu_techniques_category_id_fkey'
-            columns: ['category_id']
+            foreignKeyName: "jiu_techniques_category_id_fkey"
+            columns: ["category_id"]
             isOneToOne: false
-            referencedRelation: 'jiu_categories'
-            referencedColumns: ['id']
+            referencedRelation: "jiu_categories"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -991,6 +1440,69 @@ export type Database = {
         }
         Relationships: []
       }
+      moderation_actions: {
+        Row: {
+          action: string
+          actor_id: string
+          created_at: string
+          details: NonNullable<Json>
+          id: string
+          target_group_id: string | null
+          target_post_id: string | null
+          target_user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor_id: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          target_group_id?: string | null
+          target_post_id?: string | null
+          target_user_id?: string | null
+        }
+        Update: {
+          action?: string
+          actor_id?: string
+          created_at?: string
+          details?: NonNullable<Json>
+          id?: string
+          target_group_id?: string | null
+          target_post_id?: string | null
+          target_user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "moderation_actions_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderation_actions_actor_id_fkey"
+            columns: ["actor_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderation_actions_target_user_id_fkey"
+            columns: ["target_user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "moderation_actions_target_user_id_fkey"
+            columns: ["target_user_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       note_references: {
         Row: {
           created_at: string
@@ -1013,18 +1525,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'note_references_source_note_id_fkey'
-            columns: ['source_note_id']
+            foreignKeyName: "note_references_source_note_id_fkey"
+            columns: ["source_note_id"]
             isOneToOne: false
-            referencedRelation: 'tasks'
-            referencedColumns: ['id']
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'note_references_target_note_id_fkey'
-            columns: ['target_note_id']
+            foreignKeyName: "note_references_target_note_id_fkey"
+            columns: ["target_note_id"]
             isOneToOne: false
-            referencedRelation: 'tasks'
-            referencedColumns: ['id']
+            referencedRelation: "tasks"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1096,11 +1608,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'notes_notebook_id_fkey'
-            columns: ['notebook_id']
+            foreignKeyName: "notes_notebook_id_fkey"
+            columns: ["notebook_id"]
             isOneToOne: false
-            referencedRelation: 'notebooks'
-            referencedColumns: ['id']
+            referencedRelation: "notebooks"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1234,11 +1746,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'post_comments_post_id_fkey'
-            columns: ['post_id']
+            foreignKeyName: "post_comments_post_id_fkey"
+            columns: ["post_id"]
             isOneToOne: false
-            referencedRelation: 'posts'
-            referencedColumns: ['id']
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1264,38 +1776,59 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'post_likes_post_id_fkey'
-            columns: ['post_id']
+            foreignKeyName: "post_likes_post_id_fkey"
+            columns: ["post_id"]
             isOneToOne: false
-            referencedRelation: 'posts'
-            referencedColumns: ['id']
+            referencedRelation: "posts"
+            referencedColumns: ["id"]
           },
         ]
       }
       posts: {
         Row: {
+          author_id: string | null
           content: string
           created_at: string
           id: string
           image_url: string | null
-          user_id: string
+          is_deleted: boolean
+          kind: string
         }
         ComputedFields: never
         Insert: {
+          author_id?: string | null
           content: string
           created_at?: string
           id?: string
           image_url?: string | null
-          user_id: string
+          is_deleted?: boolean
+          kind?: string
         }
         Update: {
+          author_id?: string | null
           content?: string
           created_at?: string
           id?: string
           image_url?: string | null
-          user_id?: string
+          is_deleted?: boolean
+          kind?: string
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "posts_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "posts_author_id_fkey"
+            columns: ["author_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       professional_appointments: {
         Row: {
@@ -1343,11 +1876,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'professional_appointments_patient_link_id_fkey'
-            columns: ['patient_link_id']
+            foreignKeyName: "professional_appointments_patient_link_id_fkey"
+            columns: ["patient_link_id"]
             isOneToOne: false
-            referencedRelation: 'professional_patients'
-            referencedColumns: ['id']
+            referencedRelation: "professional_patients"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1419,18 +1952,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'professional_notes_appointment_id_fkey'
-            columns: ['appointment_id']
+            foreignKeyName: "professional_notes_appointment_id_fkey"
+            columns: ["appointment_id"]
             isOneToOne: false
-            referencedRelation: 'professional_appointments'
-            referencedColumns: ['id']
+            referencedRelation: "professional_appointments"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'professional_notes_patient_link_id_fkey'
-            columns: ['patient_link_id']
+            foreignKeyName: "professional_notes_patient_link_id_fkey"
+            columns: ["patient_link_id"]
             isOneToOne: false
-            referencedRelation: 'professional_patients'
-            referencedColumns: ['id']
+            referencedRelation: "professional_patients"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1483,43 +2016,61 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null
+          banner_url: string | null
           bio: string | null
           created_at: string
+          display_name: string | null
           email: string | null
           id: string
           is_admin: boolean
+          is_banned: boolean
+          is_private: boolean
           is_professional: boolean
+          motivational_phrase: string | null
           name: string | null
           role: string
           status: string
           updated_at: string
+          username: string | null
         }
         ComputedFields: never
         Insert: {
           avatar_url?: string | null
+          banner_url?: string | null
           bio?: string | null
           created_at?: string
+          display_name?: string | null
           email?: string | null
           id: string
           is_admin?: boolean
+          is_banned?: boolean
+          is_private?: boolean
           is_professional?: boolean
+          motivational_phrase?: string | null
           name?: string | null
           role?: string
           status?: string
           updated_at?: string
+          username?: string | null
         }
         Update: {
           avatar_url?: string | null
+          banner_url?: string | null
           bio?: string | null
           created_at?: string
+          display_name?: string | null
           email?: string | null
           id?: string
           is_admin?: boolean
+          is_banned?: boolean
+          is_private?: boolean
           is_professional?: boolean
+          motivational_phrase?: string | null
           name?: string | null
           role?: string
           status?: string
           updated_at?: string
+          username?: string | null
         }
         Relationships: []
       }
@@ -1551,25 +2102,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'recipe_ingredients_food_global_fkey'
-            columns: ['food_id']
+            foreignKeyName: "recipe_ingredients_food_global_fkey"
+            columns: ["food_id"]
             isOneToOne: false
-            referencedRelation: 'foods'
-            referencedColumns: ['id']
+            referencedRelation: "foods"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'recipe_ingredients_food_id_fkey'
-            columns: ['food_id']
+            foreignKeyName: "recipe_ingredients_food_id_fkey"
+            columns: ["food_id"]
             isOneToOne: false
-            referencedRelation: 'custom_foods'
-            referencedColumns: ['id']
+            referencedRelation: "custom_foods"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'recipe_ingredients_recipe_id_fkey'
-            columns: ['recipe_id']
+            foreignKeyName: "recipe_ingredients_recipe_id_fkey"
+            columns: ["recipe_id"]
             isOneToOne: false
-            referencedRelation: 'nutrition_recipes'
-            referencedColumns: ['id']
+            referencedRelation: "nutrition_recipes"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1607,11 +2158,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'review_logs_flashcard_id_fkey'
-            columns: ['flashcard_id']
+            foreignKeyName: "review_logs_flashcard_id_fkey"
+            columns: ["flashcard_id"]
             isOneToOne: false
-            referencedRelation: 'flashcards'
-            referencedColumns: ['id']
+            referencedRelation: "flashcards"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1815,6 +2366,54 @@ export type Database = {
         }
         Relationships: []
       }
+      user_blocks: {
+        Row: {
+          blocked_id: string
+          blocker_id: string
+          created_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocked_id: string
+          blocker_id: string
+          created_at?: string
+        }
+        Update: {
+          blocked_id?: string
+          blocker_id?: string
+          created_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_blocks_blocked_id_fkey"
+            columns: ["blocked_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "user_blocks_blocker_id_fkey"
+            columns: ["blocker_id"]
+            isOneToOne: false
+            referencedRelation: "public_profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vital_signs: {
         Row: {
           created_at: string
@@ -1892,11 +2491,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'workout_exercises_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "workout_exercises_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'workout_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "workout_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1965,20 +2564,63 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'workout_sessions_plan_id_fkey'
-            columns: ['plan_id']
+            foreignKeyName: "workout_sessions_plan_id_fkey"
+            columns: ["plan_id"]
             isOneToOne: false
-            referencedRelation: 'workout_plans'
-            referencedColumns: ['id']
+            referencedRelation: "workout_plans"
+            referencedColumns: ["id"]
           },
         ]
       }
     }
     Views: {
-      [_ in never]: never
+      public_profiles: {
+        Row: {
+          avatar_url: string | null
+          banner_url: string | null
+          bio: string | null
+          created_at: string | null
+          display_name: string | null
+          id: string | null
+          is_banned: boolean | null
+          is_private: boolean | null
+          motivational_phrase: string | null
+          username: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          banner_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          display_name?: string | null
+          id?: string | null
+          is_banned?: boolean | null
+          is_private?: boolean | null
+          motivational_phrase?: string | null
+          username?: string | null
+        }
+        Update: {
+          avatar_url?: string | null
+          banner_url?: string | null
+          bio?: string | null
+          created_at?: string | null
+          display_name?: string | null
+          id?: string | null
+          is_banned?: boolean | null
+          is_private?: boolean | null
+          motivational_phrase?: string | null
+          username?: string | null
+        }
+        Relationships: []
+      }
     }
     Functions: {
       check_offline_email: { Args: { p_email: string }; Returns: boolean }
+      check_username_available: {
+        Args: { current_user_id?: string; target_username: string }
+        Returns: boolean
+      }
       convert_offline_patient: {
         Args: { p_email: string; p_link_id: string }
         Returns: undefined
@@ -1997,10 +2639,45 @@ export type Database = {
         Args: { p_link_id: string }
         Returns: undefined
       }
+      get_group_poll_results: {
+        Args: { p_poll_id: string }
+        Returns: {
+          option_id: string
+          vote_count: number
+        }[]
+      }
       is_master: { Args: Record<PropertyKey, never>; Returns: boolean }
+      master_delete_group: {
+        Args: { group_id: string; reason?: string }
+        Returns: undefined
+      }
+      master_delete_group_post: {
+        Args: { group_post_id: string; reason?: string }
+        Returns: undefined
+      }
+      master_moderate_post: {
+        Args: { delete_it: boolean; reason?: string; target_post_id: string }
+        Returns: undefined
+      }
+      master_restore_group_post: {
+        Args: { group_post_id: string; reason?: string }
+        Returns: undefined
+      }
+      master_set_user_ban: {
+        Args: { banned: boolean; reason?: string; target_id: string }
+        Returns: undefined
+      }
+      pin_group_post: {
+        Args: { p_group_id: string; p_post_id: string }
+        Returns: undefined
+      }
       restore_patient_link: { Args: { p_link_id: string }; Returns: undefined }
       set_offline_patient_email: {
         Args: { p_email: string; p_link_id: string }
+        Returns: undefined
+      }
+      unpin_group_post: {
+        Args: { p_group_id: string; p_post_id: string }
         Returns: undefined
       }
     }
@@ -2013,31 +2690,33 @@ export type Database = {
   }
 }
 
-type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
-    : never = never,
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
-    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R
       }
       ? R
@@ -2046,23 +2725,23 @@ export type Tables<
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Insert: infer I
       }
       ? I
@@ -2071,23 +2750,23 @@ export type TablesInsert<
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Update: infer U
       }
       ? U
@@ -2096,36 +2775,36 @@ export type TablesUpdate<
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema['Enums']
+    | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
-    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema['CompositeTypes']
+    | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
-    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never
 
 export const Constants = {
@@ -2133,3 +2812,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+
