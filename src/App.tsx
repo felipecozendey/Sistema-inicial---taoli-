@@ -1,5 +1,6 @@
+// Perf Parte 1: code-splitting — cada página vira um chunk carregado sob demanda
+import { lazy, useEffect, useRef } from 'react'
 import { BrowserRouter, Routes, Route, useLocation, Navigate } from 'react-router-dom'
-import { useEffect, useRef } from 'react'
 import { Toaster } from '@/components/ui/toaster'
 import { Toaster as Sonner } from '@/components/ui/sonner'
 import { TooltipProvider } from '@/components/ui/tooltip'
@@ -7,6 +8,7 @@ import { ThemeProvider } from '@/components/ThemeProvider'
 import { AppStoreProvider, useAppStore } from '@/stores/useAppStore'
 import { FocusRadarProvider } from '@/components/focus-radar/focus-radar-provider'
 import { useServiceWorker } from '@/hooks/use-service-worker'
+import { useIdleRoutePreload } from '@/hooks/use-idle-route-preload'
 import { AuthProvider, useAuth } from '@/hooks/use-auth'
 import { RequireAuth } from '@/components/RequireAuth'
 import { useOnlineSync } from '@/hooks/use-online-sync'
@@ -18,23 +20,28 @@ import { MasterRouteGuard } from '@/components/master/MasterRouteGuard'
 import { ProfessionalRouteGuard } from '@/components/professional/ProfessionalRouteGuard'
 import { FeatureGate } from '@/components/master/FeatureGate'
 import { SuspendedScreen } from '@/components/master/SuspendedScreen'
+import { LazyRoute } from '@/components/lazy-route'
 import { toast } from 'sonner'
 
 import Layout from './components/Layout'
-import Landing from './pages/Landing'
-import Login from './pages/Login'
-import { ResetPassword } from './pages/ResetPassword'
-import NotFound from './pages/NotFound'
-import Dashboard from './pages/Dashboard'
-import Tasks from './pages/TasksAndHabits'
-import Studies from './pages/Studies'
-import Settings from './pages/Settings'
-import Profile from './pages/Profile'
-import Social from './pages/Social'
-import Health from './pages/Health'
-import Finance from './pages/Finance'
-import Master from './pages/Master'
-import Professional from './pages/Professional'
+
+// Perf Parte 1: rotas lazy — React.lazy + Suspense (fallback em lazy-route.tsx)
+const Landing = lazy(() => import('./pages/Landing'))
+const Login = lazy(() => import('./pages/Login'))
+const ResetPassword = lazy(() =>
+  import('./pages/ResetPassword').then((m) => ({ default: m.ResetPassword })),
+)
+const NotFound = lazy(() => import('./pages/NotFound'))
+const Dashboard = lazy(() => import('./pages/Dashboard'))
+const Tasks = lazy(() => import('./pages/TasksAndHabits'))
+const Studies = lazy(() => import('./pages/Studies'))
+const Settings = lazy(() => import('./pages/Settings'))
+const Profile = lazy(() => import('./pages/Profile'))
+const Social = lazy(() => import('./pages/Social'))
+const Health = lazy(() => import('./pages/Health'))
+const Finance = lazy(() => import('./pages/Finance'))
+const Master = lazy(() => import('./pages/Master'))
+const Professional = lazy(() => import('./pages/Professional'))
 
 function SuspendedGuard({ children }: { children: React.ReactNode }) {
   const { isSuspended } = useIsMaster()
@@ -189,6 +196,8 @@ function BootLoader() {
 }
 
 function AppInner() {
+  // Perf Parte 1: pré-carrega Dashboard/Tasks em idle (após o primeiro paint)
+  useIdleRoutePreload()
   return (
     <AppStoreProvider>
       <BootLoader />
@@ -200,9 +209,30 @@ function AppInner() {
             <Sonner />
             <Routes>
               {/* Rotas Públicas */}
-              <Route path="/" element={<Landing />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/reset-password" element={<ResetPassword />} />
+              <Route
+                path="/"
+                element={
+                  <LazyRoute>
+                    <Landing />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/login"
+                element={
+                  <LazyRoute>
+                    <Login />
+                  </LazyRoute>
+                }
+              />
+              <Route
+                path="/reset-password"
+                element={
+                  <LazyRoute>
+                    <ResetPassword />
+                  </LazyRoute>
+                }
+              />
 
               {/* Rotas Protegidas dentro do Layout e SuspendedGuard */}
               <Route
@@ -214,62 +244,109 @@ function AppInner() {
                   </RequireAuth>
                 }
               >
-                <Route path="/dashboard" element={<Dashboard />} />
+                <Route
+                  path="/dashboard"
+                  element={
+                    <LazyRoute>
+                      <Dashboard />
+                    </LazyRoute>
+                  }
+                />
                 <Route
                   path="/tasks"
                   element={
-                    <FeatureGate featureKey="tasks">
-                      <Tasks />
-                    </FeatureGate>
+                    <LazyRoute>
+                      <FeatureGate featureKey="tasks">
+                        <Tasks />
+                      </FeatureGate>
+                    </LazyRoute>
                   }
                 />
                 <Route
                   path="/health"
                   element={
-                    <FeatureGate featureKey="health">
-                      <Health />
-                    </FeatureGate>
+                    <LazyRoute>
+                      <FeatureGate featureKey="health">
+                        <Health />
+                      </FeatureGate>
+                    </LazyRoute>
                   }
                 />
                 <Route
                   path="/studies"
                   element={
-                    <FeatureGate featureKey="studies">
-                      <Studies />
-                    </FeatureGate>
+                    <LazyRoute>
+                      <FeatureGate featureKey="studies">
+                        <Studies />
+                      </FeatureGate>
+                    </LazyRoute>
                   }
                 />
                 <Route
                   path="/finance"
                   element={
-                    <FeatureGate featureKey="finance">
-                      <Finance />
-                    </FeatureGate>
+                    <LazyRoute>
+                      <FeatureGate featureKey="finance">
+                        <Finance />
+                      </FeatureGate>
+                    </LazyRoute>
                   }
                 />
                 <Route path="/analytics" element={<Navigate to="/dashboard" replace />} />
                 <Route
                   path="/master"
                   element={
-                    <MasterRouteGuard>
-                      <Master />
-                    </MasterRouteGuard>
+                    <LazyRoute>
+                      <MasterRouteGuard>
+                        <Master />
+                      </MasterRouteGuard>
+                    </LazyRoute>
                   }
                 />
                 <Route
                   path="/professional"
                   element={
-                    <ProfessionalRouteGuard>
-                      <Professional />
-                    </ProfessionalRouteGuard>
+                    <LazyRoute>
+                      <ProfessionalRouteGuard>
+                        <Professional />
+                      </ProfessionalRouteGuard>
+                    </LazyRoute>
                   }
                 />
-                <Route path="/social" element={<Social />} />
+                <Route
+                  path="/social"
+                  element={
+                    <LazyRoute>
+                      <Social />
+                    </LazyRoute>
+                  }
+                />
                 <Route path="/profile" element={<Navigate to="/social?tab=perfil" replace />} />
-                <Route path="/u/:usernameParam" element={<Profile />} />
-                <Route path="/settings" element={<Settings />} />
+                <Route
+                  path="/u/:usernameParam"
+                  element={
+                    <LazyRoute>
+                      <Profile />
+                    </LazyRoute>
+                  }
+                />
+                <Route
+                  path="/settings"
+                  element={
+                    <LazyRoute>
+                      <Settings />
+                    </LazyRoute>
+                  }
+                />
               </Route>
-              <Route path="*" element={<NotFound />} />
+              <Route
+                path="*"
+                element={
+                  <LazyRoute>
+                    <NotFound />
+                  </LazyRoute>
+                }
+              />
             </Routes>
           </TooltipProvider>
         </BrowserRouter>
