@@ -1,4 +1,2084 @@
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+// com "Cannot read properties of null (reading 'charAt')".
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
 import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' v
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+=======
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+
+=======
+import { supabase } from '@/lib/supabase/client'
+
+// Garante que username e display_name sejam SEMPRE strings não-vazias.
+// Ponto único de normalização: nenhum dado incompleto no banco derruba a UI
+// com "Cannot read properties of null (reading 'charAt')".
+export function normalizeProfile<
+  T extends { id: string; username?: string | null; display_name?: string | null },
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+// com "Cannot read properties of null (reading 'charAt')".
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+  id: string
+  username: string
+  display_name: string | null
+  avatar_url: string | null
+  banner_url: string | null
+  bio: string | null
+  motivational_phrase: string | null
+  is_private: boolean
+  is_banned: boolean
+  created_at: string
+  // Computed counters
+  followers_count?: number
+  following_count?: number
+  posts_count?: number
+  is_following?: boolean
+  is_blocked?: boolean
+}
+
+export interface SocialPost {
+  id: string
+  author_id: string
+  kind: 'photo' | 'reminder'
+  content: string | null
+  image_url: string | null
+  created_at: string
+  is_deleted: boolean
+  author?: PublicProfile
+}
+
+export interface ModerationAction {
+  id: string
+  actor_id: string
+  action:
+    | 'delete_post'
+    | 'restore_post'
+    | 'ban_user'
+    | 'unban_user'
+    | 'delete_group_post'
+    | 'restore_group_post'
+    | 'delete_group'
+    | 'pin_group_post'
+    | 'unpin_group_post'
+    | 'create_group_poll'
+    | 'delete_group_poll'
+    | 'tag_member'
+    | 'remove_member_tag'
+    | 'remove_group_member'
+  target_user_id: string | null
+  target_post_id: string | null
+  details: Record<string, any>
+  created_at: string
+  actor?: {
+    email?: string
+    display_name?: string
+  }
+}
+
+export interface SocialGroup {
+  id: string
+  name: string
+  description: string | null
+  cover_url: string | null
+  created_by: string
+  is_closed: boolean
+  is_deleted: boolean
+  created_at: string
+  members_count?: number
+  current_user_status?: 'member' | 'pending' | null
+  current_user_role?: 'owner' | 'member' | null
+  owner?: PublicProfile
+}
+
+export interface GroupMember {
+  group_id: string
+  user_id: string
+  status: 'member' | 'pending'
+  role: 'owner' | 'member'
+  joined_at: string
+  user?: PublicProfile
+}
+=======
+>(p: T): T & { username: string; display_name: string } {
+  const username = (p.username || '').trim() || 'usuario'
+  const display_name = (p.display_name || '').trim() || username
+  return { ...p, username, display_name }
+}
+
+export interface PublicProfile {
+=======
 
 export interface PublicProfile {
   id: string
@@ -261,7 +2341,7 @@ export async function getPublicProfile(
   const { data, error } = await query.maybeSingle()
   if (error || !data) return null
 
-  const profile = data as PublicProfile
+  const profile = normalizeProfile(data as PublicProfile)
 
   // Get counters in parallel
   const [followersRes, followingRes, postsRes, followCheck, blockCheck] = await Promise.all([
@@ -407,7 +2487,9 @@ export async function searchUsers(
   const { data, error } = await query.limit(20)
   if (error || !data) return []
 
-  const filtered = (data as PublicProfile[]).filter((p) => !blockedUserIds.includes(p.id))
+  const filtered = (data as PublicProfile[])
+    .filter((p) => !blockedUserIds.includes(p.id))
+    .map((p) => normalizeProfile(p))
 
   // Attach is_following if current user
   if (currentUserId && filtered.length > 0) {
@@ -463,7 +2545,9 @@ export async function getFeedPosts(
     .select('*')
     .in('id', authorIds)
 
-  const authorMap = new Map(((authors as any[]) || []).map((a) => [a.id, a as PublicProfile]))
+  const authorMap = new Map(
+    ((authors as any[]) || []).map((a) => [a.id, normalizeProfile(a as PublicProfile)]),
+  )
 
   return (postsData as any[]).map((p) => ({
     ...p,
