@@ -44,6 +44,8 @@ import {
   RotateCcw,
 } from 'lucide-react'
 import { toast } from 'sonner'
+import { UserPatientLinksTab, UserProLinksTab } from '@/components/master/user-links-tab'
+import { Link2, Stethoscope } from 'lucide-react'
 
 interface UserDetailsModalProps {
   user: Profile | null
@@ -93,9 +95,9 @@ export function UserDetailsModal({
     setUserOverride,
   } = useMasterStore()
 
-  const [activeTab, setActiveTab] = useState<'profile' | 'password' | 'permissions' | 'audit'>(
-    'profile',
-  )
+  const [activeTab, setActiveTab] = useState<
+    'profile' | 'password' | 'permissions' | 'audit' | 'links' | 'prolinks'
+  >('profile')
 
   // Profile form state
   const [displayName, setDisplayName] = useState('')
@@ -325,7 +327,7 @@ export function UserDetailsModal({
         {/* Modal Internal Tabs */}
         <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as any)} className="w-full">
           <div className="px-6 pt-3 border-b bg-background">
-            <TabsList className="bg-muted/50 p-1 rounded-2xl border w-full sm:w-auto grid grid-cols-4 sm:flex gap-1 h-auto">
+            <TabsList className="bg-muted/50 p-1 rounded-2xl border w-full sm:w-auto grid grid-cols-3 sm:flex gap-1 h-auto">
               <TabsTrigger
                 value="profile"
                 className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
@@ -357,6 +359,24 @@ export function UserDetailsModal({
                 <History className="w-3.5 h-3.5" />
                 <span className="hidden sm:inline">Auditoria</span>
               </TabsTrigger>
+
+              <TabsTrigger
+                value="links"
+                className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
+              >
+                <Link2 className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Vínculo</span>
+              </TabsTrigger>
+
+              {isProfessional && (
+                <TabsTrigger
+                  value="prolinks"
+                  className="rounded-xl font-black text-xs py-2 data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white transition-all flex items-center gap-1.5"
+                >
+                  <Stethoscope className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">Vínculos Pro</span>
+                </TabsTrigger>
+              )}
             </TabsList>
           </div>
 
@@ -799,6 +819,18 @@ export function UserDetailsModal({
                 </div>
               )}
             </TabsContent>
+
+            {/* ABA 5: VÍNCULO (paciente) — visível para qualquer usuário */}
+            <TabsContent value="links" className="m-0">
+              <UserPatientLinksTab userId={user.id} />
+            </TabsContent>
+
+            {/* ABA 6: VÍNCULOS PRO (consultório) — só se o usuário for Pro */}
+            {isProfessional && (
+              <TabsContent value="prolinks" className="m-0">
+                <UserProLinksTab userId={user.id} />
+              </TabsContent>
+            )}
           </div>
         </Tabs>
       </DialogContent>
