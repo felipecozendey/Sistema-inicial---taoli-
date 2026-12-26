@@ -42,6 +42,7 @@ import {
   Calendar,
   FileText,
   MessageCircle,
+  UserPlus,
 } from 'lucide-react'
 import { StethoscopeIcon } from '@/components/professional/StethoscopeIcon'
 import {
@@ -1050,6 +1051,27 @@ export function SiteSettingsTab() {
                   <Switch
                     checked={flags.public_signup}
                     onCheckedChange={(checked) => toggleContentFlag('public_signup', checked)}
+                    className="data-[state=checked]:bg-[var(--brand-green)]"
+                  />
+                </div>
+
+                {/* Trava de Novos Cadastros */}
+                <div className="flex items-center justify-between p-4 rounded-2xl bg-[color-mix(in_srgb,var(--brand-red)_8%,transparent)] border-2 border-[color-mix(in_srgb,var(--brand-red)_25%,transparent)]">
+                  <div>
+                    <Label className="font-black text-sm text-foreground flex items-center gap-1.5">
+                      <UserPlus className="w-4 h-4 text-[var(--brand-red)]" />
+                      Permitir novos cadastros
+                    </Label>
+                    <p className="text-xs text-muted-foreground mt-0.5">
+                      Controla a trava master de novos cadastros. Desligado, o formulário de criar
+                      conta é bloqueado com a mensagem "Cadastros temporariamente fechados. Fale com
+                      o administrador." — o login de usuários existentes continua funcionando
+                      normalmente.
+                    </p>
+                  </div>
+                  <Switch
+                    checked={flags.signups_enabled}
+                    onCheckedChange={(checked) => toggleContentFlag('signups_enabled', checked)}
                     className="data-[state=checked]:bg-[var(--brand-green)]"
                   />
                 </div>

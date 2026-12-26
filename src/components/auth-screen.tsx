@@ -5,7 +5,11 @@ import { GameButton } from '@/components/ui/game-button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Sparkles, ArrowLeft, CheckCircle2 } from 'lucide-react'
-import { useSiteSettingsStore, useBrandName } from '@/stores/useSiteSettingsStore'
+import {
+  useSiteSettingsStore,
+  useBrandName,
+  fetchSignupsEnabled,
+} from '@/stores/useSiteSettingsStore'
 import { ForgotPasswordModal } from '@/components/auth/forgot-password-modal'
 import { GoogleButton } from '@/components/auth/google-button'
 
@@ -25,6 +29,11 @@ export function AuthScreen() {
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [forgotOpen, setForgotOpen] = useState(false)
+  const [signupsEnabled, setSignupsEnabled] = useState(true)
+
+  useEffect(() => {
+    fetchSignupsEnabled().then(setSignupsEnabled)
+  }, [])
 
   useEffect(() => {
     loadSiteData()
@@ -45,11 +54,20 @@ export function AuthScreen() {
     }
   }, [allowSignup, isSignUp])
 
+  const SIGNUPS_CLOSED_MSG = 'Cadastros temporariamente fechados. Fale com o administrador.'
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError(null)
     setSuccessMsg(null)
     setLoading(true)
+
+    // Trava master de novos cadastros (signups_enabled) — login continua liberado
+    if (isSignUp && !signupsEnabled) {
+      setError(SIGNUPS_CLOSED_MSG)
+      setLoading(false)
+      return
+    }
 
     if (isSignUp) {
       const result = await signUp(email, password)
@@ -192,6 +210,11 @@ export function AuthScreen() {
             <button
               type="button"
               onClick={() => {
+                if (!isSignUp && !signupsEnabled) {
+                  setError(SIGNUPS_CLOSED_MSG)
+                  setSuccessMsg(null)
+                  return
+                }
                 setIsSignUp(!isSignUp)
                 setError(null)
                 setSuccessMsg(null)

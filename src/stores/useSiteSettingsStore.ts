@@ -73,6 +73,7 @@ export interface ContentFlagsData {
   final_cta: boolean
   footer: boolean
   public_signup: boolean
+  signups_enabled: boolean
 }
 
 export const DEFAULT_USER_NAV_ITEMS: NavItemCustomization[] = [
@@ -182,6 +183,7 @@ export const DEFAULT_CONTENT_FLAGS: ContentFlagsData = {
   final_cta: true,
   footer: true,
   public_signup: true,
+  signups_enabled: true,
 }
 
 interface SiteSettingsState {
@@ -210,48 +212,49 @@ export const useSiteSettingsStore = create<SiteSettingsState>((set, get) => ({
   loadSiteData: async () => {
     set({ loading: true })
     try {
-      const [settingsRes, flagsRes] = await Promise.all([
-        (supabase as any).from('site_settings').select('key, value'),
-        (supabase as any).from('content_flags').select('key, enabled'),
-      ])
+      // Schema real da live: linha única id='default' com JSON em `data`
+      // (não há colunas key/value, nem tabela content_flags).
+      const settingsRes = await (supabase as any)
+        .from('site_settings')
+        .select('data')
+        .eq('id', 'default')
+        .maybeSingle()
 
       const newSettings: SiteSettingsData = { ...DEFAULT_SITE_SETTINGS }
-      if (settingsRes.data && Array.isArray(settingsRes.data)) {
-        settingsRes.data.forEach((row: { key: string; value: any }) => {
-          if (row.key in newSettings) {
-            // Se vier parseado ou string json
-            let val = row.value
-            if (typeof val === 'string') {
-              try {
-                // Tenta decodificar se for string encapsulada
-                val = JSON.parse(val)
-              } catch {
-                // mantem string pura
-              }
-            }
-
-            // Merge inteligente para itens de menu: garantir que chaves novas apareçam
-            if (row.key === 'nav_customization' && Array.isArray(val)) {
-              val = mergeNavCustomization(DEFAULT_USER_NAV_ITEMS, val)
-            } else if (row.key === 'tutorials' && Array.isArray(val)) {
-              val = val.filter(Boolean)
-            } else if (row.key === 'pro_nav_customization' && Array.isArray(val)) {
-              val = mergeNavCustomization(DEFAULT_PRO_NAV_ITEMS, val)
-            }
-
-            ;(newSettings as any)[row.key] = val
-          }
-        })
-      }
-
       const newFlags: ContentFlagsData = { ...DEFAULT_CONTENT_FLAGS }
-      if (flagsRes.data && Array.isArray(flagsRes.data)) {
-        flagsRes.data.forEach((row: { key: string; enabled: boolean }) => {
-          if (row.key in newFlags) {
-            ;(newFlags as any)[row.key] = Boolean(row.enabled)
+
+      const saved: Record<string, any> =
+        settingsRes.data &&
+        typeof settingsRes.data.data === 'object' &&
+        settingsRes.data.data !== null
+          ? settingsRes.data.data
+          : {}
+
+      Object.entries(saved).forEach(([key, val]) => {
+        if (key in newSettings) {
+          let parsed = val
+          if (typeof parsed === 'string') {
+            try {
+              parsed = JSON.parse(parsed)
+            } catch {
+              // mantém string pura
+            }
           }
-        })
-      }
+
+          // Merge inteligente para itens de menu: garantir que chaves novas apareçam
+          if (key === 'nav_customization' && Array.isArray(parsed)) {
+            parsed = mergeNavCustomization(DEFAULT_USER_NAV_ITEMS, parsed)
+          } else if (key === 'tutorials' && Array.isArray(parsed)) {
+            parsed = parsed.filter(Boolean)
+          } else if (key === 'pro_nav_customization' && Array.isArray(parsed)) {
+            parsed = mergeNavCustomization(DEFAULT_PRO_NAV_ITEMS, parsed)
+          }
+
+          ;(newSettings as any)[key] = parsed
+        } else if (key in newFlags) {
+          ;(newFlags as any)[key] = Boolean(val)
+        }
+      })
 
       set({
         settings: newSettings,
@@ -273,11 +276,22 @@ export const useSiteSettingsStore = create<SiteSettingsState>((set, get) => ({
     set({ settings: updated })
 
     try {
-      const { error } = await (supabase as any).from('site_settings').upsert({
-        key,
-        value: value as any,
-        updated_at: new Date().toISOString(),
-      })
+      // Schema real: linha única id='default', settings e flags vivem no JSON `data`
+      const { data: current, error: readErr } = await (supabase as any)
+        .from('site_settings')
+        .select('data')
+        .eq('id', 'default')
+        .maybeSingle()
+      if (readErr) throw readErr
+
+      const data: Record<string, any> =
+        current?.data && typeof current.data === 'object' ? { ...current.data } : {}
+      data[key] = value
+
+      const { error } = await (supabase as any)
+        .from('site_settings')
+        .update({ data, updated_at: new Date().toISOString() })
+        .eq('id', 'default')
 
       if (error) throw error
 
@@ -300,20 +314,25 @@ export const useSiteSettingsStore = create<SiteSettingsState>((set, get) => ({
     set({ flags: updated })
 
     try {
-      const { error } = await (supabase as any).rpc('set_content_flag', {
-        p_key: key,
-        p_enabled: enabled,
-      })
+      // Schema real: flags vivem no JSON `data` da linha default (não há RPC
+      // set_content_flag nem tabela content_flags no schema reconstruído).
+      const { data: current, error: readErr } = await (supabase as any)
+        .from('site_settings')
+        .select('data')
+        .eq('id', 'default')
+        .maybeSingle()
+      if (readErr) throw readErr
 
-      if (error) {
-        // Fallback direto via upsert se rpc falhar
-        const { error: upsertErr } = await (supabase as any).from('content_flags').upsert({
-          key,
-          enabled,
-          updated_at: new Date().toISOString(),
-        })
-        if (upsertErr) throw upsertErr
-      }
+      const data: Record<string, any> =
+        current?.data && typeof current.data === 'object' ? { ...current.data } : {}
+      data[key] = enabled
+
+      const { error } = await (supabase as any)
+        .from('site_settings')
+        .update({ data, updated_at: new Date().toISOString() })
+        .eq('id', 'default')
+
+      if (error) throw error
 
       toast.success(`Seção ${enabled ? 'ativada' : 'desativada'} com sucesso!`)
       return true
@@ -337,25 +356,18 @@ export const useSiteSettingsStore = create<SiteSettingsState>((set, get) => ({
     })
 
     try {
-      const settingEntries = Object.entries(DEFAULT_SITE_SETTINGS).map(([k, v]) => ({
-        key: k,
-        value: v as any,
-        updated_at: new Date().toISOString(),
-      }))
+      // Schema real: tudo vai para o JSON `data` da linha default
+      const merged: Record<string, any> = {
+        ...Object.fromEntries(Object.entries(DEFAULT_SITE_SETTINGS)),
+        ...DEFAULT_CONTENT_FLAGS,
+      }
 
-      const flagEntries = Object.entries(DEFAULT_CONTENT_FLAGS).map(([k, v]) => ({
-        key: k,
-        enabled: v,
-        updated_at: new Date().toISOString(),
-      }))
+      const { error } = await (supabase as any)
+        .from('site_settings')
+        .update({ data: merged, updated_at: new Date().toISOString() })
+        .eq('id', 'default')
 
-      const [resSettings, resFlags] = await Promise.all([
-        (supabase as any).from('site_settings').upsert(settingEntries),
-        (supabase as any).from('content_flags').upsert(flagEntries),
-      ])
-
-      if (resSettings.error) throw resSettings.error
-      if (resFlags.error) throw resFlags.error
+      if (error) throw error
 
       toast.success('Configurações do site restauradas para o padrão!')
       return true
@@ -415,30 +427,30 @@ export const useSiteSettingsStore = create<SiteSettingsState>((set, get) => ({
     set({ settings: nextSettings, flags: nextFlags })
 
     try {
-      const settingEntries = keysToReset.map((k) => ({
-        key: k,
-        value: DEFAULT_SITE_SETTINGS[k] as any,
-        updated_at: new Date().toISOString(),
-      }))
+      // Schema real: tudo vai para o JSON `data` da linha default
+      const { data: current, error: readErr } = await (supabase as any)
+        .from('site_settings')
+        .select('data')
+        .eq('id', 'default')
+        .maybeSingle()
+      if (readErr) throw readErr
 
-      const flagEntries = flagsToReset.map((f) => ({
-        key: f,
-        enabled: DEFAULT_CONTENT_FLAGS[f],
-        updated_at: new Date().toISOString(),
-      }))
+      const data: Record<string, any> =
+        current?.data && typeof current.data === 'object' ? { ...current.data } : {}
 
-      const promises: Promise<any>[] = [
-        (supabase as any).from('site_settings').upsert(settingEntries),
-      ]
-      if (flagEntries.length > 0) {
-        promises.push((supabase as any).from('content_flags').upsert(flagEntries))
-      }
+      keysToReset.forEach((k) => {
+        data[k] = DEFAULT_SITE_SETTINGS[k]
+      })
+      flagsToReset.forEach((f) => {
+        data[f] = DEFAULT_CONTENT_FLAGS[f]
+      })
 
-      const results = await Promise.all(promises)
-      for (const res of results) {
-        if (res.error) throw res.error
-      }
+      const { error } = await (supabase as any)
+        .from('site_settings')
+        .update({ data, updated_at: new Date().toISOString() })
+        .eq('id', 'default')
 
+      if (error) throw error
       const pageLabels: Record<string, string> = {
         landing: 'Landing Page',
         login: 'Página de Login',
@@ -456,6 +468,23 @@ export const useSiteSettingsStore = create<SiteSettingsState>((set, get) => ({
     }
   },
 }))
+
+/** Helper de leitura pública (anon) — usado pela tela de cadastro para saber
+ *  se novos cadastros estão abertos, sem depender da store logada. */
+export async function fetchSignupsEnabled(): Promise<boolean> {
+  try {
+    const { data, error } = await (supabase as any)
+      .from('site_settings')
+      .select('data')
+      .eq('id', 'default')
+      .maybeSingle()
+    if (error) return true
+    const v = data?.data?.signups_enabled
+    return v === undefined ? true : Boolean(v)
+  } catch {
+    return true
+  }
+}
 
 /**
  * Função utilitária para merge de personalizações de navegação:
