@@ -2,9 +2,17 @@
 // Texto em PT-BR pensado para outra IA/dev refazer o programa a partir do JSON.
 // Fontes: src/App.tsx (rotas), package.json (stack/versões), src/lib/srs.ts (SM-2),
 // src/lib/metabolic-utils.ts (BMR/macros), src/lib/anthropometry-utils.ts (IMC),
-// src/stores/useAppStore.tsx (escudos), src/components/finance/dre-tab.tsx (DRE).
+// src/stores/useAppStore.tsx (escudos), src/components/finance/dre-tab.tsx (DRE),
+// e os módulos de lógica de negócio/dicionário importados abaixo (cada entrada
+// cita o arquivo de origem da regra).
 
-export const APP_VERSION = '0.0.248'
+import { buildLogicaDeNegocio } from '@/lib/backup-business-logic'
+import { buildDicionarioDeDados } from '@/lib/backup-data-dictionary'
+import { buildPromptProntoParaIA } from '@/lib/backup-ai-prompt'
+
+import { APP_VERSION } from '@/lib/app-version'
+
+export { APP_VERSION }
 
 export function buildInstrucoesReconstrucao(repoInfo: string): Record<string, unknown> {
   return {
@@ -69,6 +77,9 @@ export function buildInstrucoesReconstrucao(repoInfo: string): Record<string, un
       dre_financeiro:
         'DRE por competência mensal (src/components/finance/dre-tab.tsx) sobre a tabela transactions (campos type ∈ income/expense, is_fixed, is_installment, installment_number, total_installments, amount, date, category, subcategory). Receita operacional bruta = receitas fixas + receitas variáveis. Despesas totais = despesas fixas + despesas variáveis + despesas de parcelamento (cada parcela conta no mês da sua data). Resultado operacional = receitas − despesas. Investimentos do período (tabela investments/investment_transactions: invested_amount, current_amount): saída investida = soma(invested_amount); rendimento = soma(current_amount − invested_amount); resultado líquido consolidado = resultado operacional + rendimentos.',
     },
+    logica_de_negocio: buildLogicaDeNegocio(),
+    dicionario_de_dados: buildDicionarioDeDados(),
+    prompt_pronto_para_ia: buildPromptProntoParaIA(),
     instrucoes_de_restauracao: {
       ordem: [
         '1. Criar um projeto Supabase novo (ou usar instância existente) e anotar a URL e a anon key.',
@@ -79,6 +90,8 @@ export function buildInstrucoesReconstrucao(repoInfo: string): Record<string, un
         '6. Recriar os buckets do Storage (ex.: "media") no projeto novo — o backup NÃO inclui arquivos de mídia (fotos de perfil/banners ficam como URL; re-upload manual necessário).',
         '7. Recriar usuários de autenticação: os e-mails e perfis voltam pelo export de profiles, mas as SENHAS DE LOGIN são hash bcrypt do Supabase Auth e NÃO são exportáveis. Cada usuário deve usar "Esqueci minha senha" na tela /login para definir uma nova senha. Perfis/papéis (is_admin, is_professional, role, status) voltam do export.',
         '8. Se "meta.include_passwords" for true, a tabela "passwords" contém senhas de cofre pessoal EM TEXTO PURO — importá-la apenas em ambiente confiável.',
+        '9. VERIFICAÇÃO PÓS-IMPORT (obrigatória): para cada tabela T listada em meta.counts, rode SELECT count(*) FROM public.T e compare com o valor em meta.counts[T]. Interpretação de divergências: (a) contagem MENOR → linhas pai rejeitadas por FK ausente: importe as tabelas pai antes das filhas e refaça o insert; (b) contagem MAIOR → duplicatas por upsert mal-feito: trunque a tabela e refaça o import com ON CONFLICT (id) DO UPDATE; (c) contagem ZERO mas meta.counts > 0 → tabela pulada: verifique se a seção "dados".T existe no JSON. Guarde o resultado (tabela → esperado × obtido) como artefato da restauração. Atenção: auth.users e storage.objects NÃO fazem parte de meta.counts — suas contagens vêm de meta.usuarios_auth e meta.storage.',
+        '10. DEPLOY DO FRONT: no repositório clonado, rode `npm install` (ou `npm ci`), configure ANTES de compilar as env vars VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY (o build do Vite embute os valores no bundle) e rode `npm run build`. Serve a pasta dist/ em qualquer static host com SPA fallback (todas as rotas → /index.html; ex.: rewrite /* → /index.html no Netlify/Vercel, try_files $uri /index.html no nginx). Teste local: `npm run preview`. Se existirem funções na pasta supabase/functions/, faça o deploy delas com `supabase functions deploy` no projeto novo.',
       ],
       aviso_senhas:
         'AVISO: senhas de login são hash bcrypt no Supabase Auth — não exportáveis e não restauráveis. Usuários redefinem via "esqueci minha senha".',

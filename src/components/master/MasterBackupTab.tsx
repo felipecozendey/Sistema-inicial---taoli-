@@ -2,7 +2,13 @@ import { useState } from 'react'
 import { toast } from 'sonner'
 import { supabase } from '@/lib/supabase/client'
 import { useAuth } from '@/hooks/use-auth'
-import { buildInstrucoesReconstrucao, APP_VERSION } from '@/lib/backup-instructions'
+import {
+  buildInstrucoesReconstrucao,
+  buildLogicaDeNegocio,
+  buildDicionarioDeDados,
+  buildPromptProntoParaIA,
+  APP_VERSION,
+} from '@/lib/backup-instructions'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
@@ -38,18 +44,44 @@ export function MasterBackupTab() {
         fn: string,
         args?: Record<string, unknown>,
       ) => ReturnType<typeof supabase.rpc<'get_group_poll_results'>>
+
+      // Publica no servidor (best-effort) a versão real do package.json e as
+      // instruções completas geradas no cliente — a RPC master_export_backup
+      // (v3) lê app_config e embute no JSON; se as RPCs ainda não existirem
+      // (migração não aplicada) seguimos com o fallback client-side.
+      try {
+        await rpcFn('master_set_app_version', { p_version: APP_VERSION })
+        await rpcFn('master_set_backup_instructions', {
+          p_logica_de_negocio: buildLogicaDeNegocio(),
+          p_dicionario_de_dados: buildDicionarioDeDados(),
+          p_prompt_pronto_para_ia: buildPromptProntoParaIA(),
+        })
+      } catch (pubErr) {
+        console.warn('[master/backup] publicação de instruções/versão ignorada:', pubErr)
+      }
+
       const { data, error } = await rpcFn('master_export_backup', {
         p_include_passwords: includePasswords,
       })
       if (error) throw error
 
       const backup = data as unknown as Record<string, unknown>
-      // Instruções de reconstrução são montadas no cliente (texto do código-fonte).
+      // Instruções de reconstrução: prefere as publicadas no servidor (completas);
+      // cai para as geradas no cliente se o servidor devolveu o fallback simples.
+      const serverInstr = backup.instrucoes_reconstrucao as Record<string, unknown> | null
+      const instrucoes =
+        serverInstr && serverInstr.logica_de_negocio
+          ? serverInstr
+          : buildInstrucoesReconstrucao(
+              'repositório GitHub do projeto (branch main) — ver seção codigo_fonte',
+            )
       const finalPayload = {
-        meta: { ...(backup.meta as object), versao: APP_VERSION },
-        instrucoes_reconstrucao: buildInstrucoesReconstrucao(
-          'repositório GitHub do projeto (branch main) — ver seção codigo_fonte',
-        ),
+        meta: {
+          ...(backup.meta as object),
+          versao: APP_VERSION,
+          versao_app: APP_VERSION,
+        },
+        instrucoes_reconstrucao: instrucoes,
         schema: backup.schema,
         dados: backup.dados,
       }
