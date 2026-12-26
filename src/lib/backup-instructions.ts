@@ -14,6 +14,10 @@ import { APP_VERSION } from '@/lib/app-version'
 
 export { APP_VERSION }
 
+// Re-exports para consumidores que importam tudo de backup-instructions
+// (ex.: src/components/master/MasterBackupTab.tsx).
+export { buildLogicaDeNegocio, buildDicionarioDeDados, buildPromptProntoParaIA }
+
 export function buildInstrucoesReconstrucao(repoInfo: string): Record<string, unknown> {
   return {
     proposito:
