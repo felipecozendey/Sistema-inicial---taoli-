@@ -19,11 +19,12 @@ import { MasterFeaturesTab } from '@/components/master/MasterFeaturesTab'
 import { SiteSettingsTab } from '@/components/master/site-settings-tab'
 import { MasterSystemTab } from '@/components/master/system/MasterSystemTab'
 import { MasterAuditTab } from '@/components/master/MasterAuditTab'
+import { MasterBackupTab } from '@/components/master/MasterBackupTab'
 import { MasterProfessionalTab } from '@/components/master/MasterProfessionalTab'
 import { MasterSocialTab } from '@/components/master/MasterSocialTab'
 import { MasterAiTab } from '@/components/master/ai/MasterAiTab'
 import { StethoscopeIcon } from '@/components/professional/StethoscopeIcon'
-import { Share2, Sparkles } from 'lucide-react'
+import { Share2, Sparkles, DatabaseBackup } from 'lucide-react'
 
 export default function Master() {
   const { loadMasterData, loading } = useMasterStore()
@@ -145,6 +146,14 @@ export default function Master() {
               <History className="w-4 h-4" />
               Auditoria
             </TabsTrigger>
+
+            <TabsTrigger
+              value="backup"
+              className="rounded-xl px-3.5 py-2 text-xs font-black transition-all data-[state=active]:bg-[var(--brand-green)] data-[state=active]:text-white data-[state=active]:shadow-sm flex items-center gap-1.5"
+            >
+              <DatabaseBackup className="w-4 h-4" />
+              Backup
+            </TabsTrigger>
           </TabsList>
         </div>
 
@@ -199,6 +208,11 @@ export default function Master() {
         {/* Tab 9: Auditoria */}
         <TabsContent value="audit" className="mt-6">
           <MasterAuditTab />
+        </TabsContent>
+
+        {/* Tab 10: Backup */}
+        <TabsContent value="backup" className="mt-6">
+          <MasterBackupTab />
         </TabsContent>
       </Tabs>
     </div>
