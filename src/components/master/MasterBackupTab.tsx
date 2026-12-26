@@ -7,15 +7,11 @@ import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Label } from '@/components/ui/label'
-import { Download, DatabaseBackup, ShieldAlert, Info } from 'lucide-react'
+import { Download, DatabaseBackup, ShieldAlert, Info, Upload } from 'lucide-react'
+import { BackupImportSection } from './backup-import-section'
+import { formatBytes } from './backup-format'
 
 const LAST_BACKUP_KEY = 'vt_last_backup_at'
-
-function formatBytes(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`
-}
 
 function formatDateTime(iso: string): string {
   const d = new Date(iso)
@@ -138,13 +134,48 @@ export function MasterBackupTab() {
               <li>Aplicar as migrações de supabase/migrations/ em ordem de timestamp.</li>
               <li>Apontar as env vars VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY.</li>
               <li>
-                Reimportar os dados do JSON (upsert preservando UUIDs; tabelas pai antes das
-                filhas).
+                Restaurar os dados: <strong className="text-foreground">Importar backup</strong>{' '}
+                abaixo seleciona o JSON, valida <code className="text-xs">meta.app = "Taoli"</code>,
+                mostra o resumo (data de geração e linhas por tabela) e chama a RPC{' '}
+                <code className="text-xs">master_restore_backup</code>, que insere as tabelas pai
+                antes das filhas respeitando as FKs. Modo <strong>merge</strong> (padrão) faz upsert
+                por chave primária — nada duplica e nada do banco fora do backup é perdido. Modo{' '}
+                <strong>replace</strong> é destrutivo (apaga as linhas existentes antes de
+                reinserir) e pede confirmação dupla. Colunas de segredo (
+                <code className="text-xs">api_key*</code>,{' '}
+                <code className="text-xs">*_encrypted</code>,{' '}
+                <code className="text-xs">*secret*</code>,{' '}
+                <code className="text-xs">*password*</code>) nunca são importadas, nem no cofre.
               </li>
               <li>Recriar os buckets do Storage e reenviar as mídias.</li>
               <li>Usuários redefinem a senha via "Esqueci minha senha".</li>
             </ol>
+            <p className="mt-2 text-xs text-muted-foreground">
+              O relatório pós-importação na tela mostra, tabela a tabela, linhas lidas, inseridas,
+              atualizadas, puladas e erros (com detalhe da mensagem quando houver). Se algo falhar,
+              corrija a causa e reimporte: o merge é idempotente — rodar de novo não duplica nada.
+            </p>
           </div>
+        </CardContent>
+      </Card>
+
+      {/* Importar backup (restauração / recuperação de desastre) */}
+      <Card className="rounded-3xl border-border">
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2 text-lg font-bold text-[var(--brand-blue)]">
+            <Upload className="size-5" aria-hidden="true" />
+            Importar backup
+          </CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <p className="text-sm text-muted-foreground">
+            Restaura um arquivo <code className="text-xs">taoli-backup-*.json</code> gerado por esta
+            aba (neste servidor ou em outro, modo recuperação de desastre). O resumo do arquivo é
+            exibido antes da confirmação; segredos nunca são importados; senhas de login{' '}
+            <strong className="text-foreground">não</strong> são restauráveis por design (bcrypt no
+            Supabase Auth) — cada usuário redefine via "Esqueci minha senha".
+          </p>
+          <BackupImportSection />
         </CardContent>
       </Card>
 
