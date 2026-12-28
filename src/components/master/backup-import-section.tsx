@@ -21,8 +21,17 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { AlertTriangle, FileUp, Loader2 } from 'lucide-react'
+import {
+  AlertTriangle,
+  CheckCircle2,
+  FileUp,
+  Info,
+  Loader2,
+  ShieldAlert,
+  TriangleAlert,
+} from 'lucide-react'
 import { formatBytes } from './backup-format'
+import { LARGE_FILE_BYTES, verificarChecksum, type ChecksumStatus } from './backup-checksum'
 import type { MetaBackup, RestoreReport } from './backup-types'
 
 interface TabelaInfo {
@@ -102,6 +111,8 @@ export function BackupImportSection() {
   const [importing, setImporting] = useState(false)
   const [report, setReport] = useState<RestoreReport | null>(null)
   const [importError, setImportError] = useState<string | null>(null)
+  const [checksumStatus, setChecksumStatus] = useState<ChecksumStatus | null>(null)
+  const [riskChecked, setRiskChecked] = useState(false)
 
   const reset = () => {
     setPayload(null)
@@ -112,6 +123,8 @@ export function BackupImportSection() {
     setFileSize(0)
     setReport(null)
     setImportError(null)
+    setChecksumStatus(null)
+    setRiskChecked(false)
     setMode('merge')
     setReplaceChecked(false)
     if (fileRef.current) fileRef.current.value = ''
@@ -127,6 +140,8 @@ export function BackupImportSection() {
     setTables([])
     setFileName(null)
     setFileSize(0)
+    setChecksumStatus(null)
+    setRiskChecked(false)
     try {
       const raw = await file.text()
       const parsed = validateBackup(raw)
@@ -137,6 +152,8 @@ export function BackupImportSection() {
       setFileName(file.name)
       setFileSize(file.size)
       setMode('merge')
+      // Integridade: recalcula o SHA-256 da seção "dados" e compara com meta.
+      setChecksumStatus(await verificarChecksum(parsed.meta, parsed.dados))
     } catch (err) {
       setImportError(err instanceof Error ? err.message : 'Falha ao ler o arquivo.')
     }
@@ -206,6 +223,92 @@ export function BackupImportSection() {
         </div>
       )}
 
+      {/* Aviso de arquivo grande (> 20 MB) — antes de prosseguir */}
+      {fileSize > LARGE_FILE_BYTES && (
+        <div
+          role="alert"
+          className="rounded-2xl border border-[var(--brand-amber)]/40 bg-[color-mix(in_srgb,var(--brand-amber)_10%,transparent)] p-3 text-sm text-foreground"
+        >
+          <p className="flex items-start gap-2">
+            <TriangleAlert
+              className="mt-0.5 size-4 shrink-0 text-[var(--brand-amber)]"
+              aria-hidden="true"
+            />
+            <span>
+              <strong>Arquivo grande</strong> ({formatBytes(fileSize)}): o navegador pode demorar
+              para ler e o banco pode levar vários minutos para restaurar. Mantenha a aba aberta
+              durante todo o processo.
+            </span>
+          </p>
+        </div>
+      )}
+
+      {/* Aviso informativo: backup antigo, gerado antes do checksum existir */}
+      {checksumStatus === 'ausente' && (
+        <div
+          role="status"
+          className="rounded-2xl border border-border bg-muted/50 p-3 text-sm text-foreground"
+        >
+          <p className="flex items-start gap-2">
+            <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span>
+              Este arquivo é de um backup <strong>anterior ao checksum de integridade</strong> — não
+              há como confirmar que ele não foi alterado. Se veio de fonte confiável, pode seguir.
+            </span>
+          </p>
+        </div>
+      )}
+
+      {/* Aviso informativo: contexto não seguro, sem crypto.subtle */}
+      {checksumStatus === 'indisponivel' && (
+        <div
+          role="status"
+          className="rounded-2xl border border-border bg-muted/50 p-3 text-sm text-foreground"
+        >
+          <p className="flex items-start gap-2">
+            <Info className="mt-0.5 size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+            <span>
+              Não foi possível verificar a integridade deste arquivo (contexto não seguro — abra a
+              aplicação em https ou localhost para o checksum funcionar).
+            </span>
+          </p>
+        </div>
+      )}
+
+      {/* Confirmação de risco: arquivo corrompido ou alterado */}
+      {checksumStatus === 'divergente' && (
+        <div
+          role="alert"
+          className="space-y-2 rounded-2xl border border-[var(--brand-red)]/40 bg-[color-mix(in_srgb,var(--brand-red)_8%,transparent)] p-3 text-sm text-foreground"
+        >
+          <p className="flex items-start gap-2 font-bold">
+            <ShieldAlert
+              className="mt-0.5 size-4 shrink-0 text-[var(--brand-red)]"
+              aria-hidden="true"
+            />
+            <span>Arquivo corrompido ou alterado!</span>
+          </p>
+          <p>
+            O checksum de integridade não confere: a seção <code className="text-xs">dados</code>{' '}
+            foi modificada depois que o backup foi gerado (edição manual, transferência incompleta
+            ou corrupção). A importação está <strong>bloqueada</strong> — se você entende a causa e{' '}
+            <strong>quer importar por conta e risco</strong>, marque a caixa abaixo.
+          </p>
+          <Label
+            htmlFor="confirm-checksum-risk"
+            className="flex cursor-pointer items-start gap-2 font-medium leading-snug"
+          >
+            <Checkbox
+              id="confirm-checksum-risk"
+              checked={riskChecked}
+              onCheckedChange={(v) => setRiskChecked(v === true)}
+              className="mt-0.5"
+            />
+            <span>Entendi os riscos, quero importar assim mesmo.</span>
+          </Label>
+        </div>
+      )}
+
       {/* Resumo do arquivo validado */}
       {meta && tables.length > 0 && (
         <div className="space-y-3 rounded-2xl border border-border p-3">
@@ -214,6 +317,12 @@ export function BackupImportSection() {
             {geradoEm ? <> — gerado em {new Date(geradoEm).toLocaleString('pt-BR')}</> : null},{' '}
             {totalRows.toLocaleString('pt-BR')} linhas em {tables.length} tabelas.
           </p>
+          {checksumStatus === 'ok' && (
+            <p className="flex items-center gap-1.5 text-sm font-medium text-[var(--brand-green)]">
+              <CheckCircle2 className="size-4" aria-hidden="true" />
+              Checksum de integridade conferido ✓
+            </p>
+          )}
           <div className="max-h-48 overflow-y-auto rounded-xl border border-border">
             <Table>
               <TableHeader>
@@ -222,22 +331,60 @@ export function BackupImportSection() {
                     Tabela
                   </TableHead>
                   <TableHead scope="col" className="h-8 text-right">
-                    Linhas
+                    Linhas (esperado → encontrado)
+                  </TableHead>
+                  <TableHead scope="col" className="h-8 text-right">
+                    Status
                   </TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {tables.map((t) => (
-                  <TableRow key={t.nome}>
-                    <TableCell className="py-1.5 font-mono text-xs">{t.nome}</TableCell>
-                    <TableCell className="py-1.5 text-right font-mono text-xs">
-                      {t.linhas.toLocaleString('pt-BR')}
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {tables.map((t) => {
+                  const counts = meta?.counts
+                  const esperado =
+                    counts && typeof counts[t.nome] === 'number' ? (counts[t.nome] as number) : null
+                  const divergente = esperado !== null && esperado !== t.linhas
+                  return (
+                    <TableRow key={t.nome}>
+                      <TableCell className="py-1.5 font-mono text-xs">{t.nome}</TableCell>
+                      <TableCell className="py-1.5 text-right font-mono text-xs">
+                        {esperado !== null
+                          ? `${esperado.toLocaleString('pt-BR')} → ${t.linhas.toLocaleString('pt-BR')}`
+                          : t.linhas.toLocaleString('pt-BR')}
+                      </TableCell>
+                      <TableCell className="py-1.5 text-right font-mono text-xs">
+                        {esperado === null ? (
+                          <span className="text-muted-foreground">—</span>
+                        ) : divergente ? (
+                          <span
+                            className="font-bold text-[var(--brand-amber)]"
+                            title={`Esperado ${esperado}, encontrado ${t.linhas}`}
+                          >
+                            ⚠ divergente
+                          </span>
+                        ) : (
+                          <span className="font-bold text-[var(--brand-green)]">✓ conferido</span>
+                        )}
+                      </TableCell>
+                    </TableRow>
+                  )
+                })}
               </TableBody>
             </Table>
           </div>
+          {(() => {
+            const counts = meta?.counts
+            if (!counts || typeof counts !== 'object') return null
+            const countsObj = counts as Record<string, unknown>
+            const nomes = new Set(tables.map((t) => t.nome))
+            const faltando = Object.keys(countsObj).filter((n) => !nomes.has(n))
+            if (faltando.length === 0) return null
+            return (
+              <p className="text-xs text-muted-foreground">
+                Tabelas no meta.counts sem seção de dados no arquivo: {faltando.join(', ')}.
+              </p>
+            )
+          })()}
 
           {/* Modo de restauração */}
           <fieldset className="space-y-2">
@@ -274,6 +421,12 @@ export function BackupImportSection() {
             <Button
               type="button"
               onClick={() => setOpenConfirm(true)}
+              disabled={checksumStatus === 'divergente' && !riskChecked}
+              title={
+                checksumStatus === 'divergente' && !riskChecked
+                  ? 'Checksum de integridade divergente — marque a confirmação de risco acima para liberar.'
+                  : undefined
+              }
               className="rounded-3xl border-b-4 border-[color-mix(in_srgb,var(--brand-blue)_75%,black)] bg-[var(--brand-blue)] px-5 py-5 text-sm font-bold text-white transition-transform hover:brightness-105 active:translate-y-[2px] active:border-b-2"
             >
               <FileUp className="mr-2 size-4" aria-hidden="true" />
@@ -338,6 +491,21 @@ export function BackupImportSection() {
                   serão apagadas e substituídas.
                 </span>
               </Label>
+            </div>
+          )}
+
+          {checksumStatus === 'divergente' && (
+            <div className="rounded-2xl border border-[var(--brand-red)]/40 bg-[color-mix(in_srgb,var(--brand-red)_8%,transparent)] p-3 text-sm text-foreground">
+              <p className="flex items-start gap-2">
+                <ShieldAlert
+                  className="mt-0.5 size-4 shrink-0 text-[var(--brand-red)]"
+                  aria-hidden="true"
+                />
+                <span>
+                  O checksum de integridade deste arquivo <strong>não confere</strong> — o JSON foi
+                  alterado depois de gerado. Você optou por importar por conta e risco.
+                </span>
+              </p>
             </div>
           )}
 

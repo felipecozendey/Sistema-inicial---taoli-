@@ -16,6 +16,7 @@ import { Label } from '@/components/ui/label'
 import { Download, DatabaseBackup, ShieldAlert, Info, Upload } from 'lucide-react'
 import { BackupImportSection } from './backup-import-section'
 import { formatBytes } from './backup-format'
+import { CHECKSUM_KEY, checksumDadosTarget, LARGE_FILE_BYTES, sha256Hex } from './backup-checksum'
 
 const LAST_BACKUP_KEY = 'vt_last_backup_at'
 
@@ -75,15 +76,37 @@ export function MasterBackupTab() {
           : buildInstrucoesReconstrucao(
               'repositório GitHub do projeto (branch main) — ver seção codigo_fonte',
             )
-      const finalPayload = {
+      // Payload inicial (sem checksum) só para medir o tamanho bruto — o
+      // checksum entra na meta antes da serialização final.
+      const finalPayload: {
+        meta: Record<string, unknown>
+        instrucoes_reconstrucao: unknown
+        schema: unknown
+        dados: unknown
+      } = {
         meta: {
-          ...(backup.meta as object),
+          ...(backup.meta as Record<string, unknown>),
           versao: APP_VERSION,
           versao_app: APP_VERSION,
         },
         instrucoes_reconstrucao: instrucoes,
         schema: backup.schema,
         dados: backup.dados,
+      }
+
+      const sizeSemChecksum = JSON.stringify(finalPayload).length
+      if (sizeSemChecksum > LARGE_FILE_BYTES) {
+        toast.warning(
+          `Backup grande (~${formatBytes(sizeSemChecksum)}): a geração e o download podem demorar. Mantenha a aba aberta.`,
+          { duration: 8000 },
+        )
+      }
+
+      // Checksum de integridade: SHA-256 (hex) da seção "dados" gravado na meta.
+      const checksum = await sha256Hex(checksumDadosTarget(backup.dados))
+      finalPayload.meta = {
+        ...finalPayload.meta,
+        [CHECKSUM_KEY]: checksum,
       }
 
       const json = JSON.stringify(finalPayload, null, 2)
@@ -134,14 +157,71 @@ export function MasterBackupTab() {
             <code className="rounded bg-muted px-1 py-0.5 text-xs">
               taoli-backup-AAAA-MM-DD-HHmm.json
             </code>{' '}
-            autocontido, com quatro seções: <strong className="text-foreground">meta</strong> (app,
-            versão, data, quem gerou e contagem de linhas por tabela),{' '}
-            <strong className="text-foreground">instrucoes_reconstrucao</strong> (guia em PT-BR para
-            outra IA/dev refazer o programa: stack, rotas, fórmulas matemáticas e passo a passo de
-            restauração), <strong className="text-foreground">schema</strong> (tabelas e colunas
-            essenciais) e <strong className="text-foreground">dados</strong> (todas as linhas de
-            todas as tabelas de domínio).
+            autocontido, em PT-BR, com <strong className="text-foreground">quatro seções</strong>:
           </p>
+          <dl className="space-y-2">
+            <div>
+              <dt className="font-semibold text-foreground">meta</dt>
+              <dd>
+                Identificação do arquivo: app ("Taoli"), versão do formato (3), versão do app, data
+                de geração, quem gerou, contagem de linhas por tabela ({' '}
+                <code className="text-xs">meta.counts</code>), a lista de migrações aplicadas, os
+                usuários do Auth e os buckets do Storage. Também carrega o{' '}
+                <strong className="text-foreground">
+                  <code className="text-xs">checksum_dados</code>
+                </strong>{' '}
+                — a impressão digital das seções de dados (abaixo).
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">instrucoes_reconstrucao</dt>
+              <dd>
+                Guia em PT-BR para outra IA/dev refazer o programa:{' '}
+                <code className="text-xs">logica_de_negocio</code> (regras, fórmulas e fluxos de
+                cada domínio), <code className="text-xs">dicionario_de_dados</code> (tabela a
+                tabela, o que cada campo guarda) e{' '}
+                <code className="text-xs">prompt_pronto_para_ia</code> (o prompt copiar-e-colar para
+                uma IA reconstruir o app).
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">schema</dt>
+              <dd>
+                Estrutura do banco: tabelas e colunas detalhadas,{' '}
+                <code className="text-xs">enums</code>, políticas{' '}
+                <code className="text-xs">RLS</code>, <code className="text-xs">funções</code>,{' '}
+                <code className="text-xs">triggers</code> e <code className="text-xs">índices</code>
+                .
+              </dd>
+            </div>
+            <div>
+              <dt className="font-semibold text-foreground">dados</dt>
+              <dd>
+                Todas as linhas de todas as tabelas de domínio — a parte restaurada pelo import,
+                protegida pelo checksum.
+              </dd>
+            </div>
+          </dl>
+          <div className="rounded-2xl border border-[var(--brand-blue)]/30 bg-[color-mix(in_srgb,var(--brand-blue)_8%,transparent)] p-3">
+            <p className="text-sm text-foreground">
+              <strong>
+                O que o checksum <code className="text-xs">checksum_dados</code> protege
+              </strong>{' '}
+              — na geração, o app calcula o SHA-256 de tudo que está em{' '}
+              <code className="text-xs">dados</code> e grava o resultado na{' '}
+              <code className="text-xs">meta</code>. Na importação, o mesmo cálculo é refeito e
+              comparado: se <strong className="text-foreground">conferir</strong> (✓), o arquivo
+              chegou intacto; se <strong className="text-foreground">divergir</strong>, o JSON foi
+              alterado depois de gerado (edição manual, transferência incompleta ou corrupção de
+              disco). Nesse caso a importação é{' '}
+              <strong className="text-foreground">bloqueada</strong> e só prossegue com o checkbox
+              "Entendi os riscos, quero importar assim mesmo" — use apenas se você mesmo editou o
+              arquivo de propósito; do contrário, baixe o backup original de novo. É uma checagem de
+              integridade (detecta acidente), não uma assinatura criptográfica: quem alterar o
+              arquivo de propósito pode recalcular o hash. Backups antigos, gerados antes do
+              checksum existir, importam com apenas um aviso informativo.
+            </p>
+          </div>
           <div className="rounded-2xl border border-[var(--brand-red)]/30 bg-[color-mix(in_srgb,var(--brand-red)_8%,transparent)] p-3">
             <p className="flex items-start gap-2 text-sm text-foreground">
               <ShieldAlert
